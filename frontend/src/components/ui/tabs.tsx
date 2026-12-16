@@ -27,16 +27,16 @@ export function Tabs({
     <TabsPrimitive.Root defaultValue={defaultValue ?? tabs[0]?.value} className={className}>
       <TabsPrimitive.List
         aria-label={label}
-        className="border-hairline -mx-1 flex [scrollbar-width:none] gap-1 overflow-x-auto border-b px-1"
+        className="border-line -mx-1 flex [scrollbar-width:none] gap-2 overflow-x-auto border-b px-1"
       >
         {tabs.map((tab) => (
           <TabsPrimitive.Trigger
             key={tab.value}
             value={tab.value}
             className={cn(
-              "text-cloud-slate relative min-h-12 shrink-0 px-4 font-medium whitespace-nowrap transition-colors duration-150",
-              "hover:text-tea-shade data-[state=active]:text-tea-shade",
-              "after:bg-first-flush after:absolute after:inset-x-3 after:-bottom-px after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:transition-transform after:duration-250 after:ease-(--ease-steep)",
+              "eyebrow text-muted relative min-h-12 shrink-0 px-4 whitespace-nowrap transition-colors duration-150",
+              "hover:text-fg data-[state=active]:text-fg",
+              "after:bg-fg after:absolute after:inset-x-4 after:-bottom-px after:h-px after:origin-left after:scale-x-0 after:transition-transform after:duration-(--duration-menu) after:ease-(--ease-mist)",
               "data-[state=active]:after:scale-x-100",
             )}
           >

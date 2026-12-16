@@ -23,7 +23,8 @@ export async function Footer({ locale }: { locale: Locale }) {
   });
   const email = mailtoHref(hotel?.email);
   const year = new Date().getFullYear();
-  const link = "text-on-band/80 hover:text-on-band inline-flex min-h-10 items-center underline-offset-4 hover:underline";
+  const link =
+    "text-on-band/80 hover:text-on-band inline-flex min-h-10 items-center underline-offset-4 hover:underline";
 
   return (
     <footer className="bg-band text-on-band">

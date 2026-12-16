@@ -2,16 +2,16 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type { HTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
-const badgeVariants = cva("inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-caption font-medium", {
+const badgeVariants = cva("eyebrow inline-flex items-center gap-1 px-2.5 py-1", {
   variants: {
     tone: {
-      neutral: "bg-wash text-tea-shade",
-      gold: "bg-first-flush text-on-gold",
-      /** Rare: "Last 2 rooms", sale. */
-      alert: "bg-rhododendron text-on-photo",
+      neutral: "border border-line text-muted",
+      /** Emphasis (offers, "Best rate"): solid black. */
+      gold: "bg-fg text-on-fg",
+      /** Rare: "Last 2 rooms", sale. Functional colour. */
+      alert: "bg-danger text-on-fg",
       /** Over photography. */
-      photo:
-        "glass text-on-photo [--glass-bg:var(--glass-tea-bg)] [--glass-border:var(--glass-tea-border)] shadow-none",
+      photo: "glass text-on-photo [--glass-bg:var(--glass-tea-bg)] [--glass-border:var(--glass-tea-border)]",
     },
   },
   defaultVariants: { tone: "neutral" },

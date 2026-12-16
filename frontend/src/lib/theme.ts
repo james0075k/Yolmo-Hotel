@@ -6,8 +6,8 @@
 export type Theme = "light" | "dark";
 export const THEME_KEY = "yolmo-theme";
 
-/** Browser bar colour per theme (= --color-mist). token-ok: <meta theme-color> needs literal colours. */
-export const THEME_COLOR: Record<Theme, string> = { light: "#eef2ef", dark: "#13241b" }; // token-ok: meta colour
+/** Browser bar colour per theme (= --color-page). token-ok: <meta theme-color> needs literal colours. */
+export const THEME_COLOR: Record<Theme, string> = { light: "#ffffff", dark: "#0a0a0a" }; // token-ok: meta colour
 
 /**
  * Runs inline in <head> before first paint, so a dark-mode visitor never sees a white flash. Kept tiny and

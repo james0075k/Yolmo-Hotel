@@ -29,14 +29,14 @@ export function localeFromPath(pathname: string): ErrorLocale {
   return /^\/ne(\/|$)/.test(pathname) ? "ne" : "en";
 }
 
-// token-ok: this screen may render without globals.css, so it carries the token values (tea-shade, ink) itself.
-const TEA_SHADE = "#1e3a2c"; // token-ok: --color-tea-shade
-const INK = "#16211b"; // token-ok: --color-ink
+// token-ok: this screen may render without globals.css, so it carries the token values (black, ink) itself.
+const TEA_SHADE = "#0a0a0a"; // token-ok: --black
+const INK = "#0a0a0a"; // token-ok: --black
 
 const button = {
   font: "inherit",
   padding: "0.75rem 1.25rem",
-  borderRadius: "999px",
+  borderRadius: 0,
   border: `1px solid ${TEA_SHADE}`,
   cursor: "pointer",
   textDecoration: "none",

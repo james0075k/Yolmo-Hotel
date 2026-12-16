@@ -7,7 +7,7 @@ export function TextLink({ className, ...props }: ComponentProps<typeof Link>) {
   return (
     <Link
       className={cn(
-        "text-tea-shade decoration-hairline-strong hover:decoration-first-flush font-medium underline decoration-1 underline-offset-4",
+        "text-fg decoration-line-strong hover:decoration-fg underline decoration-1 underline-offset-4",
         "transition-[text-decoration-color] duration-150",
         className,
       )}

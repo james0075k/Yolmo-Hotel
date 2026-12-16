@@ -13,11 +13,11 @@ type IconProps = {
   | { /** Decorative: a visible label sits next to it. */ label?: undefined }
 );
 
-/** One icon language: Lucide, 1.5px stroke, token sizes, currentColor. */
+/** One icon language: Lucide, thin 1.25px stroke, token sizes, currentColor. */
 export function Icon({ icon: Glyph, size = 20, label, className }: IconProps) {
   return (
     <Glyph
-      strokeWidth={1.5}
+      strokeWidth={1.25}
       className={cn(sizes[size], "shrink-0", className)}
       {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
     />

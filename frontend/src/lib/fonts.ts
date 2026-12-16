@@ -1,18 +1,20 @@
-import { Figtree, Gloock, Mukta } from "next/font/google";
+import { Cormorant_Garamond, Jost, Mukta } from "next/font/google";
 
-/** Display — headlines only. Sharp, high-contrast, tea-label feel. */
-export const gloock = Gloock({
-  weight: "400",
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-gloock",
-});
-
-/** Text + UI. */
-export const figtree = Figtree({
+/** Display: headings only. High-contrast editorial serif, used light (300) at large sizes. */
+export const cormorant = Cormorant_Garamond({
+  weight: ["300", "400", "500"],
   subsets: ["latin", "latin-ext"],
   display: "swap",
-  variable: "--font-figtree",
+  variable: "--font-cormorant",
+  adjustFontFallback: true,
+});
+
+/** Text + UI: clean geometric sans. 300 for large leads, 400 body, 500 labels/buttons. */
+export const jost = Jost({
+  weight: ["300", "400", "500"],
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+  variable: "--font-jost",
 });
 
 /**
@@ -29,4 +31,4 @@ export const mukta = Mukta({
   variable: "--font-mukta",
 });
 
-export const fontVariables = `${gloock.variable} ${figtree.variable} ${mukta.variable}`;
+export const fontVariables = `${cormorant.variable} ${jost.variable} ${mukta.variable}`;

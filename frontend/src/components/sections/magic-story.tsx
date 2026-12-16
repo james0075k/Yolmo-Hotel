@@ -64,12 +64,7 @@ export function MagicStory({
   cta?: { href: string; label: string };
 }) {
   return (
-    <GsapSection
-      scene={storyScene}
-      media={STORY_MEDIA}
-      className="bg-band text-on-band"
-      aria-labelledby="magic-title"
-    >
+    <GsapSection scene={storyScene} media={STORY_MEDIA} className="bg-band text-on-band" aria-labelledby="magic-title">
       <div data-pin className="container-site section-y grid gap-10 lg:min-h-svh lg:grid-cols-2 lg:items-center">
         <div className="rounded-glass relative aspect-[4/5] overflow-hidden lg:order-2">
           {steps.map((s, i) => (

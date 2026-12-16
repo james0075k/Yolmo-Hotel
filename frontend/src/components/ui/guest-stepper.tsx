@@ -31,7 +31,7 @@ export function GuestStepper({
 }: GuestStepperProps) {
   const id = useId();
   const btn =
-    "inline-flex size-11 items-center justify-center rounded-full border border-hairline-strong text-tea-shade transition-colors duration-150 hover:bg-wash disabled:opacity-35 disabled:hover:bg-transparent";
+    "inline-flex size-11 items-center justify-center border border-line-strong text-fg transition-colors duration-150 hover:border-fg hover:bg-fg hover:text-on-fg disabled:opacity-35 disabled:hover:border-line-strong disabled:hover:bg-transparent disabled:hover:text-fg";
   return (
     <div
       role="group"
@@ -39,10 +39,10 @@ export function GuestStepper({
       className={cn("flex items-center justify-between gap-4", className)}
     >
       <div>
-        <p id={`${id}-label`} className="text-ink font-medium">
+        <p id={`${id}-label`} className="text-fg">
           {label}
         </p>
-        {hint && <p className="text-cloud-slate text-sm">{hint}</p>}
+        {hint && <p className="text-subtle text-caption">{hint}</p>}
       </div>
       <div className="flex items-center gap-3">
         <button
@@ -54,9 +54,9 @@ export function GuestStepper({
             onChange(Math.max(min, value - 1));
           }}
         >
-          <Minus aria-hidden className="size-4" strokeWidth={1.5} />
+          <Minus aria-hidden className="size-4" strokeWidth={1.25} />
         </button>
-        <output aria-live="polite" className="text-lead w-6 text-center tabular-nums">
+        <output aria-live="polite" className="font-display text-h4 w-8 text-center tabular-nums">
           {value}
         </output>
         <button
@@ -68,7 +68,7 @@ export function GuestStepper({
             onChange(Math.min(max, value + 1));
           }}
         >
-          <Plus aria-hidden className="size-4" strokeWidth={1.5} />
+          <Plus aria-hidden className="size-4" strokeWidth={1.25} />
         </button>
       </div>
     </div>

@@ -105,9 +105,11 @@ describe("dark-theme guards", () => {
     const known = new Set([...tokens.matchAll(/--color-([a-z-]+):/g)].map((m) => m[1]));
     const used = new Set(
       files.flatMap((f) =>
-        [...readFileSync(f, "utf8").matchAll(/\b(?:text|bg|border)-(paper|ink|mist|surface|band|on-band|shade|on-gold)\b/g)].map(
-          (m) => m[1],
-        ),
+        [
+          ...readFileSync(f, "utf8").matchAll(
+            /\b(?:text|bg|border)-(paper|ink|mist|surface|band|on-band|shade|on-gold)\b/g,
+          ),
+        ].map((m) => m[1]),
       ),
     );
     expect([...used].filter((c) => !known.has(c))).toEqual([]);

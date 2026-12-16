@@ -6,7 +6,7 @@
 
 /* ── Base ─────────────────────────────────────────────── */
 @layer base {
-  /* Glass pseudo-elements need a containing block; any position utility (fixed, absolute, sticky) still wins. */
+  /* Smoked panels need a containing block; any position utility (fixed, absolute, sticky) still wins. */
   .glass {
     position: relative;
   }
@@ -15,53 +15,59 @@
     color-scheme: light;
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
   }
 
   body {
-    background: var(--color-mist);
-    color: var(--color-ink);
+    background: var(--color-page);
+    color: var(--color-fg);
     font-family: var(--font-sans);
     font-size: var(--text-body);
-    line-height: 1.6;
+    line-height: 1.7;
   }
 
   html[lang="ne"] body {
     font-family: var(--font-nepali);
   }
 
+  /* Headings: Cormorant, light. Rule (DESIGN_SYSTEM §3): page + section headings are serif; item titles inside
+     cards (room names, experience names) use the `title-caps` utility instead. */
   h1,
   h2,
   h3,
   h4 {
     font-family: var(--font-display);
     font-weight: 400;
-    color: var(--color-tea-shade);
+    color: var(--color-fg);
+    letter-spacing: -0.005em;
     text-wrap: balance;
+  }
+  h1,
+  h2 {
+    font-weight: 300;
   }
 
   html[lang="ne"] :is(h1, h2, h3, h4) {
-    /* Gloock has no Devanagari; Mukta headings keep Nepali crisp */
+    /* Cormorant has no Devanagari; Mukta headings keep Nepali crisp */
     font-family: var(--font-nepali);
-    font-weight: 600;
+    font-weight: 500;
+    letter-spacing: 0;
   }
 
   p {
     text-wrap: pretty;
   }
 
-  /* Focus: gold ring + tea-shade inner ring. Gold alone on mist is ~2:1 (fails WCAG 1.4.11);
-     the pair stays ≥ 3:1 on light AND dark/photo backgrounds. */
+  /* Focus: 2px solid ring in the text colour + a page-coloured halo, so it reads on white, black and photos. */
   :focus-visible {
-    outline: 2px solid var(--color-first-flush);
-    outline-offset: 4px;
-    box-shadow:
-      0 0 0 2px var(--color-mist),
-      0 0 0 4px var(--color-tea-shade);
+    outline: 2px solid var(--color-fg);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 5px var(--color-page);
   }
 
   ::selection {
-    background: var(--color-first-flush);
-    color: var(--color-ink);
+    background: var(--color-fg);
+    color: var(--color-on-fg);
   }
 }
 
@@ -84,54 +90,104 @@
 }
 
 @utility measure {
-  max-width: 68ch;
+  max-width: 70ch;
 }
 
-/* Glass = mist: only over photography. Use <GlassPanel>, not this class directly.
-   Liquid-glass look (iOS-style) in CSS only — no SVG displacement/refraction (Chromium-only, costly on cheap phones):
-   - backdrop: blur + strong saturation (the "vibrancy" that makes the photo glow through)
-   - background: faint top sheen over the tone tint
-   - ::before: 1px specular rim, bright where light hits (top-left, bottom-right) — needs CSS masks, guarded
-   - ::after: soft inner light; brightens while a glass button is pressed
-   Pseudo-elements carry no filters, so the only GPU cost is the one backdrop-filter. Never animate the blur. */
-@utility glass {
-  background: var(--glass-sheen), var(--glass-bg, var(--glass-light-bg));
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  border: 1px solid var(--glass-border, var(--glass-light-border));
-  box-shadow: var(--shadow-glass);
+/* Editorial text column: 720px. */
+@utility measure-editorial {
+  max-width: 45rem;
+}
 
-  &::after {
-    content: "";
+/* Small uppercase tracked label: "Currently viewing", "Executive suite". Charcoal (not grey) keeps 11px text AA. */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-eyebrow);
+  line-height: var(--text-eyebrow--line-height);
+  font-weight: 500;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+/* Uppercase sans item title (room / experience names on cards). */
+@utility title-caps {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: var(--tracking-title);
+  text-transform: uppercase;
+}
+
+/* Underline that draws in from the start edge on hover/focus (text links, nav). */
+@utility link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size var(--duration-menu) var(--ease-mist);
+  &:hover,
+  &:focus-visible,
+  &[aria-current="page"] {
+    background-size: 100% 1px;
+  }
+  &:dir(rtl) {
+    background-position: 100% 100%;
+  }
+}
+
+/* Image-card hover zoom: put on the <img>/wrapper inside a `group`. */
+@utility zoom-on-hover {
+  transition: transform var(--duration-image) var(--ease-mist);
+  :where(.group):hover &,
+  :where(.group):focus-within & {
+    transform: scale(1.03);
+  }
+}
+
+/* Floating label for underline fields (<UnderlineField>): the label rests inside the empty field and floats up as an
+   eyebrow once it has focus or a value. Needs placeholder=" " on the control (UnderlineField passes it). */
+@utility float-field {
+  & [data-float-label] {
     position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    box-shadow: var(--glass-inner-light);
+    inset-inline-start: 0;
+    top: 0;
     pointer-events: none;
-    transition: background-color var(--duration-hover) var(--ease-steep);
+    font-size: var(--text-eyebrow);
+    line-height: var(--text-eyebrow--line-height);
+    font-weight: 500;
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-muted);
+    transition:
+      top var(--duration-menu) var(--ease-mist),
+      font-size var(--duration-menu) var(--ease-mist),
+      letter-spacing var(--duration-menu) var(--ease-mist);
   }
-  &:is(a, button, [role="button"]):active::after {
-    background-color: var(--glass-press);
+  &:has(:is(input, textarea):placeholder-shown:not(:focus)) [data-float-label] {
+    top: 1.375rem;
+    font-size: var(--text-body);
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--color-subtle);
   }
+}
 
-  @supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
-    &::before {
-      content: "";
-      position: absolute;
-      inset: -1px;
-      padding: 1px;
-      border-radius: inherit;
-      background: var(--glass-rim);
-      -webkit-mask:
-        linear-gradient(black 0 0) content-box,
-        linear-gradient(black 0 0);
-      -webkit-mask-composite: xor;
-      mask:
-        linear-gradient(black 0 0) content-box exclude,
-        linear-gradient(black 0 0);
-      pointer-events: none;
-    }
-  }
+/* Skeleton shimmer in --color-soft. */
+@utility shimmer {
+  background-color: var(--color-soft);
+  background-image: linear-gradient(90deg, transparent 0%, var(--color-wash) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* Smoked panel over photography (carousel counters, captions, hero chips). Use <GlassPanel>, not this directly.
+   Flat: one translucent dark fill + light blur, hairline edge, no rim/sheen. Never animate the blur. */
+@utility glass {
+  background: var(--glass-bg, var(--glass-dark-bg));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border, var(--glass-dark-border));
 
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     background: var(--glass-fallback);
@@ -140,12 +196,6 @@
     background: var(--glass-opaque);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
-  }
-  @media (forced-colors: active) {
-    &::before,
-    &::after {
-      display: none;
-    }
   }
 }
 
@@ -182,7 +232,7 @@
 /* Text sitting on photos: subtle protection so contrast never depends on the photo alone */
 @utility on-photo {
   color: var(--color-on-photo);
-  text-shadow: 0 1px 12px rgb(10 20 14 / 0.35);
+  text-shadow: 0 1px 12px rgb(10 10 10 / 0.35);
 }
 
 /* ── Reduced motion: content and order unchanged, movement off ── */
@@ -220,6 +270,14 @@ html.lenis body {
 }
 
 /* ── Keyframes (state changes: steep; entrances: mist) ── */
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
 @keyframes mist-in {
   from {
     opacity: 0;

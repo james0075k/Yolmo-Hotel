@@ -26,23 +26,23 @@ export function Accordion({ items, headingLevel = 3, defaultOpen, className }: A
     <AccordionPrimitive.Root
       type="multiple"
       {...(defaultOpen ? { defaultValue: defaultOpen } : {})}
-      className={cn("border-hairline border-t", className)}
+      className={cn("border-line border-t", className)}
     >
       {items.map((item) => (
-        <AccordionPrimitive.Item key={item.id} value={item.id} className="border-hairline border-b">
+        <AccordionPrimitive.Item key={item.id} value={item.id} className="border-line border-b">
           <AccordionPrimitive.Header asChild>
             <H className="font-sans text-inherit">
               <AccordionPrimitive.Trigger
                 className={cn(
-                  "group text-lead text-tea-shade flex min-h-14 w-full items-center justify-between gap-4 py-4 text-start font-medium",
-                  "hover:text-terrace transition-colors duration-150",
+                  "group font-display text-h4 text-fg flex min-h-16 w-full items-center justify-between gap-6 py-5 text-start",
+                  "hover:text-muted transition-colors duration-150",
                 )}
               >
                 {item.question}
                 <Plus
                   aria-hidden
-                  strokeWidth={1.5}
-                  className="text-terrace size-5 shrink-0 transition-transform duration-250 ease-(--ease-steep) group-data-[state=open]:rotate-45"
+                  strokeWidth={1.25}
+                  className="text-fg size-5 shrink-0 transition-transform duration-250 ease-(--ease-steep) group-data-[state=open]:rotate-45"
                 />
               </AccordionPrimitive.Trigger>
             </H>
@@ -54,7 +54,7 @@ export function Accordion({ items, headingLevel = 3, defaultOpen, className }: A
               "data-[state=open]:animate-[accordion-down_var(--duration-menu)_var(--ease-mist)]",
             )}
           >
-            <div className="text-ink measure pe-8 pb-5">{item.answer}</div>
+            <div className="text-muted measure pe-8 pb-6">{item.answer}</div>
           </AccordionPrimitive.Content>
         </AccordionPrimitive.Item>
       ))}

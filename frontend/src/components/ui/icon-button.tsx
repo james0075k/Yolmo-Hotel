@@ -5,17 +5,17 @@ import { cn } from "@/lib/utils";
 
 const iconButtonVariants = cva(
   [
-    "inline-flex size-11 shrink-0 items-center justify-center rounded-full",
-    "transition-[background-color,color,transform] duration-150 ease-(--ease-steep) active:scale-95",
+    "inline-flex size-11 shrink-0 items-center justify-center",
+    "transition-[background-color,color,border-color] duration-150 ease-(--ease-steep)",
     "disabled:pointer-events-none disabled:opacity-40",
   ],
   {
     variants: {
       variant: {
-        outline: "border border-hairline-strong bg-surface text-tea-shade hover:bg-wash",
-        ghost: "text-tea-shade hover:bg-wash",
+        outline: "border border-line-strong bg-transparent text-fg hover:border-fg hover:bg-fg hover:text-on-fg",
+        ghost: "text-fg hover:bg-wash",
         glass: "glass text-on-photo [--glass-bg:var(--glass-dark-bg)] [--glass-border:var(--glass-dark-border)]",
-        solid: "bg-tea-shade text-mist hover:bg-terrace",
+        solid: "bg-fg text-on-fg hover:bg-muted",
       },
     },
     defaultVariants: { variant: "outline" },
@@ -46,7 +46,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
       className={cn(iconButtonVariants({ variant }), className)}
       {...props}
     >
-      {children ?? (Icon ? <Icon aria-hidden className="size-5" strokeWidth={1.5} /> : null)}
+      {children ?? (Icon ? <Icon aria-hidden className="size-5" strokeWidth={1.25} /> : null)}
     </button>
   );
 });

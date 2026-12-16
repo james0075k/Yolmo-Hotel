@@ -8,11 +8,12 @@ import { extendTailwindMerge } from "tailwind-merge";
 const twMerge = extendTailwindMerge({
   extend: {
     theme: {
-      text: ["caption", "body", "lead", "h1", "h2", "h3", "h4", "display"],
+      text: ["eyebrow", "caption", "body", "lead", "h1", "h2", "h3", "h4", "display"],
       radius: ["input", "card", "glass"],
       shadow: ["glass", "float"],
       ease: ["mist", "steep"],
       font: ["display", "sans", "nepali"],
+      tracking: ["eyebrow", "button", "title"],
     },
   },
 });
