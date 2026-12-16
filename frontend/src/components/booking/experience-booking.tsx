@@ -108,7 +108,7 @@ function Panel({ slug, pricePaisa, maxGuests, today, whatsapp }: Props) {
         decrementLabel={`− ${t("guests")}`}
       />
       {hold.isError && <ErrorNotice whatsapp={whatsapp}>{errorMessage(hold.error)}</ErrorNotice>}
-      <p className="text-cloud-slate text-sm">{t("priceNote", { price: formatNPR(pricePaisa, locale) })}</p>
+      <p className="text-muted text-sm">{t("priceNote", { price: formatNPR(pricePaisa, locale) })}</p>
       <Button type="submit" loading={hold.isPending} disabled={hold.isPending} className="w-fit">
         {t("book")}
       </Button>

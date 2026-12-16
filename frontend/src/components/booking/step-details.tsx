@@ -71,7 +71,7 @@ export function StepDetails({
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_22rem] lg:items-start">
       <section aria-labelledby="details-title" className="flex flex-col gap-6">
-        <h2 id="details-title" className="text-h3">
+        <h2 id="details-title" className="text-h2">
           {t("title")}
         </h2>
         {holdOver ? (
@@ -247,7 +247,7 @@ function DetailsForm({
 
       {v.totalPaisa > 0 && (
         <fieldset className="flex flex-col gap-3 sm:col-span-2">
-          <legend className="text-tea-shade mb-2 text-sm font-medium">{t("payWith")}</legend>
+          <legend className="text-fg mb-2 text-sm font-medium">{t("payWith")}</legend>
           <Controller
             control={control}
             name="provider"
@@ -257,8 +257,8 @@ function DetailsForm({
                   <label
                     key={id}
                     className={cn(
-                      "rounded-input border-hairline-strong bg-surface flex min-h-12 cursor-pointer items-center gap-3 border px-4 py-3 text-sm",
-                      "has-[:checked]:border-tea-shade has-[:checked]:bg-wash has-[:focus-visible]:outline-first-flush has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2",
+                      "border-line-strong bg-surface flex min-h-12 cursor-pointer items-center gap-3 border px-4 py-3 text-sm",
+                      "has-[:checked]:border-fg has-[:checked]:bg-wash has-[:focus-visible]:outline-fg has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2",
                     )}
                   >
                     <input
@@ -269,7 +269,7 @@ function DetailsForm({
                       onChange={() => {
                         field.onChange(id);
                       }}
-                      className="accent-tea-shade size-4"
+                      className="accent-fg size-4"
                     />
                     {t(`providers.${id}`)}
                   </label>
@@ -281,7 +281,7 @@ function DetailsForm({
       )}
 
       <label className="flex items-start gap-3 text-sm sm:col-span-2">
-        <input type="checkbox" {...register("marketing")} className="accent-tea-shade mt-0.5 size-5" />
+        <input type="checkbox" {...register("marketing")} className="accent-fg mt-0.5 size-5" />
         <span>{t("marketing")}</span>
       </label>
       <div className="flex flex-col gap-1 sm:col-span-2">
@@ -291,21 +291,17 @@ function DetailsForm({
             {...register("terms")}
             aria-invalid={e.terms ? true : undefined}
             aria-describedby={e.terms ? "terms-error" : undefined}
-            className="accent-tea-shade mt-0.5 size-5"
+            className="accent-fg mt-0.5 size-5"
           />
           <span>
             {t.rich("terms", {
               terms: (c) => (
-                <Link href="/legal/terms" target="_blank" className="text-tea-shade underline underline-offset-4">
+                <Link href="/legal/terms" target="_blank" className="text-fg underline underline-offset-4">
                   {c}
                 </Link>
               ),
               cancellation: (c) => (
-                <Link
-                  href="/legal/cancellation"
-                  target="_blank"
-                  className="text-tea-shade underline underline-offset-4"
-                >
+                <Link href="/legal/cancellation" target="_blank" className="text-fg underline underline-offset-4">
                   {c}
                 </Link>
               ),
@@ -313,7 +309,7 @@ function DetailsForm({
           </span>
         </label>
         {e.terms && (
-          <p id="terms-error" className="text-rhododendron ps-8 text-sm">
+          <p id="terms-error" className="text-danger ps-8 text-sm">
             {e.terms.message}
           </p>
         )}
@@ -326,7 +322,7 @@ function DetailsForm({
       )}
 
       <div className="flex flex-col gap-3 sm:col-span-2">
-        <p className="text-cloud-slate text-sm">{t("fullPayment")}</p>
+        <p className="text-muted text-sm">{t("fullPayment")}</p>
         <Button type="submit" size="lg" loading={busy} disabled={busy} className="w-full sm:w-fit">
           {busy ? t("paying") : v.totalPaisa === 0 ? t("confirmFree") : t("pay", { amount })}
         </Button>

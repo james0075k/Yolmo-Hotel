@@ -87,14 +87,14 @@ export function StepExtras({
   return (
     <section aria-labelledby="extras-title" className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
-        <h2 id="extras-title" className="text-h3">
+        <h2 id="extras-title" className="text-h2">
           {t("title")}
         </h2>
-        <p className="text-cloud-slate measure">{t("intro")}</p>
+        <p className="text-muted measure">{t("intro")}</p>
       </div>
 
       {loading && <Skeleton className="h-40" />}
-      {!loading && list.length === 0 && <p className="text-cloud-slate">{t("none")}</p>}
+      {!loading && list.length === 0 && <p className="text-muted">{t("none")}</p>}
 
       <ul className="flex flex-col gap-4">
         {list.map(({ e, slots }) => {
@@ -112,10 +112,10 @@ export function StepExtras({
             ),
           );
           return (
-            <li key={e.slug} className="rounded-card border-hairline bg-surface border p-5">
+            <li key={e.slug} className="border-line bg-surface border p-5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="text-h4">{e.name}</h3>
-                <p className="text-cloud-slate text-sm">{t("perPerson", { price: formatNPR(e.pricePaisa, locale) })}</p>
+                <p className="text-muted text-sm">{t("perPerson", { price: formatNPR(e.pricePaisa, locale) })}</p>
               </div>
               <div className="mt-4 grid items-end gap-4 sm:grid-cols-[1fr_auto_auto]">
                 <Select

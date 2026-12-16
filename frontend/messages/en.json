@@ -600,7 +600,8 @@
       "search": "Dates",
       "rooms": "Room",
       "extras": "Experiences",
-      "details": "Details and payment"
+      "details": "Details and payment",
+      "confirmation": "Confirmation"
     },
     "searchTitle": "When would you like to stay?",
     "changeSearch": "Change dates or guests",
@@ -715,7 +716,11 @@
       "addToCalendar": "Add to calendar",
       "share": "Share on WhatsApp",
       "shareText": "I'm staying at Yolmo Hotel in Ilam, {dates}.",
-      "manage": "View or manage your booking"
+      "manage": "View or manage your booking",
+      "nextTitle": "What happens next",
+      "next1": "Your confirmation and receipt are on their way to your email.",
+      "next2": "Keep your booking reference: you'll need it to view or change your booking.",
+      "next3": "Planning the drive or flight? Read <link>getting to Ilam</link>."
     },
     "manage": {
       "metaTitle": "Your booking",

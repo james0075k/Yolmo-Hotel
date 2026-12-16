@@ -51,10 +51,10 @@ export function ErrorNotice({
   return (
     <div
       role="alert"
-      className={cn("rounded-card border-rhododendron/40 bg-surface flex flex-col gap-3 border p-5", className)}
+      className={cn("border-danger/50 bg-surface border-s-danger flex flex-col gap-3 border border-s-2 p-5", className)}
     >
-      <p className="text-ink flex items-start gap-2">
-        <CircleAlert aria-hidden className="text-rhododendron mt-0.5 size-5 shrink-0" strokeWidth={1.5} />
+      <p className="text-fg flex items-start gap-2">
+        <CircleAlert aria-hidden className="text-danger mt-0.5 size-5 shrink-0" strokeWidth={1.25} />
         <span>{children}</span>
       </p>
       <div className="flex flex-wrap items-center gap-4 ps-7">
@@ -62,9 +62,9 @@ export function ErrorNotice({
         {whatsapp && (
           <a
             href={whatsapp}
-            className="text-tea-shade inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline"
+            className="eyebrow text-fg inline-flex min-h-11 items-center gap-2 underline-offset-[6px] hover:underline"
           >
-            <MessageCircle aria-hidden className="size-4" strokeWidth={1.5} />
+            <MessageCircle aria-hidden className="size-4" strokeWidth={1.25} />
             {t("whatsapp")}
           </a>
         )}
@@ -94,8 +94,13 @@ export function HoldCountdown({ expiresAt, onExpire }: { expiresAt: string; onEx
   const s = Math.floor((left % 60_000) / 1000);
   const time = `${String(m)}:${String(s).padStart(2, "0")}`;
   return (
-    <p className={cn("rounded-card flex items-center gap-3 p-4 text-sm", m < 3 ? "bg-first-flush/25" : "bg-wash")}>
-      <span aria-hidden className="text-tea-shade font-mono text-lg tabular-nums">
+    <p
+      className={cn(
+        "flex items-center gap-4 border px-5 py-4 text-sm",
+        m < 3 ? "border-warning text-fg bg-warning/5" : "border-line bg-soft",
+      )}
+    >
+      <span aria-hidden className="font-display text-fg text-h4 tabular-nums">
         {time}
       </span>
       <span aria-hidden>{t("holdLeft", { time })}</span>
@@ -139,19 +144,19 @@ export function PriceLines({
     }
   };
   return (
-    <dl className={cn("flex flex-col gap-2 text-sm", className)}>
+    <dl className={cn("flex flex-col gap-3 text-sm", className)}>
       {price.lines.map((l, i) => (
         <div key={`${l.kind}-${String(i)}`} className="flex items-baseline justify-between gap-4">
-          <dt className="text-cloud-slate">{label(l)}</dt>
-          <dd className={cn("tabular-nums", l.amountPaisa < 0 && "text-terrace")}>
+          <dt className="text-muted">{label(l)}</dt>
+          <dd className={cn("tabular-nums", l.amountPaisa < 0 && "text-muted")}>
             {l.amountPaisa < 0 ? "− " : ""}
             {formatNPR(Math.abs(l.amountPaisa), locale)}
           </dd>
         </div>
       ))}
-      <div className="border-hairline mt-1 flex items-baseline justify-between gap-4 border-t pt-3">
-        <dt className="text-tea-shade font-medium">{t("total")}</dt>
-        <dd className="text-tea-shade text-lead font-medium tabular-nums">{formatNPR(price.totalPaisa, locale)}</dd>
+      <div className="border-fg mt-2 flex items-baseline justify-between gap-4 border-t pt-4">
+        <dt className="eyebrow text-fg">{t("total")}</dt>
+        <dd className="font-display text-fg text-h3 tabular-nums">{formatNPR(price.totalPaisa, locale)}</dd>
       </div>
     </dl>
   );

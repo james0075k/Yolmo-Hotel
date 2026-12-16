@@ -60,7 +60,7 @@ function Manage({ bookingRef, token, whatsapp }: { bookingRef: string; token: st
     <div className="grid gap-8 lg:grid-cols-[1fr_22rem] lg:items-start">
       <section aria-labelledby="manage-status" className="flex flex-col gap-5">
         <p className="flex flex-wrap items-center gap-3">
-          <span id="manage-status" className="text-cloud-slate text-sm">
+          <span id="manage-status" className="text-muted text-sm">
             {t("statusLabel")}
           </span>
           <Badge tone={v.status === "CONFIRMED" ? "gold" : "neutral"}>{t(`status.${v.status}`)}</Badge>
@@ -68,7 +68,7 @@ function Manage({ bookingRef, token, whatsapp }: { bookingRef: string; token: st
         <dl className="grid gap-3 sm:grid-cols-2">
           {v.guest && (
             <div>
-              <dt className="text-cloud-slate text-sm">{t("guest")}</dt>
+              <dt className="text-muted text-sm">{t("guest")}</dt>
               <dd>
                 {v.guest.name} · {v.guest.email}
               </dd>
@@ -76,13 +76,13 @@ function Manage({ bookingRef, token, whatsapp }: { bookingRef: string; token: st
           )}
           {v.paidPaisa > 0 && (
             <div>
-              <dt className="text-cloud-slate text-sm">{t("paid")}</dt>
+              <dt className="text-muted text-sm">{t("paid")}</dt>
               <dd className="tabular-nums">{formatNPR(v.paidPaisa, locale)}</dd>
             </div>
           )}
           {v.refundPaisa > 0 && (
             <div>
-              <dt className="text-cloud-slate text-sm">{t("refund")}</dt>
+              <dt className="text-muted text-sm">{t("refund")}</dt>
               <dd className="tabular-nums">{formatNPR(v.refundPaisa, locale)}</dd>
             </div>
           )}
@@ -138,7 +138,7 @@ function Manage({ bookingRef, token, whatsapp }: { bookingRef: string; token: st
             {cancel.isError && <ErrorNotice whatsapp={whatsapp}>{errorMessage(cancel.error)}</ErrorNotice>}
           </Dialog>
         ) : (
-          v.status === "CONFIRMED" && <p className="text-cloud-slate text-sm">{t("cantCancel")}</p>
+          v.status === "CONFIRMED" && <p className="text-muted text-sm">{t("cantCancel")}</p>
         )}
       </section>
       <BookingSummary v={v} />

@@ -14,14 +14,17 @@ interface StepperProps {
   label: string;
   /** Screen-reader suffix for finished steps, e.g. "completed". */
   doneLabel: string;
+  /** Phone caption, e.g. "Step 2 of 5" (shown under the circles, with the current label). */
+  progressLabel?: string;
   className?: string;
 }
 
 /**
  * Numbered progress stepper with thin connectors. Current step: solid black. Done: black outline with a check.
- * Upcoming: grey. On phones only the current step's label shows (others stay for screen readers).
+ * Upcoming: grey. On phones the row is circles only and the current step is named in a caption underneath
+ * (every label stays in the list for screen readers).
  */
-export function Stepper({ steps, current, label, doneLabel, className }: StepperProps) {
+export function Stepper({ steps, current, label, doneLabel, progressLabel, className }: StepperProps) {
   return (
     <nav aria-label={label} className={className}>
       <ol className="flex items-center">
@@ -51,7 +54,7 @@ export function Stepper({ steps, current, label, doneLabel, className }: Stepper
                   className={cn(
                     "eyebrow",
                     state === "current" ? "text-fg" : state === "done" ? "text-muted" : "text-subtle",
-                    state !== "current" && "max-md:sr-only",
+                    "max-md:sr-only",
                   )}
                 >
                   {step.label}
@@ -68,6 +71,12 @@ export function Stepper({ steps, current, label, doneLabel, className }: Stepper
           );
         })}
       </ol>
+      {steps[current] && (
+        <p aria-hidden className="mt-4 flex items-baseline gap-3 md:hidden">
+          {progressLabel && <span className="text-subtle text-caption">{progressLabel}</span>}
+          <span className="eyebrow text-fg">{steps[current].label}</span>
+        </p>
+      )}
     </nav>
   );
 }
