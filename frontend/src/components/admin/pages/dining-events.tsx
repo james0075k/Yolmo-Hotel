@@ -44,7 +44,7 @@ export function DiningEvents() {
       title="Dining & events"
       description="Reply to every request within a day. Guests got an email saying you'd be in touch."
     >
-      <div role="tablist" aria-label="Requests" className="border-hairline flex gap-1 border-b">
+      <div role="tablist" aria-label="Requests" className="border-line flex gap-1 border-b">
         {tabs.map((t) => (
           <button
             key={t.value}
@@ -55,7 +55,7 @@ export function DiningEvents() {
             }}
             className={cn(
               "min-h-11 px-4 text-sm",
-              tab === t.value ? "border-first-flush text-tea-shade border-b-2 font-medium" : "text-cloud-slate",
+              tab === t.value ? "border-fg text-fg border-b-2 font-medium" : "text-muted",
             )}
           >
             {t.label}
@@ -71,7 +71,7 @@ function Notes({ initial, onSave }: { initial: string | null; onSave: (v: string
   const [v, setV] = useState(initial ?? "");
   return (
     <div className="flex flex-col gap-2">
-      <label className="text-cloud-slate text-xs">
+      <label className="text-muted text-xs">
         Staff notes
         <textarea
           rows={2}
@@ -79,7 +79,7 @@ function Notes({ initial, onSave }: { initial: string | null; onSave: (v: string
           onChange={(e) => {
             setV(e.target.value);
           }}
-          className="rounded-input border-hairline-strong bg-surface mt-1 block w-full border px-3 py-2 text-sm"
+          className="border-line-strong bg-surface mt-1 block w-full border px-3 py-2 text-sm"
         />
       </label>
       {v !== (initial ?? "") && (
@@ -142,7 +142,7 @@ function Dining() {
           }}
           options={[{ value: "", label: "All" }, ...DINING.map((s) => ({ value: s, label: s.toLowerCase() }))]}
         />
-        <label className="text-cloud-slate flex flex-col gap-1 text-xs">
+        <label className="text-muted flex flex-col gap-1 text-xs">
           Date
           <input
             type="date"
@@ -150,7 +150,7 @@ function Dining() {
             onChange={(e) => {
               url.set({ date: e.target.value });
             }}
-            className="rounded-input border-hairline-strong bg-surface h-11 border px-3 text-sm"
+            className="border-line-strong bg-surface h-11 border px-3 text-sm"
           />
         </label>
       </div>
@@ -229,7 +229,7 @@ function Dining() {
                     update.mutate({ id: r.id, body: { staffNotes } });
                   }}
                 />
-                <p className="text-cloud-slate text-xs">
+                <p className="text-muted text-xs">
                   Received {dateTime(r.createdAt)} · {r.locale === "ne" ? "Nepali" : "English"}
                 </p>
               </Card>
@@ -320,7 +320,7 @@ function Events() {
                     update.mutate({ id: r.id, body: { staffNotes } });
                   }}
                 />
-                <p className="text-cloud-slate text-xs">
+                <p className="text-muted text-xs">
                   Received {dateTime(r.createdAt)} · {r.locale === "ne" ? "Nepali" : "English"}
                 </p>
               </Card>

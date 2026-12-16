@@ -117,7 +117,7 @@ export function Content() {
   const tab = url.get("tab") || "pages";
   return (
     <AdminPage title="Website content" description="Changes go live on the website within about a minute of saving.">
-      <div role="tablist" aria-label="Content" className="border-hairline flex gap-1 border-b">
+      <div role="tablist" aria-label="Content" className="border-line flex gap-1 border-b">
         {TABS.map((t) => (
           <button
             key={t.value}
@@ -128,7 +128,7 @@ export function Content() {
             }}
             className={cn(
               "min-h-11 px-4 text-sm",
-              tab === t.value ? "border-first-flush text-tea-shade border-b-2 font-medium" : "text-cloud-slate",
+              tab === t.value ? "border-fg text-fg border-b-2 font-medium" : "text-muted",
             )}
           >
             {t.label}
@@ -156,8 +156,8 @@ function PageText() {
               url.set({ page: p.page });
             }}
             className={cn(
-              "min-h-11 rounded-[var(--radius-input)] px-3 text-start text-sm",
-              p.page === current.page ? "bg-tea-shade text-mist" : "hover:bg-wash",
+              "min-h-11 px-3 text-start text-sm",
+              p.page === current.page ? "bg-fg text-on-fg" : "hover:bg-wash",
             )}
           >
             {p.label}
@@ -241,9 +241,9 @@ function BlockEditor({
       title={block.label}
       actions={
         updatedAt ? (
-          <span className="text-cloud-slate text-xs">Last saved {dateTime(updatedAt)}</span>
+          <span className="text-muted text-xs">Last saved {dateTime(updatedAt)}</span>
         ) : (
-          <span className="text-cloud-slate text-xs">Not written yet — the site shows a placeholder</span>
+          <span className="text-muted text-xs">Not written yet — the site shows a placeholder</span>
         )
       }
     >
@@ -347,7 +347,7 @@ function Faqs() {
         </Button>
       }
     >
-      <ol className="divide-hairline flex flex-col divide-y">
+      <ol className="divide-line flex flex-col divide-y">
         {faqs.map((f, i) => (
           <li key={f.id} className="flex flex-wrap items-center gap-3 py-2.5">
             <span className="flex gap-1">
@@ -376,7 +376,7 @@ function Faqs() {
             </span>
             <span className="min-w-0 flex-1 text-sm">
               {f.question.en}
-              <span className="text-cloud-slate block text-xs">
+              <span className="text-muted block text-xs">
                 {f.category}
                 {f.answer.en.includes("[[TODO") ? " · answer still a placeholder" : ""}
                 {f.question.ne ? "" : " · no Nepali yet"}

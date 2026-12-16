@@ -16,13 +16,13 @@ const STATE: Record<Night["state"] | "free" | "out", { label: string; cell: stri
   free: { label: "Free", cell: "bg-surface" },
   hold: {
     label: "Held online (unpaid)",
-    cell: "bg-first-flush/25 [background-image:repeating-linear-gradient(45deg,transparent_0_6px,var(--color-hairline-strong)_6px_8px)]",
+    cell: "bg-warning/10 text-warning [background-image:repeating-linear-gradient(45deg,transparent_0_6px,color-mix(in_oklab,var(--color-warning)_25%,transparent)_6px_8px)]",
   },
-  confirmed: { label: "Confirmed", cell: "bg-terrace/25" },
-  "checked-in": { label: "In house", cell: "bg-tea-shade text-mist" },
-  "checked-out": { label: "Checked out", cell: "bg-wash text-cloud-slate" },
-  attention: { label: "Needs attention", cell: "bg-rhododendron/25" },
-  out: { label: "Out of order", cell: "bg-hairline-strong" },
+  confirmed: { label: "Confirmed", cell: "bg-success/15 text-success" },
+  "checked-in": { label: "In house", cell: "bg-fg text-on-fg" },
+  "checked-out": { label: "Checked out", cell: "bg-wash text-muted" },
+  attention: { label: "Needs attention", cell: "bg-danger/15 text-danger" },
+  out: { label: "Out of order", cell: "bg-line-strong" },
 };
 
 export function RoomCalendar() {
@@ -92,7 +92,7 @@ export function RoomCalendar() {
       <ul className="flex flex-wrap gap-4 text-xs" aria-label="Legend">
         {Object.entries(STATE).map(([k, v]) => (
           <li key={k} className="flex items-center gap-1.5">
-            <span aria-hidden className={cn("border-hairline inline-block size-4 rounded border", v.cell)} />
+            <span aria-hidden className={cn("border-line inline-block size-4 rounded border", v.cell)} />
             {v.label}
           </li>
         ))}
@@ -112,7 +112,7 @@ function Grid({ data, today }: { data: S["AdminCalendar"]; today: string }) {
   const byCell = new Map(data.nights.map((n) => [`${n.roomId}|${n.date}`, n]));
   return (
     <div
-      className="rounded-card border-hairline bg-surface overflow-x-auto border"
+      className="border-line bg-surface overflow-x-auto border"
       role="region"
       aria-label="Rooms by date"
       tabIndex={0}
@@ -129,7 +129,7 @@ function Grid({ data, today }: { data: S["AdminCalendar"]; today: string }) {
                 scope="col"
                 className={cn(
                   "min-w-20 px-1 py-2 text-center font-medium whitespace-nowrap",
-                  d === today && "text-terrace",
+                  d === today && "text-muted",
                 )}
               >
                 {dayShort(d)}
@@ -139,13 +139,13 @@ function Grid({ data, today }: { data: S["AdminCalendar"]; today: string }) {
         </thead>
         <tbody>
           {data.rooms.map((r) => (
-            <tr key={r.id} className="border-hairline border-t">
+            <tr key={r.id} className="border-line border-t">
               <th
                 scope="row"
                 className="bg-surface sticky left-0 z-10 px-3 py-2 text-start font-medium whitespace-nowrap"
               >
                 {r.number}
-                <span className="text-cloud-slate block font-normal">{r.roomType.name}</span>
+                <span className="text-muted block font-normal">{r.roomType.name}</span>
               </th>
               {data.dates.map((d, i) => {
                 const n = byCell.get(`${r.id}|${d}`);
@@ -153,7 +153,7 @@ function Grid({ data, today }: { data: S["AdminCalendar"]; today: string }) {
                 const starts = n?.bookingId && n.bookingId !== prev?.bookingId;
                 const state = r.status === "OUT_OF_ORDER" ? STATE.out : n ? STATE[n.state] : STATE.free;
                 return (
-                  <td key={d} className={cn("border-hairline h-12 border-s p-0", state.cell)}>
+                  <td key={d} className={cn("border-line h-12 border-s p-0", state.cell)}>
                     {n?.bookingId ? (
                       <Link
                         href={`/admin/bookings/${n.bookingId}`}

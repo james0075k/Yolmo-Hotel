@@ -9,18 +9,18 @@ import { AdminPage, Card, ErrorBox, Loading, useUrlParams } from "../kit";
 
 /* Token colours via CSS variables (no raw hex in components). */
 const C = {
-  bar: "var(--color-terrace)",
-  bar2: "var(--color-tea-shade)",
-  grid: "var(--color-hairline)",
-  text: "var(--color-cloud-slate)",
+  bar: "var(--color-fg)",
+  bar2: "var(--color-subtle)",
+  grid: "var(--color-line)",
+  text: "var(--color-muted)",
 };
 
 function Kpi({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <div className="rounded-card border-hairline bg-surface flex flex-col gap-1 border p-4">
-      <span className="text-cloud-slate text-sm">{label}</span>
-      <span className="text-tea-shade text-2xl font-medium tabular-nums">{value}</span>
-      {hint && <span className="text-cloud-slate text-xs">{hint}</span>}
+    <div className="border-line bg-surface flex flex-col gap-1 border p-4">
+      <span className="eyebrow text-subtle">{label}</span>
+      <span className="font-display text-fg text-h2 leading-none font-light tabular-nums">{value}</span>
+      {hint && <span className="text-muted text-xs">{hint}</span>}
     </div>
   );
 }
@@ -43,7 +43,7 @@ export function Reports() {
       <div className="flex flex-wrap items-end gap-3">
         {(["from", "to"] as const).map((k) => (
           <div key={k} className="flex flex-col gap-1">
-            <label htmlFor={`report-${k}`} className="text-cloud-slate text-xs">
+            <label htmlFor={`report-${k}`} className="text-muted text-xs">
               {k === "from" ? "From" : "To"}
             </label>
             <Input
@@ -103,9 +103,7 @@ export function Reports() {
               </figcaption>
             </figure>
             <details>
-              <summary className="text-tea-shade min-h-11 cursor-pointer content-center text-sm">
-                Show the numbers
-              </summary>
+              <summary className="text-fg min-h-11 cursor-pointer content-center text-sm">Show the numbers</summary>
               <div className="overflow-x-auto" role="region" aria-label="Nightly figures" tabIndex={0}>
                 <table className="w-full text-sm">
                   <thead>
@@ -126,7 +124,7 @@ export function Reports() {
                   </thead>
                   <tbody>
                     {q.data.days.map((d) => (
-                      <tr key={d.date} className="border-hairline border-t">
+                      <tr key={d.date} className="border-line border-t">
                         <td className="py-1">{dayShort(d.date)}</td>
                         <td className="text-end tabular-nums">
                           {d.occupied}/{d.total}
@@ -142,7 +140,7 @@ export function Reports() {
           </Card>
           <Card title="Where bookings came from">
             {q.data.sources.length === 0 ? (
-              <p className="text-cloud-slate text-sm">No bookings made in this period.</p>
+              <p className="text-muted text-sm">No bookings made in this period.</p>
             ) : (
               <ul className="flex flex-col gap-2 text-sm">
                 {q.data.sources.map((s) => {
@@ -151,7 +149,7 @@ export function Reports() {
                     <li key={s.source} className="grid grid-cols-[7rem_1fr_4rem] items-center gap-3">
                       <span>{s.source}</span>
                       <span className="bg-wash h-3 overflow-hidden rounded">
-                        <span className="bg-tea-shade block h-full" style={{ width: `${String(pct)}%` }} />
+                        <span className="bg-fg block h-full" style={{ width: `${String(pct)}%` }} />
                       </span>
                       <span className="text-end tabular-nums">
                         {s.bookings} ({pct}%)

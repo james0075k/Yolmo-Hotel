@@ -13,22 +13,19 @@ import { homeFor, useMe } from "../shell";
 type Row = S["AdminDashboard"]["arrivals"][number];
 
 function GuestList({ rows, empty }: { rows: Row[]; empty: string }) {
-  if (rows.length === 0) return <p className="text-cloud-slate text-sm">{empty}</p>;
+  if (rows.length === 0) return <p className="text-muted text-sm">{empty}</p>;
   return (
-    <ul className="divide-hairline flex flex-col divide-y">
+    <ul className="divide-line flex flex-col divide-y">
       {rows.map((r) => (
         <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
-          <Link
-            href={`/admin/bookings/${r.id}`}
-            className="text-tea-shade font-medium underline-offset-4 hover:underline"
-          >
+          <Link href={`/admin/bookings/${r.id}`} className="text-fg font-medium underline-offset-4 hover:underline">
             {r.guest}
           </Link>
-          <span className="text-cloud-slate text-sm">
+          <span className="text-muted text-sm">
             {r.rooms.length ? `Room ${r.rooms.join(", ")}` : "No room assigned"} · {r.ref}
           </span>
           <span className="flex items-center gap-2">
-            {r.balancePaisa > 0 && <span className="text-rhododendron text-sm">Owes {npr(r.balancePaisa)}</span>}
+            {r.balancePaisa > 0 && <span className="text-danger text-sm">Owes {npr(r.balancePaisa)}</span>}
             <StatusBadge status={r.status} />
           </span>
         </li>
@@ -40,19 +37,16 @@ function GuestList({ rows, empty }: { rows: Row[]; empty: string }) {
 function Stat({ label, value, href }: { label: string; value: string | number; href?: string }) {
   const body = (
     <>
-      <span className="text-cloud-slate text-sm">{label}</span>
-      <span className="text-tea-shade text-2xl font-medium tabular-nums">{value}</span>
+      <span className="eyebrow text-subtle">{label}</span>
+      <span className="font-display text-fg text-h2 leading-none font-light tabular-nums">{value}</span>
     </>
   );
   return href ? (
-    <Link
-      href={href}
-      className="rounded-card border-hairline bg-surface hover:border-terrace flex flex-col gap-1 border p-4"
-    >
+    <Link href={href} className="border-line bg-surface hover:border-muted flex flex-col gap-1 border p-4">
       {body}
     </Link>
   ) : (
-    <div className="rounded-card border-hairline bg-surface flex flex-col gap-1 border p-4">{body}</div>
+    <div className="border-line bg-surface flex flex-col gap-1 border p-4">{body}</div>
   );
 }
 
@@ -110,7 +104,7 @@ export function Dashboard() {
       <div className="grid gap-4 lg:grid-cols-3">
         <Card title="Experiences today">
           {d.experiencesToday.length === 0 ? (
-            <p className="text-cloud-slate text-sm">Nothing booked today.</p>
+            <p className="text-muted text-sm">Nothing booked today.</p>
           ) : (
             <ul className="flex flex-col gap-2 text-sm">
               {d.experiencesToday.map((e) => (
@@ -118,7 +112,7 @@ export function Dashboard() {
                   <span>
                     {time(e.startsAt)} · {e.name}
                   </span>
-                  <span className="text-cloud-slate tabular-nums">
+                  <span className="text-muted tabular-nums">
                     {e.booked}/{e.capacity}
                   </span>
                 </li>
@@ -154,24 +148,23 @@ export function Dashboard() {
         {d.money ? (
           <Card title="This month">
             <p className="flex flex-col">
-              <span className="text-cloud-slate text-sm">Payments received (after refunds)</span>
-              <span className="text-tea-shade text-2xl font-medium tabular-nums">{npr(d.money.revenueMtdPaisa)}</span>
+              <span className="text-muted text-sm">Payments received (after refunds)</span>
+              <span className="font-display text-fg text-h2 leading-none font-light tabular-nums">
+                {npr(d.money.revenueMtdPaisa)}
+              </span>
             </p>
             <p className="text-sm">{d.money.bookingsMtd} bookings made</p>
             <div>
-              <p className="text-cloud-slate mb-2 text-sm">Rooms sold, next 7 nights</p>
+              <p className="text-muted mb-2 text-sm">Rooms sold, next 7 nights</p>
               <ul className="flex items-end gap-1.5" aria-label="Occupancy for the next 7 nights">
                 {d.money.occupancyNext7.map((o) => {
                   const pct = o.total ? Math.round((o.occupied / o.total) * 100) : 0;
                   return (
                     <li key={o.date} className="flex flex-1 flex-col items-center gap-1">
                       <span className="bg-wash relative h-20 w-full overflow-hidden rounded">
-                        <span
-                          className="bg-terrace absolute inset-x-0 bottom-0"
-                          style={{ height: `${String(pct)}%` }}
-                        />
+                        <span className="bg-muted absolute inset-x-0 bottom-0" style={{ height: `${String(pct)}%` }} />
                       </span>
-                      <span className="text-cloud-slate text-[0.7rem]">{dayShort(o.date).split(" ")[0]}</span>
+                      <span className="text-muted text-[0.7rem]">{dayShort(o.date).split(" ")[0]}</span>
                       <span className="sr-only">
                         {dayShort(o.date)}: {o.occupied} of {o.total} rooms ({pct}%)
                       </span>

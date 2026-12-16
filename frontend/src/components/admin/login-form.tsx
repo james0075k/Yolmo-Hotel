@@ -49,12 +49,12 @@ export function LoginForm() {
         e.preventDefault();
         if (!busy) void submit();
       }}
-      className="rounded-card border-hairline bg-surface flex w-full max-w-sm flex-col gap-5 border p-8"
+      className="border-line bg-surface flex w-full max-w-md flex-col gap-6 border p-10 sm:p-12"
       noValidate
     >
       <div>
-        <p className="font-display text-tea-shade text-2xl">Yolmo Hotel</p>
-        <h1 className="text-cloud-slate mt-1 text-sm">Staff sign-in</h1>
+        <p className="font-display text-fg text-h2 leading-none font-light">Yolmo</p>
+        <h1 className="eyebrow text-subtle mt-3">Staff sign-in</h1>
       </div>
       {!needCode ? (
         <>
@@ -106,7 +106,7 @@ export function LoginForm() {
         </Field>
       )}
       {error && (
-        <p role="alert" className="text-rhododendron text-sm">
+        <p role="alert" className="text-danger text-sm">
           {error}
         </p>
       )}

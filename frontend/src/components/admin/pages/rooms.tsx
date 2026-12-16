@@ -97,7 +97,7 @@ export function Rooms() {
             title={
               <span>
                 {t.name.en}{" "}
-                <span className="text-cloud-slate text-sm font-normal">
+                <span className="text-muted text-sm font-normal">
                   · from {npr(t.baseRatePaisa)} · sleeps {t.maxAdults}+{t.maxChildren}
                   {t.isActive ? "" : " · hidden"}
                 </span>
@@ -390,8 +390,8 @@ function RoomList({ type, onChange }: { type: RoomType; onChange: () => void }) 
   });
   return (
     <div className="flex flex-col gap-2">
-      <h3 className="text-tea-shade text-sm font-medium">Rooms</h3>
-      <ul className="divide-hairline flex flex-col divide-y text-sm">
+      <h3 className="text-fg text-sm font-medium">Rooms</h3>
+      <ul className="divide-line flex flex-col divide-y text-sm">
         {type.rooms.map((r) => (
           <li key={r.id} className="flex flex-wrap items-center gap-3 py-2">
             <span className="w-16 font-medium">{r.number}</span>

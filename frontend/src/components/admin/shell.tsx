@@ -149,7 +149,7 @@ function Nav({ me, onNavigate }: { me: Me; onNavigate?: () => void }) {
   const pathname = usePathname();
   const items = NAV.filter((n) => n.needs.some((p) => me.permissions.includes(p)));
   return (
-    <nav aria-label="Admin" className="flex flex-col gap-0.5">
+    <nav aria-label="Admin" className="flex flex-col">
       {items.map((n) => {
         const active = n.href === "/admin" ? pathname === "/admin" : pathname.startsWith(n.href);
         return (
@@ -159,11 +159,13 @@ function Nav({ me, onNavigate }: { me: Me; onNavigate?: () => void }) {
             onClick={onNavigate}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "flex min-h-11 items-center gap-3 rounded-[var(--radius-input)] px-3 text-sm transition-colors",
-              active ? "bg-tea-shade text-mist" : "text-ink hover:bg-wash",
+              "flex min-h-11 items-center gap-3 border-s-2 px-4 text-sm transition-colors duration-150",
+              active
+                ? "border-fg bg-soft text-fg font-medium"
+                : "text-muted hover:bg-soft hover:text-fg border-transparent",
             )}
           >
-            <n.icon aria-hidden className="size-4.5 shrink-0" strokeWidth={1.5} />
+            <n.icon aria-hidden className="size-4.5 shrink-0" strokeWidth={1.25} />
             {n.label}
           </Link>
         );
@@ -202,20 +204,23 @@ function Shell({ children }: { children: ReactNode }) {
     <MeContext.Provider value={user}>
       <a
         href="#admin-main"
-        className="bg-first-flush text-on-gold sr-only z-50 rounded px-4 py-2 focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+        className="bg-fg text-on-fg sr-only z-50 px-4 py-2 focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
       >
         Skip to content
       </a>
-      <div className="bg-mist flex min-h-dvh">
-        <aside className="border-hairline bg-surface hidden w-60 shrink-0 flex-col gap-6 border-e p-4 lg:flex">
-          <p className="font-display text-tea-shade px-3 text-xl">Yolmo admin</p>
+      <div className="bg-soft flex min-h-dvh">
+        <aside className="border-line bg-surface sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-8 overflow-y-auto border-e py-6 lg:flex">
+          <p className="flex flex-col gap-1 px-6">
+            <span className="font-display text-fg text-2xl leading-none font-light">Yolmo</span>
+            <span className="eyebrow text-subtle">Admin</span>
+          </p>
           <Nav me={user} />
         </aside>
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="border-hairline bg-surface sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b px-4">
+          <header className="border-line bg-surface sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b px-4 sm:px-6">
             <button
               type="button"
-              className="hover:bg-wash inline-flex size-11 items-center justify-center rounded-full lg:hidden"
+              className="hover:bg-wash inline-flex size-11 items-center justify-center lg:hidden"
               aria-expanded={menu}
               aria-controls="admin-mobile-nav"
               aria-label={menu ? "Close menu" : "Open menu"}
@@ -223,26 +228,30 @@ function Shell({ children }: { children: ReactNode }) {
                 setMenu((m) => !m);
               }}
             >
-              {menu ? <X aria-hidden className="size-5" /> : <Menu aria-hidden className="size-5" />}
+              {menu ? (
+                <X aria-hidden className="size-5" strokeWidth={1.25} />
+              ) : (
+                <Menu aria-hidden className="size-5" strokeWidth={1.25} />
+              )}
             </button>
-            <span className="text-cloud-slate truncate text-sm">
+            <span className="text-muted min-w-0 truncate text-sm">
               {user.name} · {user.role.replace("_", " ").toLowerCase()}
             </span>
             <div className="flex items-center gap-1">
               <Link
                 href="/admin/account"
-                className="text-tea-shade min-h-11 content-center px-3 text-sm underline-offset-4 hover:underline"
+                className="eyebrow text-fg min-h-11 content-center px-3 whitespace-nowrap underline-offset-[6px] hover:underline"
               >
                 My account
               </Link>
               <Button variant="ghost" size="sm" onClick={() => void signOut()}>
-                <LogOut aria-hidden className="size-4" />
+                <LogOut aria-hidden className="size-4" strokeWidth={1.25} />
                 Sign out
               </Button>
             </div>
           </header>
           {menu && (
-            <div id="admin-mobile-nav" className="border-hairline bg-surface border-b p-3 lg:hidden">
+            <div id="admin-mobile-nav" className="border-line bg-surface border-b py-3 lg:hidden">
               <Nav
                 me={user}
                 onNavigate={() => {
@@ -252,15 +261,15 @@ function Shell({ children }: { children: ReactNode }) {
             </div>
           )}
           {needs2fa && (
-            <p className="bg-first-flush/30 flex flex-wrap items-center gap-2 px-4 py-2 text-sm">
-              <ShieldAlert aria-hidden className="size-4" />
+            <p className="border-warning bg-warning/5 text-fg flex flex-wrap items-center gap-2 border-b px-4 py-3 text-sm sm:px-6">
+              <ShieldAlert aria-hidden className="text-warning size-4" strokeWidth={1.25} />
               Owners and managers should turn on two-step sign-in.
               <Link href="/admin/account" className="font-medium underline underline-offset-4">
                 Set it up now
               </Link>
             </p>
           )}
-          <main id="admin-main" className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6">
+          <main id="admin-main" className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-8 lg:py-10">
             {allowed ? (
               <SegmentSlot>{children}</SegmentSlot>
             ) : (

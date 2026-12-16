@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Staff sign-in" };
 export default function LoginPage() {
   return (
     <AdminProviders withShell={false}>
-      <main id="main" className="bg-mist flex min-h-dvh items-center justify-center p-4">
+      <main id="main" className="bg-soft flex min-h-dvh items-center justify-center p-4">
         <Suspense>
           <LoginForm />
         </Suspense>

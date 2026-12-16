@@ -55,7 +55,7 @@ export function TiptapEditor({
     },
   });
 
-  if (!editor) return <div className="rounded-input border-hairline-strong bg-surface min-h-56 border" />;
+  if (!editor) return <div className="border-line-strong bg-surface min-h-56 border" />;
 
   const tools: { label: string; icon: LucideIcon; run: () => void; active: boolean }[] = [
     {
@@ -111,11 +111,11 @@ export function TiptapEditor({
   ];
 
   return (
-    <div className="rounded-input border-hairline-strong bg-surface focus-within:border-tea-shade border">
+    <div className="border-line-strong bg-surface focus-within:border-fg border">
       <div
         role="toolbar"
         aria-label={`${label} formatting`}
-        className="border-hairline flex flex-wrap gap-0.5 border-b p-1"
+        className="border-line flex flex-wrap gap-0.5 border-b p-1"
       >
         {tools.map((t) => (
           <button
@@ -126,7 +126,7 @@ export function TiptapEditor({
             onClick={t.run}
             className={cn(
               "inline-flex size-11 items-center justify-center rounded",
-              t.active ? "bg-tea-shade text-mist" : "hover:bg-wash",
+              t.active ? "bg-fg text-on-fg" : "hover:bg-wash",
             )}
           >
             <t.icon aria-hidden className="size-4" strokeWidth={1.75} />

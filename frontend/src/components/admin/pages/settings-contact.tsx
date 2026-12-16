@@ -86,9 +86,9 @@ export function LocationFields({
   };
 
   return (
-    <div className="border-hairline flex flex-col gap-4 border-t pt-4">
-      <h3 className="text-tea-shade flex items-center gap-2 font-semibold">
-        <MapPin aria-hidden className="size-4" strokeWidth={1.5} /> Map on the contact page
+    <div className="border-line flex flex-col gap-4 border-t pt-4">
+      <h3 className="text-fg flex items-center gap-2 font-semibold">
+        <MapPin aria-hidden className="size-4" strokeWidth={1.25} /> Map on the contact page
       </h3>
 
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
@@ -119,7 +119,7 @@ export function LocationFields({
         </Button>
       </div>
       {note && (
-        <p role="status" className={note.ok ? "text-terrace text-sm" : "text-cloud-slate text-sm"}>
+        <p role="status" className={note.ok ? "text-muted text-sm" : "text-muted text-sm"}>
           {note.text}
         </p>
       )}
@@ -181,7 +181,7 @@ export function LocationFields({
       </Field>
 
       <div className="flex flex-col gap-3">
-        <p role="note" className={target.source === "pin" ? "text-terrace text-sm" : "text-cloud-slate text-sm"}>
+        <p role="note" className={target.source === "pin" ? "text-muted text-sm" : "text-muted text-sm"}>
           {SOURCE_TEXT[target.source]}
         </p>
         <div className="flex flex-wrap gap-2">
@@ -201,7 +201,7 @@ export function LocationFields({
             rel="noopener noreferrer"
             className={buttonVariants({ variant: "ghost", size: "sm" })}
           >
-            Check in Google Maps <ExternalLink aria-hidden className="size-4" strokeWidth={1.5} />
+            Check in Google Maps <ExternalLink aria-hidden className="size-4" strokeWidth={1.25} />
           </a>
           {target.source === "pin" && (
             <Button
@@ -217,7 +217,7 @@ export function LocationFields({
           )}
         </div>
         {preview && (
-          <div className="rounded-card border-hairline relative aspect-[16/9] overflow-hidden border">
+          <div className="border-line relative aspect-[16/9] overflow-hidden border">
             <iframe
               title="Map preview"
               src={links.embed}
@@ -251,7 +251,7 @@ export function SocialForm({ value, onSave, busy }: { value: Social; onSave: (v:
 
   return (
     <Card title="Social media (shown on the contact page and footer)">
-      <p className="text-cloud-slate text-sm">Leave a box empty to hide that link. Links open in a new tab.</p>
+      <p className="text-muted text-sm">Leave a box empty to hide that link. Links open in a new tab.</p>
       <div className="grid gap-3 sm:grid-cols-2">
         {SOCIAL.map(({ key, label }) => (
           <Field key={key} label={label} error={errorFor(key, label)}>

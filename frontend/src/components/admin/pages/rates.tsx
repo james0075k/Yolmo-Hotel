@@ -166,7 +166,7 @@ function RateGrid({ roomTypeId, from }: { roomTypeId: string; from: string }) {
   return (
     <div className="flex flex-col gap-4">
       <div
-        className="rounded-card border-hairline bg-surface overflow-x-auto border select-none"
+        className="border-line bg-surface overflow-x-auto border select-none"
         role="region"
         aria-label={`Rates for ${g.roomType.name}`}
         tabIndex={0}
@@ -175,7 +175,7 @@ function RateGrid({ roomTypeId, from }: { roomTypeId: string; from: string }) {
           <thead>
             <tr>
               <th scope="col" className="bg-surface sticky left-0 z-10 px-3 py-2 text-start">
-                Rate <span className="text-cloud-slate font-normal">(base {npr(g.roomType.baseRatePaisa)})</span>
+                Rate <span className="text-muted font-normal">(base {npr(g.roomType.baseRatePaisa)})</span>
               </th>
               {g.dates.map((d) => (
                 <th key={d} scope="col" className="min-w-20 px-1 py-1 text-center">
@@ -195,7 +195,7 @@ function RateGrid({ roomTypeId, from }: { roomTypeId: string; from: string }) {
           </thead>
           <tbody>
             {g.plans.map((p) => (
-              <tr key={p.id} className="border-hairline border-t">
+              <tr key={p.id} className="border-line border-t">
                 <th scope="row" className="bg-surface sticky left-0 z-10 px-3 py-2 text-start whitespace-nowrap">
                   <button
                     type="button"
@@ -207,7 +207,7 @@ function RateGrid({ roomTypeId, from }: { roomTypeId: string; from: string }) {
                   >
                     {p.name.en}
                   </button>
-                  <span className="text-cloud-slate block font-normal">
+                  <span className="text-muted block font-normal">
                     {p.code}
                     {p.isActive ? "" : " · off"}
                   </span>
@@ -218,16 +218,16 @@ function RateGrid({ roomTypeId, from }: { roomTypeId: string; from: string }) {
                   const on = selected.has(k);
                   const value = o?.pricePaisa ?? g.roomType.baseRatePaisa;
                   return (
-                    <td key={d} className="border-hairline border-s p-0">
+                    <td key={d} className="border-line border-s p-0">
                       <button
                         type="button"
                         aria-pressed={on}
                         aria-label={`${p.name.en}, ${dayShort(d)}: ${npr(value)}${o?.closed ? ", closed" : ""}${o?.pricePaisa ? "" : " (base)"}`}
                         className={cn(
                           "flex h-12 w-full flex-col items-center justify-center gap-0.5 tabular-nums transition-colors",
-                          o?.closed && "bg-hairline-strong text-cloud-slate",
-                          o?.pricePaisa && !o.closed && "text-terrace font-medium",
-                          on && "bg-first-flush text-on-gold outline-tea-shade outline-2 -outline-offset-2",
+                          o?.closed && "bg-line-strong text-muted",
+                          o?.pricePaisa && !o.closed && "text-muted font-medium",
+                          on && "bg-fg text-on-fg outline-fg outline-2 -outline-offset-2",
                         )}
                         onPointerDown={(e) => {
                           e.preventDefault();
@@ -259,7 +259,7 @@ function RateGrid({ roomTypeId, from }: { roomTypeId: string; from: string }) {
       {selected.size > 0 && (
         <Card
           title={`${String(selected.size)} night${selected.size === 1 ? "" : "s"} selected`}
-          className="border-tea-shade sticky bottom-4 z-20 shadow-lg"
+          className="border-fg sticky bottom-4 z-20 shadow-lg"
         >
           <div className="flex flex-wrap items-end gap-3">
             <MoneyField label="Price per night" value={price} onChange={setPrice} className="w-56" />
@@ -385,12 +385,12 @@ function Plans({ roomTypeId, plans, onSaved }: { roomTypeId: string; plans: Plan
         </Button>
       }
     >
-      <ul className="divide-hairline flex flex-col divide-y text-sm">
+      <ul className="divide-line flex flex-col divide-y text-sm">
         {plans.map((p) => (
           <li key={p.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
             <span>
-              <span className="font-medium">{p.name.en}</span> <span className="text-cloud-slate">({p.code})</span>
-              <span className="text-cloud-slate block text-xs">
+              <span className="font-medium">{p.name.en}</span> <span className="text-muted">({p.code})</span>
+              <span className="text-muted block text-xs">
                 {p.breakfastIncluded ? "Breakfast included" : "Room only"} ·{" "}
                 {p.refundable ? `Free cancellation until ${String(p.cancellationDays)} days before` : "Non-refundable"}{" "}
                 · min {p.minNights} night{p.minNights === 1 ? "" : "s"}
