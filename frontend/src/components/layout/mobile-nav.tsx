@@ -10,7 +10,7 @@ const loadSheet = () => import("./mobile-nav-sheet");
 const MobileNavSheet = dynamic(loadSheet, { ssr: false });
 
 /**
- * Menu button for < 1024px. The button is server-rendered; the sheet (Radix Dialog) downloads on the first sign of
+ * Menu button for < 1280px. The button is server-rendered; the sheet (Radix Dialog) downloads on the first sign of
  * intent (hover, focus, touch) so it is ready by the time the click lands, and is never in the first-load bundle.
  */
 export function MobileNav({ onPhoto }: { onPhoto: boolean }) {
@@ -38,8 +38,8 @@ export function MobileNav({ onPhoto }: { onPhoto: boolean }) {
           setOpen(true);
         }}
         className={cn(
-          "inline-flex size-11 items-center justify-center rounded-full lg:hidden",
-          onPhoto ? "text-on-photo hover:bg-white/10" : "text-tea-shade hover:bg-wash",
+          "inline-flex size-11 items-center justify-center xl:hidden",
+          onPhoto ? "text-on-photo hover:bg-on-photo/10" : "text-fg hover:bg-wash",
         )}
       >
         <MenuIcon active={open} size={24} />

@@ -60,6 +60,7 @@
     "terms": "Terms",
     "cancellation": "Cancellation policy",
     "checkRates": "Check rates",
+    "bookNow": "Book now",
     "bookBarText": "Plan your stay in Ilam",
     "themeToggle": "Switch light or dark theme",
     "themeToDark": "Switch to dark theme",
@@ -74,7 +75,10 @@
     "phone": "[[TODO: phone / WhatsApp]]",
     "email": "[[TODO: reservations email]]",
     "copyright": "© {year} Yolmo Hotel, Ilam",
-    "follow": "Follow us"
+    "follow": "Follow us",
+    "newsletterTitle": "Letters from tea country",
+    "newsletterBody": "A few notes a year on the flush, the festivals and quiet weeks to visit.",
+    "legal": "Legal"
   },
   "ui": {
     "close": "Close",

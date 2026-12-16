@@ -47,7 +47,7 @@ describe("Header", () => {
       setScroll(100);
     });
     expect(header).not.toHaveClass("bg-transparent");
-    expect(header).toHaveClass("text-tea-shade");
+    expect(header).toHaveClass("text-fg");
   });
 
   it("is solid from the start on normal pages and marks the current page", () => {
@@ -57,10 +57,10 @@ describe("Header", () => {
     expect(screen.getByRole("link", { name: "Rooms" })).toHaveAttribute("aria-current", "page");
   });
 
-  it("has a labelled main nav, a check-rates link and a language switch in Nepali", () => {
+  it("has a labelled main nav, a book-now link and a language switch in Nepali", () => {
     renderIntl(<Header />);
     expect(screen.getByRole("navigation", { name: "Main" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Check rates" })).toHaveAttribute("href", "/book");
+    expect(screen.getByRole("link", { name: "Book now" })).toHaveAttribute("href", "/book");
     const lang = screen.getByRole("link", { name: /नेपाली/ });
     expect(lang).toHaveAttribute("lang", "ne");
   });
@@ -104,7 +104,7 @@ describe("StickyBookBar", () => {
     });
     expect(bar).toHaveAttribute("data-state", "shown");
     expect(bar).not.toHaveAttribute("inert");
-    expect(screen.getByRole("link", { name: "Check rates" })).toHaveAttribute("href", "/book");
+    expect(screen.getByRole("link", { name: "Book now" })).toHaveAttribute("href", "/book");
     unmount();
 
     pathname.current = "/book";

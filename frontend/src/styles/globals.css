@@ -173,6 +173,25 @@
   }
 }
 
+/* Dark scope: inside the footer, the mobile menu and other black bands, the role colours re-point to their on-dark
+   versions, so every component (fields, buttons, links, focus halo) just works there without extra classes. */
+@utility tone-dark {
+  --color-page: var(--color-band);
+  --color-surface: var(--color-band);
+  --color-soft: rgb(255 255 255 / 0.04);
+  --color-fg: var(--color-on-band);
+  --color-on-fg: var(--color-band);
+  --color-muted: var(--color-band-muted);
+  --color-subtle: var(--color-band-muted);
+  --color-line: rgb(255 255 255 / 0.14);
+  --color-line-strong: rgb(255 255 255 / 0.45);
+  --color-wash: rgb(255 255 255 / 0.06);
+  --color-danger: #e8a3a3;
+  --color-success: #9fcfaf;
+  background-color: var(--color-band);
+  color: var(--color-on-band);
+}
+
 /* Skeleton shimmer in --color-soft. */
 @utility shimmer {
   background-color: var(--color-soft);
@@ -270,6 +289,13 @@ html.lenis body {
 }
 
 /* ── Keyframes (state changes: steep; entrances: mist) ── */
+/* Menu links and reveals: fade + 16px rise. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
 @keyframes shimmer {
   from {
     background-position: 100% 0;

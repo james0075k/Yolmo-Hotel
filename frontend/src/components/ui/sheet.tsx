@@ -12,6 +12,8 @@ const sides = {
   /** Mobile booking, filters: slides up. */
   bottom:
     "inset-x-0 bottom-0 max-h-[92dvh] border-t border-line pb-[max(1.5rem,env(safe-area-inset-bottom))] data-[state=open]:animate-[sheet-up_var(--duration-sheet)_var(--ease-mist)] data-[state=closed]:animate-[sheet-down_var(--duration-menu)_var(--ease-steep)]",
+  /** Full-screen overlay (mobile menu). Fades in; children can stagger with `animate-[rise-in…]`. */
+  full: "inset-0 h-dvh w-full data-[state=open]:animate-[fade-in_var(--duration-sheet)_var(--ease-mist)] data-[state=closed]:animate-[fade-out_var(--duration-menu)_var(--ease-steep)]",
   /** Navigation: full height from the end edge. */
   end: "inset-y-0 end-0 h-dvh w-[min(100vw,26rem)] data-[state=open]:animate-[sheet-in-end_var(--duration-sheet)_var(--ease-mist)] data-[state=closed]:animate-[sheet-out-end_var(--duration-menu)_var(--ease-steep)]",
 } as const;
