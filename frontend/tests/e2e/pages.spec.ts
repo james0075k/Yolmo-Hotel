@@ -87,7 +87,7 @@ test.describe("with the API (seed data)", () => {
 
   test("experiences are grouped by category and link to detail pages", async ({ page }) => {
     await page.goto("/experiences");
-    await expect(page.getByRole("heading", { level: 2, name: "Tea" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "Tea", exact: true })).toBeVisible();
     await page.getByRole("link", { name: "Tea tasting", exact: true }).first().click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tea tasting");
   });
@@ -109,7 +109,7 @@ test.describe("with the API (seed data)", () => {
     await page.getByRole("button", { name: "Send enquiry" }).click();
     await expect(page.getByText("Enter an email like name@example.com.")).toBeVisible();
     await page.getByLabel("Full name").fill("E2E Guest");
-    await page.getByLabel("Email").fill("e2e@example.com");
+    await page.locator("main").getByLabel("Email").fill("e2e@example.com");
     await page.getByLabel("Phone (with country code)").fill("+977 9800000000");
     await page.getByLabel("Tell us about your plans").fill("A quiet dinner for ten on the terrace.");
     await page.getByRole("button", { name: "Send enquiry" }).click();
