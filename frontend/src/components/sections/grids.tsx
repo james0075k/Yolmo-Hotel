@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import type { ReactNode } from "react";
 import { isAmenityKey } from "@/components/icons/amenities";
 import { ExperienceCard } from "@/components/ui/experience-card";
 import { ReviewCard } from "@/components/ui/review-card";
@@ -6,35 +7,51 @@ import { RoomCard } from "@/components/ui/room-card";
 import type { Schemas } from "@/lib/api/server";
 import { categoryPlaceholder, firstImage } from "@/lib/placeholder-images";
 
-/** Room types → RoomCards (server component: all copy from messages, data from the API). */
-/** `eager`: the grid is near the top of the page → the first photo is the LCP image, don't lazy-load it. */
-export async function RoomGrid({ rooms, eager = false }: { rooms: Schemas["RoomType"][]; eager?: boolean }) {
+/** Room types → RoomCard elements (server: all copy from messages, data from the API). Used by RoomGrid and the
+ * filterable rooms list. `eager`: the first photo is the LCP image, don't lazy-load it. */
+export async function roomCards(
+  rooms: Schemas["RoomType"][],
+  eager = false,
+): Promise<{ slug: string; node: ReactNode }[]> {
   const t = await getTranslations();
+  return rooms.map((r, i) => ({
+    slug: r.slug,
+    node: (
+      <RoomCard
+        slug={r.slug}
+        name={r.name}
+        summary={r.summary}
+        image={(({ url, alt }) => ({ src: url, alt }))(firstImage(r.images, "suite", r.name))}
+        images={r.images.map(({ url, alt }) => ({ src: url, alt }))}
+        facts={{
+          size: t("common.sizeArea", { m2: r.sizeM2, ft: Math.round(r.sizeM2 * 10.7639) }),
+          guests: t("common.upTo", { n: r.maxAdults + r.maxChildren }),
+          bed: r.bedType,
+        }}
+        amenities={r.amenities.filter(isAmenityKey).map((key) => ({ key, label: t(`amenities.${key}`) }))}
+        fromPaisa={r.fromPaisa}
+        priority={eager && i === 0}
+        labels={{
+          from: t("common.from"),
+          perNight: t("common.perNight"),
+          priceNote: t("ui.priceNote"),
+          view: t("rooms.view"),
+          checkRates: t("common.checkRates"),
+          carousel: { previous: t("ui.previousPhoto"), next: t("ui.nextPhoto"), photo: t.raw("ui.photo") as string },
+        }}
+      />
+    ),
+  }));
+}
+
+/** Two-column room grid (one column on phones). */
+export async function RoomGrid({ rooms, eager = false }: { rooms: Schemas["RoomType"][]; eager?: boolean }) {
+  const cards = await roomCards(rooms, eager);
   return (
-    <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {rooms.map((r, i) => (
-        <li key={r.slug} className="min-w-0">
-          <RoomCard
-            slug={r.slug}
-            name={r.name}
-            summary={r.summary}
-            image={(({ url, alt }) => ({ src: url, alt }))(firstImage(r.images, "suite", r.name))}
-            facts={{
-              size: `${String(r.sizeM2)} m²`,
-              guests: t("common.upTo", { n: r.maxAdults + r.maxChildren }),
-              bed: r.bedType,
-            }}
-            amenities={r.amenities.filter(isAmenityKey).map((key) => ({ key, label: t(`amenities.${key}`) }))}
-            fromPaisa={r.fromPaisa}
-            priority={eager && i === 0}
-            labels={{
-              from: t("common.from"),
-              perNight: t("common.perNight"),
-              priceNote: t("ui.priceNote"),
-              view: t("rooms.view"),
-              checkRates: t("common.checkRates"),
-            }}
-          />
+    <ul className="grid gap-8 md:grid-cols-2 lg:gap-10">
+      {cards.map((c) => (
+        <li key={c.slug} className="min-w-0">
+          {c.node}
         </li>
       ))}
     </ul>
@@ -50,7 +67,7 @@ export async function ExperienceGrid({
 }) {
   const t = await getTranslations();
   return (
-    <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
       {experiences.map((e, i) => {
         const img = firstImage(e.images, categoryPlaceholder(e.category), e.name);
         const hours =
@@ -80,7 +97,7 @@ export async function ExperienceGrid({
 export async function ReviewGrid({ reviews }: { reviews: Schemas["Review"][] }) {
   const t = await getTranslations("ui");
   return (
-    <ul className="grid gap-6 md:grid-cols-3">
+    <ul className="grid gap-10 md:grid-cols-3 md:gap-12">
       {reviews.map((r) => (
         <li key={r.id} className="min-w-0">
           <ReviewCard

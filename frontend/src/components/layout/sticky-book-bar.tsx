@@ -18,6 +18,8 @@ export function StickyBookBar() {
   const pathname = usePathname();
   const past = useScrolledPast(480);
   if (pathname.startsWith("/book") || pathname.startsWith("/my-booking")) return null;
+  // Room pages have their own bar (price + "Check rates" for that room): RoomMobileBar.
+  if (/^\/rooms\/[^/]+$/.test(pathname)) return null;
 
   return (
     <div

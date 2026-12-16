@@ -17,7 +17,7 @@ export default function SiteError({ error, reset }: { error: Error & { digest?: 
   return (
     <section role="alert" className="container-site section-y measure flex flex-col gap-4">
       <h1 className="text-h2">{t("title")}</h1>
-      <p className="text-lead text-cloud-slate">{t("body")}</p>
+      <p className="text-lead text-muted">{t("body")}</p>
       <div className="flex flex-wrap gap-3">
         <Button onClick={reset}>
           <RotateCw aria-hidden className="size-4" strokeWidth={1.5} />
@@ -30,7 +30,7 @@ export default function SiteError({ error, reset }: { error: Error & { digest?: 
           </a>
         )}
       </div>
-      {error.digest && <p className="text-cloud-slate text-caption">#{error.digest}</p>}
+      {error.digest && <p className="text-muted text-caption">#{error.digest}</p>}
     </section>
   );
 }

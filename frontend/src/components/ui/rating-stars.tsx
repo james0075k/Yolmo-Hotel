@@ -9,11 +9,11 @@ export function RatingStars({ value, label, className }: { value: number; label:
       {[0, 1, 2, 3, 4].map((i) => {
         const fill = Math.max(0, Math.min(1, clamped - i)); // 0, 0.5 or 1 for this star
         return (
-          <span key={i} className="relative inline-block size-4">
-            <Star aria-hidden className="text-hairline-strong absolute inset-0 size-4" strokeWidth={1.5} />
+          <span key={i} className="relative inline-block size-3.5">
+            <Star aria-hidden className="text-line-strong absolute inset-0 size-3.5" strokeWidth={1.25} />
             {fill > 0 && (
               <span className="absolute inset-0 overflow-hidden" style={{ width: `${String(fill * 100)}%` }}>
-                <Star aria-hidden className="fill-first-flush text-first-flush size-4" strokeWidth={1.5} />
+                <Star aria-hidden className="fill-fg text-fg size-3.5" strokeWidth={1.25} />
               </span>
             )}
           </span>

@@ -58,14 +58,14 @@ export default async function PostPage({ params }: { params: Params }) {
           items: [{ label: c("home"), href: "/" }, { label: p("journal"), href: "/journal" }, { label: post.title }],
         }}
       >
-        <p className="text-cloud-slate mt-4 text-sm">
+        <p className="text-muted mt-4 text-sm">
           {t("by", { author: post.authorName })} ·{" "}
           <time dateTime={post.publishedAt}>{fmt.format(new Date(post.publishedAt))}</time>
         </p>
       </PageHeader>
       <div className="container-site flex flex-col gap-10 pb-(--section-y)">
         {post.cover && (
-          <div className="rounded-glass relative aspect-[16/9] overflow-hidden">
+          <div className="relative aspect-[16/9] overflow-hidden">
             <Image
               src={post.cover.url}
               alt={post.cover.alt}

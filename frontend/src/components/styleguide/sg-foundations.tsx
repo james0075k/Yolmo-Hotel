@@ -72,9 +72,9 @@ export function SgFoundations() {
         <div className="grid gap-6 sm:grid-cols-4">
           {(
             [
-              ["rounded-input", t("shape.input")],
-              ["rounded-card", t("shape.card")],
-              ["rounded-glass", t("shape.glass")],
+              ["", t("shape.input")],
+              ["", t("shape.card")],
+              ["", t("shape.glass")],
               ["rounded-full", t("shape.pill")],
             ] as const
           ).map(([cls, label]) => (

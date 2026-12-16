@@ -25,7 +25,7 @@ function storyScene({ gsap, root, mm }: GsapSceneContext) {
     const photos = q("[data-step-photo]");
     const steps = q("[data-step]");
     gsap.set(photos.slice(1), { opacity: 0 });
-    // The active step is marked with a gold border (data-active), never by dimming text: dimmed text fails contrast.
+    // The active step is marked with a white border (data-active), never by dimming text: dimmed text fails contrast.
     const mark = (active: number) => {
       steps.forEach((el, i) => {
         el.toggleAttribute("data-active", i === active);
@@ -64,9 +64,12 @@ export function MagicStory({
   cta?: { href: string; label: string };
 }) {
   return (
-    <GsapSection scene={storyScene} media={STORY_MEDIA} className="bg-band text-on-band" aria-labelledby="magic-title">
-      <div data-pin className="container-site section-y grid gap-10 lg:min-h-svh lg:grid-cols-2 lg:items-center">
-        <div className="rounded-glass relative aspect-[4/5] overflow-hidden lg:order-2">
+    <GsapSection scene={storyScene} media={STORY_MEDIA} className="tone-dark" aria-labelledby="magic-title">
+      <div
+        data-pin
+        className="container-site section-y grid gap-12 lg:min-h-svh lg:grid-cols-2 lg:items-center lg:gap-20"
+      >
+        <div className="relative aspect-[4/5] overflow-hidden lg:order-2">
           {steps.map((s, i) => (
             <Image
               key={s.title}
@@ -81,20 +84,20 @@ export function MagicStory({
         </div>
         <div className="flex flex-col gap-8">
           <div>
-            <h2 id="magic-title" className="text-h2 text-on-band">
+            <h2 id="magic-title" className="text-h2 text-fg">
               {title}
             </h2>
-            <p className="text-lead text-on-band/85 mt-3">{intro}</p>
+            <p className="text-lead text-muted mt-5 font-light">{intro}</p>
           </div>
-          <ol className="flex flex-col gap-6">
+          <ol className="flex flex-col gap-8">
             {steps.map((s) => (
               <li
                 key={s.title}
                 data-step
-                className="border-on-band/25 data-active:border-first-flush border-s-2 ps-5 transition-colors duration-450"
+                className="border-line data-active:border-fg border-s ps-6 transition-colors duration-(--duration-sheet)"
               >
-                <h3 className="text-h4 text-on-band">{s.title}</h3>
-                <p className="text-on-band/85 mt-2">{s.body}</p>
+                <h3 className="title-caps text-fg">{s.title}</h3>
+                <p className="text-muted mt-3 text-sm">{s.body}</p>
               </li>
             ))}
           </ol>

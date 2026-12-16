@@ -34,9 +34,9 @@ export function RoomGallery({ images, labels }: { images: Img[]; labels: Labels 
 
   return (
     <section aria-label={labels.gallery}>
-      <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      <ul className="grid grid-cols-3 gap-2 md:grid-cols-5 md:gap-3">
         {images.map((img, i) => (
-          <li key={img.url} className={cn(i === 0 && "col-span-2 row-span-2")}>
+          <li key={`${img.url}-${String(i)}`} className={cn(i === 0 && "col-span-3 md:col-span-5")}>
             <button
               type="button"
               onClick={() => {
@@ -45,7 +45,7 @@ export function RoomGallery({ images, labels }: { images: Img[]; labels: Labels 
               aria-label={`${labels.open.replace("{n}", String(i + 1)).replace("{total}", String(images.length))}: ${img.alt}`}
               className={cn(
                 "group relative block w-full overflow-hidden",
-                i === 0 ? "rounded-glass aspect-square" : "rounded-card aspect-[4/3]",
+                i === 0 ? "bg-soft aspect-[4/3] md:aspect-[21/9]" : "bg-soft aspect-[4/3]",
               )}
             >
               <m.div layoutId={reduce ? undefined : `room-photo-${String(i)}`} className="absolute inset-0">
@@ -55,8 +55,8 @@ export function RoomGallery({ images, labels }: { images: Img[]; labels: Labels 
                   fill
                   priority={i === 0}
                   fetchPriority={i === 0 ? "high" : "auto"}
-                  sizes={i === 0 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"}
-                  className="object-cover transition-transform duration-[900ms] ease-(--ease-mist) group-hover:scale-[1.03]"
+                  sizes={i === 0 ? "(min-width: 1280px) 1280px, 100vw" : "(min-width: 768px) 20vw, 33vw"}
+                  className="zoom-on-hover object-cover"
                 />
               </m.div>
             </button>
@@ -93,18 +93,18 @@ export function RoomGallery({ images, labels }: { images: Img[]; labels: Labels 
                 <DialogPrimitive.Title className="sr-only">{current.alt}</DialogPrimitive.Title>
                 <m.div
                   layoutId={reduce ? undefined : `room-photo-${String(open)}`}
-                  className="relative aspect-[3/2] max-h-[80dvh] w-full max-w-6xl overflow-hidden rounded-[var(--radius-glass)]"
+                  className="relative aspect-[3/2] max-h-[80dvh] w-full max-w-6xl overflow-hidden"
                 >
                   <Image src={current.url} alt={current.alt} fill sizes="100vw" className="object-cover" />
                 </m.div>
-                <p className="text-on-band absolute inset-x-0 bottom-4 text-center text-sm">
+                <p className="text-on-band text-caption absolute inset-x-0 bottom-4 text-center tracking-widest">
                   {current.alt} · {open + 1}/{images.length}
                 </p>
                 <DialogPrimitive.Close
                   aria-label={labels.close}
-                  className="glass text-on-photo absolute end-4 top-4 inline-flex size-11 items-center justify-center rounded-full shadow-none [--glass-bg:var(--glass-dark-bg)]"
+                  className="glass text-on-photo absolute end-4 top-4 inline-flex size-11 items-center justify-center"
                 >
-                  <X aria-hidden className="size-5" />
+                  <X aria-hidden className="size-5" strokeWidth={1.25} />
                 </DialogPrimitive.Close>
                 {images.length > 1 && (
                   <>
@@ -114,9 +114,9 @@ export function RoomGallery({ images, labels }: { images: Img[]; labels: Labels 
                       onClick={() => {
                         step(-1);
                       }}
-                      className="glass text-on-photo absolute start-4 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full shadow-none [--glass-bg:var(--glass-dark-bg)]"
+                      className="glass text-on-photo absolute start-4 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center"
                     >
-                      <ChevronLeft aria-hidden className="size-5" />
+                      <ChevronLeft aria-hidden className="size-5 rtl:rotate-180" strokeWidth={1.25} />
                     </button>
                     <button
                       type="button"
@@ -124,9 +124,9 @@ export function RoomGallery({ images, labels }: { images: Img[]; labels: Labels 
                       onClick={() => {
                         step(1);
                       }}
-                      className="glass text-on-photo absolute end-4 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full shadow-none [--glass-bg:var(--glass-dark-bg)]"
+                      className="glass text-on-photo absolute end-4 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center"
                     >
-                      <ChevronRight aria-hidden className="size-5" />
+                      <ChevronRight aria-hidden className="size-5 rtl:rotate-180" strokeWidth={1.25} />
                     </button>
                   </>
                 )}

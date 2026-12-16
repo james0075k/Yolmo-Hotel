@@ -3,7 +3,6 @@ import { getLocale } from "next-intl/server";
 import type { ReactNode } from "react";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Breadcrumbs, type Crumb } from "@/components/ui/breadcrumbs";
-import { GlassPanel } from "@/components/ui/glass-panel";
 import type { Img } from "@/lib/placeholder-images";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import { cn } from "@/lib/utils";
@@ -31,7 +30,7 @@ export async function PageHeader({ title, intro, crumbs, image, children }: Page
   ) : null;
   if (image) {
     return (
-      <section className="relative isolate -mt-(--header-h) flex min-h-[70svh] items-end overflow-hidden">
+      <section className="relative isolate -mt-(--header-h) flex min-h-[78svh] items-end overflow-hidden">
         {trail}
         <Image
           src={image.url}
@@ -42,23 +41,23 @@ export async function PageHeader({ title, intro, crumbs, image, children }: Page
           sizes="100vw"
           className="-z-20 object-cover"
         />
-        <div aria-hidden className="from-ink/75 via-ink/25 absolute inset-0 -z-10 bg-linear-to-t to-transparent" />
-        <div className="container-site pt-32 pb-10 md:pb-14">
-          <GlassPanel tone="tea" className="max-w-3xl p-6 md:p-8">
-            <h1 className="text-h1 text-on-photo">{title}</h1>
-            <p className="text-lead mt-4">{intro}</p>
+        <div aria-hidden className="from-shade/80 via-shade/30 to-shade/30 absolute inset-0 -z-10 bg-linear-to-t" />
+        <div className="container-site on-photo pt-40 pb-14 md:pb-20">
+          <div className="max-w-3xl">
+            <h1 className="text-h1 text-on-photo font-light">{title}</h1>
+            <p className="text-lead text-on-photo/90 measure mt-6 font-light">{intro}</p>
             {children}
-          </GlassPanel>
+          </div>
         </div>
       </section>
     );
   }
   return (
-    <header className={cn("container-site pt-10 pb-8 md:pt-16 md:pb-12")}>
+    <header className={cn("container-site pt-10 pb-12 md:pt-16 md:pb-20")}>
       {trail}
       {crumbs && <Breadcrumbs label={crumbs.label} items={crumbs.items} />}
-      <h1 className="text-h1 mt-4 max-w-4xl">{title}</h1>
-      <p className="text-lead text-cloud-slate measure mt-4">{intro}</p>
+      <h1 className="text-h1 mt-8 max-w-4xl md:mt-12">{title}</h1>
+      <p className="text-lead text-muted measure mt-6 font-light">{intro}</p>
       {children}
     </header>
   );
@@ -71,7 +70,7 @@ export function AnswerBlock({ question, answer, id }: { question: string; answer
       <h2 id={id} className="text-h3">
         {question}
       </h2>
-      <p className="text-ink mt-3">{answer}</p>
+      <p className="text-muted mt-4">{answer}</p>
     </section>
   );
 }

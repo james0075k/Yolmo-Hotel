@@ -30,7 +30,7 @@ function renderText(node: Node, key: number): ReactNode {
       out = (
         <a
           href={href}
-          className="text-tea-shade underline underline-offset-4"
+          className="text-fg underline underline-offset-4"
           {...(external ? { rel: "noopener noreferrer" } : {})}
         >
           {out}
@@ -76,7 +76,7 @@ function renderNode(node: Node, key: number): ReactNode {
       return <li key={key}>{renderNodes(node.content)}</li>;
     case "blockquote":
       return (
-        <blockquote key={key} className="border-first-flush text-lead border-s-2 ps-5">
+        <blockquote key={key} className="border-fg text-lead border-s-2 ps-5">
           {renderNodes(node.content)}
         </blockquote>
       );

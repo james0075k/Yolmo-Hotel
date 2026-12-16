@@ -57,7 +57,7 @@ export default async function DiningPage({ params }: { params: LocaleParams }) {
               <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-8 gap-y-2">
                 {(["breakfast", "lunch", "dinner"] as const).map((m) => (
                   <div key={m} className="contents">
-                    <dt className="text-cloud-slate">{t(m)}</dt>
+                    <dt className="text-muted">{t(m)}</dt>
                     <dd className="tabular-nums">
                       {d[m].from}–{d[m].to}
                     </dd>
@@ -72,11 +72,11 @@ export default async function DiningPage({ params }: { params: LocaleParams }) {
           <AnswerBlock id="breakfast-q" question={t("breakfastTitle")} answer={t("breakfastBody")} />
           <AnswerBlock id="veg-q" question={t("vegTitle")} answer={block(content, "vegetarian.body", t("vegBody"))} />
         </div>
-        <section aria-labelledby="table-form" className="rounded-glass border-hairline bg-surface border p-6 md:p-8">
+        <section aria-labelledby="table-form" className="border-line bg-surface border p-6 md:p-8">
           <h2 id="table-form" className="text-h3">
             {t("formTitle")}
           </h2>
-          <p className="text-cloud-slate mt-2 mb-6">{t("formIntro")}</p>
+          <p className="text-muted mt-2 mb-6">{t("formIntro")}</p>
           <LazyDiningForm />
         </section>
       </div>

@@ -67,14 +67,12 @@ export function WeatherChip({
   return (
     <p
       className={cn(
-        "inline-flex min-h-9 items-center gap-2 rounded-full px-3 text-sm",
-        tone === "photo"
-          ? "glass on-photo shadow-none [--glass-bg:var(--glass-tea-bg)] [--glass-border:var(--glass-tea-border)]"
-          : "border-hairline bg-surface text-tea-shade border",
+        "text-caption inline-flex min-h-9 items-center gap-2 px-3 tracking-wide",
+        tone === "photo" ? "on-photo border-on-photo/40 border" : "border-line text-muted border",
         className,
       )}
     >
-      <Glyph aria-hidden className="size-4" strokeWidth={1.5} />
+      <Glyph aria-hidden className="size-4" strokeWidth={1.25} />
       {format({ temp: data.tempC, kind: data.kind })}
     </p>
   );

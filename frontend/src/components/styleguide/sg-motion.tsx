@@ -36,7 +36,7 @@ function IconDemo({ name, children }: { name: string; children: (active: boolean
     <button
       type="button"
       {...bind}
-      className="rounded-card border-hairline bg-surface text-tea-shade hover:bg-wash flex flex-col items-center gap-2 border p-4 text-xs"
+      className="border-line bg-surface text-fg hover:bg-wash flex flex-col items-center gap-2 border p-4 text-xs"
     >
       {children(active)}
       {name}
@@ -90,7 +90,7 @@ export function SgMotion() {
               >
                 {t("motion.reduced")}
               </Chip>
-              {reduced && <p className="text-cloud-slate text-sm">{t("motion.reducedOn")}</p>}
+              {reduced && <p className="text-muted text-sm">{t("motion.reducedOn")}</p>}
             </div>
 
             <div
@@ -102,19 +102,19 @@ export function SgMotion() {
             >
               <div>
                 <SgLabel>{t("motion.reveal")}</SgLabel>
-                <MistReveal key={String(reduced)} className="rounded-card border-hairline bg-surface border p-6">
-                  <p className="text-h4 font-display text-tea-shade">{t("type.h2")}</p>
-                  <p className="text-cloud-slate mt-2">{t("motion.revealBody")}</p>
+                <MistReveal key={String(reduced)} className="border-line bg-surface border p-6">
+                  <p className="text-h4 font-display text-fg">{t("type.h2")}</p>
+                  <p className="text-muted mt-2">{t("motion.revealBody")}</p>
                 </MistReveal>
               </div>
 
               <div>
                 <SgLabel>{t("motion.numberRoll")}</SgLabel>
-                <div className="rounded-card border-hairline bg-surface flex items-center justify-between gap-4 border p-6">
+                <div className="border-line bg-surface flex items-center justify-between gap-4 border p-6">
                   <NumberRoll
                     value={PRICES[priceIdx] ?? 0}
                     format={(n) => formatNPR(n, locale)}
-                    className="text-h3 font-display text-tea-shade"
+                    className="text-h3 font-display text-fg"
                   />
                   <Button
                     variant="secondary"
@@ -130,9 +130,9 @@ export function SgMotion() {
 
               <div>
                 <SgLabel>{t("motion.drift")}</SgLabel>
-                <div className="rounded-card bg-tea-shade relative h-40 overflow-hidden">
+                <div className="bg-fg relative h-40 overflow-hidden">
                   <Drift seconds={12} className="absolute -inset-x-1/3 inset-y-0">
-                    <div className="from-mist/50 size-full bg-radial to-transparent to-60% blur-xl" />
+                    <div className="from-page/50 size-full bg-radial to-transparent to-60% blur-xl" />
                   </Drift>
                 </div>
               </div>
@@ -151,7 +151,7 @@ export function SgMotion() {
                     onClick={() => {
                       setSuccessKey((k) => k + 1);
                     }}
-                    className="rounded-card border-hairline bg-surface text-terrace hover:bg-wash col-span-2 flex flex-col items-center gap-2 border p-4 text-xs"
+                    className="border-line bg-surface text-muted hover:bg-wash col-span-2 flex flex-col items-center gap-2 border p-4 text-xs"
                   >
                     <SuccessIcon key={successKey} size={32} />
                     {t("motion.success")}
@@ -162,17 +162,17 @@ export function SgMotion() {
 
             <div className="mt-12">
               <SgLabel>{t("motion.lottie")}</SgLabel>
-              <p className="text-cloud-slate measure">{t("motion.lottieBody")}</p>
+              <p className="text-muted measure">{t("motion.lottieBody")}</p>
             </div>
           </SgSection>
 
           <GsapSection
             key={String(reduced)}
             scene={heroScrub}
-            className="rounded-glass container-site mb-16 overflow-hidden"
+            className="container-site mb-16 overflow-hidden"
             aria-labelledby="sg-gsap"
           >
-            <div className="rounded-glass relative isolate flex min-h-[70svh] items-end overflow-hidden p-8">
+            <div className="relative isolate flex min-h-[70svh] items-end overflow-hidden p-8">
               <Image
                 data-photo=""
                 src="/placeholder/dining-pavilion.webp"
@@ -184,7 +184,7 @@ export function SgMotion() {
               <div
                 data-fog=""
                 aria-hidden
-                className="bg-mist/40 absolute inset-0 -z-10 opacity-20 backdrop-blur-[2px]"
+                className="bg-page/40 absolute inset-0 -z-10 opacity-20 backdrop-blur-[2px]"
               />
               <div className="on-photo max-w-xl">
                 <h2 id="sg-gsap" className="text-h2 text-on-photo">
@@ -205,9 +205,9 @@ export function SgMotion() {
             return (
               <li
                 key={key}
-                className="rounded-card border-hairline bg-surface text-tea-shade flex flex-col items-center gap-2 border p-4 text-center text-sm"
+                className="border-line bg-surface text-fg flex flex-col items-center gap-2 border p-4 text-center text-sm"
               >
-                <Glyph aria-hidden className="text-terrace size-6" strokeWidth={1.5} />
+                <Glyph aria-hidden className="text-muted size-6" strokeWidth={1.5} />
                 {am(key)}
               </li>
             );
@@ -226,7 +226,7 @@ export function SgMotion() {
           />
           <StatCard label={t("admin.revenue")} value={formatNPR(184_500_000, locale)} icon={Wallet} />
         </div>
-        <div className="rounded-card border-hairline bg-surface mt-8 border p-6">
+        <div className="border-line bg-surface mt-8 border p-6">
           <FormLayout
             title={t("admin.formTitle")}
             description={t("admin.formDescription")}

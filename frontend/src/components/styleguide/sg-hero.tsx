@@ -23,13 +23,13 @@ export function SgHero() {
       />
       {/* Fog: two soft layers drifting in opposite directions (transform only). */}
       <Drift seconds={48} className="absolute -inset-x-1/4 top-1/4 -z-10 h-1/2">
-        <div className="from-mist/45 size-full bg-radial to-transparent to-70% blur-2xl" />
+        <div className="from-page/45 size-full bg-radial to-transparent to-70% blur-2xl" />
       </Drift>
       <Drift seconds={64} reverse className="absolute -inset-x-1/4 top-0 -z-10 h-1/3">
-        <div className="from-mist/30 size-full bg-radial to-transparent to-70% blur-3xl" />
+        <div className="from-page/30 size-full bg-radial to-transparent to-70% blur-3xl" />
       </Drift>
       {/* Text protection so contrast never depends on the photo alone */}
-      <div aria-hidden className="from-ink/70 via-ink/20 absolute inset-0 -z-10 bg-linear-to-t to-transparent" />
+      <div aria-hidden className="from-shade/70 via-shade/20 absolute inset-0 -z-10 bg-linear-to-t to-transparent" />
 
       <div className="container-site flex flex-col gap-8 pt-32 pb-12 md:pb-16">
         <div className="on-photo flex max-w-3xl flex-col gap-4">

@@ -104,7 +104,9 @@
       "showBs": "Nepali dates (BS)",
       "previousMonth": "Previous month",
       "nextMonth": "Next month",
-      "done": "Done"
+      "done": "Done",
+      "checkIn": "Check-in",
+      "checkOut": "Check-out"
     },
     "guests": {
       "adults": "Adults",
@@ -334,23 +336,23 @@
     "breadcrumb": "Breadcrumb",
     "home": "Home",
     "loading": "Loading",
-    "planTitle": "Plan your stay"
+    "planTitle": "Plan your stay",
+    "sizeArea": "{m2} m² ({ft} sq.ft.)"
   },
   "booking": {
     "label": "Check availability",
     "dates": "Dates",
     "guests": "Guests",
     "guestsSummary": "{adults, plural, one {# adult} other {# adults}}{children, plural, =0 {} one {, # child} other {, # children}}",
-    "submit": "Check rates",
+    "submit": "Check availability",
     "needDates": "Choose your check-in and check-out dates first."
   },
   "home": {
     "metaTitle": "Boutique hotel in Ilam's tea hills, Nepal",
     "metaDescription": "Yolmo Hotel is a boutique stay among the tea gardens of Ilam, eastern Nepal: rooms over the terraces, tea tasting, local cheese and quiet walks.",
+    "heroEyebrow": "Tea country · eastern Nepal",
     "heroTitle": "Wake up above the tea gardens of Ilam.",
     "heroLead": "A small hotel among the tea terraces of eastern Nepal. Taste first-flush tea, walk the gardens at dawn, and sleep with the mist outside your window.",
-    "pauseFog": "Pause the moving mist",
-    "playFog": "Play the moving mist",
     "uniqueTitle": "What makes Yolmo Hotel unique?",
     "uniqueBody": "Yolmo Hotel sits in Ilam, Nepal's best-known tea district, so the tea gardens are the view, the walk and the cup. Guests come for tastings of local teas and Ilam cheese, for misty morning walks, and for a calm room to come back to.",
     "collectionsTitle": "Stay, taste and gather",
@@ -384,7 +386,8 @@
     "journalTitle": "From the journal",
     "journalCta": "Read the journal",
     "newsletterTitle": "Tea-season notes from Ilam",
-    "newsletterBody": "A few emails a year: the first flush, festival dates and quiet-season offers. Unsubscribe any time."
+    "newsletterBody": "A few emails a year: the first flush, festival dates and quiet-season offers. Unsubscribe any time.",
+    "scroll": "Scroll"
   },
   "newsletter": {
     "email": "Email address",
@@ -427,7 +430,12 @@
     "colFrom": "From",
     "view": "View room",
     "empty": "Room details are on their way. Message us on WhatsApp for rates in the meantime.",
-    "listHeading": "Our rooms"
+    "listHeading": "Our rooms",
+    "currentlyViewing": "Currently viewing",
+    "allRooms": "All accommodations ({n})",
+    "viewOption": "{view} ({n})",
+    "filterLabel": "Show accommodations",
+    "shown": "{n, plural, one {# accommodation shown} other {# accommodations shown}}"
   },
   "room": {
     "inRoom": "In the room",

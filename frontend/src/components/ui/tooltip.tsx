@@ -12,10 +12,10 @@ export function Tooltip({ content, children }: { content: ReactNode; children: R
         <TooltipPrimitive.Portal>
           <TooltipPrimitive.Content
             sideOffset={6}
-            className="bg-tea-shade text-mist rounded-input text-caption z-50 max-w-64 px-2.5 py-1.5 data-[state=delayed-open]:animate-[fade-in_var(--duration-hover)_var(--ease-mist)]"
+            className="bg-fg text-on-fg text-caption z-50 max-w-64 px-2.5 py-1.5 data-[state=delayed-open]:animate-[fade-in_var(--duration-hover)_var(--ease-mist)]"
           >
             {content}
-            <TooltipPrimitive.Arrow className="fill-tea-shade" />
+            <TooltipPrimitive.Arrow className="fill-fg" />
           </TooltipPrimitive.Content>
         </TooltipPrimitive.Portal>
       </TooltipPrimitive.Root>

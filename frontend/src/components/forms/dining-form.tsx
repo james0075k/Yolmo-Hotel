@@ -8,8 +8,8 @@ import { Controller, useForm } from "react-hook-form";
 import * as z from "zod/mini";
 import { SuccessIcon } from "@/components/icons/animated";
 import { Button } from "@/components/ui/button";
-import { Field } from "@/components/ui/field";
-import { fieldControlClasses, Input } from "@/components/ui/input";
+import { UnderlineField } from "@/components/ui/underline-field";
+import { Input, underlineControlClasses } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { browserApi } from "@/lib/api/client";
 import { cn } from "@/lib/utils";
@@ -60,16 +60,16 @@ export function DiningForm() {
 
   if (done) {
     return (
-      <div role="status" className="rounded-card border-hairline bg-surface flex items-center gap-4 border p-6">
-        <SuccessIcon size={32} className="text-terrace" />
-        <p className="text-lead text-tea-shade">{t("success")}</p>
+      <div role="status" className="border-line flex items-center gap-5 border px-6 py-10 md:px-10">
+        <SuccessIcon size={32} className="text-fg shrink-0" />
+        <p className="font-display text-h4 text-fg">{t("success")}</p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={(ev) => void onSubmit(ev)} noValidate className="grid gap-5 sm:grid-cols-2">
-      <Field label={f("meal")} className="sm:col-span-2">
+    <form onSubmit={(ev) => void onSubmit(ev)} noValidate className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+      <UnderlineField label={f("meal")} className="sm:col-span-2">
         {(p) => (
           <Controller
             control={control}
@@ -77,6 +77,7 @@ export function DiningForm() {
             render={({ field }) => (
               <Select
                 {...p}
+                className="border-0 border-b bg-transparent px-0 pt-4"
                 value={field.value}
                 onValueChange={field.onChange}
                 options={MEALS.map((m) => ({ value: m, label: t(mealKey[m]) }))}
@@ -84,35 +85,56 @@ export function DiningForm() {
             )}
           />
         )}
-      </Field>
-      <Field label={f("date")} required error={e.date?.message}>
-        {(p) => <Input {...p} {...register("date")} type="date" />}
-      </Field>
-      <Field label={f("time")} required error={e.time?.message}>
-        {(p) => <Input {...p} {...register("time")} type="time" step={900} />}
-      </Field>
-      <Field label={f("guests")} required error={e.guests?.message}>
-        {(p) => <Input {...p} {...register("guests")} type="number" inputMode="numeric" min={1} max={40} />}
-      </Field>
-      <Field label={f("name")} required error={e.name?.message}>
-        {(p) => <Input {...p} {...register("name")} autoComplete="name" />}
-      </Field>
-      <Field label={f("phone")} hint={f("phoneHint")} required error={e.phone?.message}>
-        {(p) => <Input {...p} {...register("phone")} type="tel" autoComplete="tel" />}
-      </Field>
-      <Field label={f("email")} error={e.email?.message}>
-        {(p) => <Input {...p} {...register("email")} type="email" autoComplete="email" />}
-      </Field>
-      <Field label={f("notes")} error={e.notes?.message} className="sm:col-span-2">
-        {(p) => <textarea {...p} {...register("notes")} rows={3} className={cn(fieldControlClasses, "h-auto py-3")} />}
-      </Field>
+      </UnderlineField>
+      <UnderlineField label={f("date")} required error={e.date?.message}>
+        {(p) => <Input className={underlineControlClasses} {...p} {...register("date")} type="date" />}
+      </UnderlineField>
+      <UnderlineField label={f("time")} required error={e.time?.message}>
+        {(p) => <Input className={underlineControlClasses} {...p} {...register("time")} type="time" step={900} />}
+      </UnderlineField>
+      <UnderlineField label={f("guests")} required error={e.guests?.message}>
+        {(p) => (
+          <Input
+            className={underlineControlClasses}
+            {...p}
+            {...register("guests")}
+            type="number"
+            inputMode="numeric"
+            min={1}
+            max={40}
+          />
+        )}
+      </UnderlineField>
+      <UnderlineField label={f("name")} required error={e.name?.message}>
+        {(p) => <Input className={underlineControlClasses} {...p} {...register("name")} autoComplete="name" />}
+      </UnderlineField>
+      <UnderlineField label={f("phone")} hint={f("phoneHint")} required error={e.phone?.message}>
+        {(p) => (
+          <Input className={underlineControlClasses} {...p} {...register("phone")} type="tel" autoComplete="tel" />
+        )}
+      </UnderlineField>
+      <UnderlineField label={f("email")} error={e.email?.message}>
+        {(p) => (
+          <Input className={underlineControlClasses} {...p} {...register("email")} type="email" autoComplete="email" />
+        )}
+      </UnderlineField>
+      <UnderlineField label={f("notes")} error={e.notes?.message} className="sm:col-span-2">
+        {(p) => (
+          <textarea
+            {...p}
+            {...register("notes")}
+            rows={3}
+            className={cn(underlineControlClasses, "h-auto min-h-28 pt-7 pb-2")}
+          />
+        )}
+      </UnderlineField>
       <input {...register("website")} type="text" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
-      <div className="flex flex-col gap-3 sm:col-span-2">
+      <div className="mt-4 flex flex-col gap-3 sm:col-span-2">
         <Button type="submit" loading={formState.isSubmitting} className="w-fit">
           {formState.isSubmitting ? f("sending") : t("submit")}
         </Button>
         {formError && (
-          <p role="alert" className="text-rhododendron text-sm">
+          <p role="alert" className="text-danger text-caption">
             {formError}
           </p>
         )}

@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { RoomsFilter } from "@/components/sections/rooms-filter";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { ImageCarousel } from "@/components/ui/image-carousel";
@@ -83,5 +84,49 @@ describe("EmptyState + Eyebrow", () => {
   it("eyebrow renders its text", () => {
     render(<Eyebrow>Currently viewing</Eyebrow>);
     expect(screen.getByText("Currently viewing")).toHaveClass("eyebrow");
+  });
+});
+
+describe("RoomsFilter", () => {
+  const items = [
+    { key: "garden", group: "Garden", node: <p>Garden room</p> },
+    { key: "tea", group: "Tea terraces", node: <p>Tea suite</p> },
+    { key: "tea2", group: "Tea terraces", node: <p>Tea loft</p> },
+  ];
+  const labels = {
+    current: "Currently viewing",
+    filter: "Show accommodations",
+    shown: ["0", "1 shown", "2 shown", "3 shown"],
+  };
+
+  it("shows every room by default and the count in the bar", () => {
+    render(
+      <RoomsFilter
+        items={items}
+        options={[
+          { value: "all", label: "All accommodations (3)" },
+          { value: "Garden", label: "Garden (1)" },
+          { value: "Tea terraces", label: "Tea terraces (2)" },
+        ]}
+        labels={labels}
+      />,
+    );
+    expect(screen.getByRole("combobox", { name: "Show accommodations" })).toHaveTextContent("All accommodations (3)");
+    expect(screen.getAllByRole("listitem")).toHaveLength(3);
+    expect(screen.getByRole("status")).toHaveTextContent("3 shown");
+  });
+
+  it("one group only: the dropdown is disabled (nothing to filter)", () => {
+    render(
+      <RoomsFilter
+        items={items.slice(0, 1)}
+        options={[
+          { value: "all", label: "All accommodations (1)" },
+          { value: "Garden", label: "Garden (1)" },
+        ]}
+        labels={labels}
+      />,
+    );
+    expect(screen.getByRole("combobox")).toBeDisabled();
   });
 });

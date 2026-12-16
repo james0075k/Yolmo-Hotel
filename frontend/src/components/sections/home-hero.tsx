@@ -1,37 +1,26 @@
 "use client";
 
-import { Pause, Play } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
 import { BookingBar } from "@/components/booking/booking-bar";
 import { GsapSection, type GsapSceneContext } from "@/components/motion/gsap-section";
-import { Drift } from "@/components/motion/primitives";
 import { WeatherChip } from "@/components/ui/weather-chip";
 import type { Img } from "@/lib/placeholder-images";
-import { cn } from "@/lib/utils";
 
 /**
- * The signature moment (DESIGN_SYSTEM §1): photo (video slot ready for real footage), drifting fog,
- * CSS intro (fog parts → glass booking bar settles last) and, from 768px, a GSAP scroll scrub (photo eases to 1.08,
- * fog thickens). Everything is visible without JS and with reduced motion.
+ * The signature moment (DESIGN_SYSTEM §1): full-viewport photo (video slot ready for real footage), dark gradient,
+ * eyebrow + large light serif headline, a scroll cue, and the booking bar floating over the bottom edge.
+ * From 768px a GSAP scroll scrub eases the photo to 1.06. Everything is visible without JS and with reduced motion.
  */
 const HERO_SCRUB_MEDIA = "(min-width: 768px)";
 
 function heroScene({ gsap, root, mm }: GsapSceneContext) {
-  // Desktop/tablet scroll scrub only (GsapSection media query): phones never download GSAP. The intro (fog parts,
-  // booking bar settles) is CSS so it plays with the first paint instead of whenever GSAP arrives. The headline (LCP
-  // element) never animates.
+  // Desktop/tablet scroll scrub only (GsapSection media query): phones never download GSAP. The headline (LCP element)
+  // never animates.
   const q = gsap.utils.selector(root);
-  // Same query as the section's `media`, so the scrub also reverts if the window narrows after loading.
   mm.add(HERO_SCRUB_MEDIA, () => {
     gsap.to(q("[data-hero-media]"), {
-      scale: 1.08,
-      ease: "none",
-      scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true },
-    });
-    gsap.to(q("[data-fog]"), {
-      opacity: 0.9,
+      scale: 1.06,
       ease: "none",
       scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true },
     });
@@ -41,11 +30,10 @@ function heroScene({ gsap, root, mm }: GsapSceneContext) {
 export function HomeHero({ title, lead, image }: { title: string; lead: string; image: Img }) {
   const t = useTranslations("home");
   const ui = useTranslations("ui");
-  const [fogPaused, setFogPaused] = useState(false);
 
   return (
     <GsapSection scene={heroScene} media={HERO_SCRUB_MEDIA} className="-mt-(--header-h)" aria-labelledby="home-title">
-      <div className="relative isolate flex min-h-[100svh] items-end overflow-hidden">
+      <div className="relative isolate flex min-h-[100svh] items-center overflow-hidden">
         <div data-hero-media className="absolute inset-0 -z-20 will-change-transform">
           <Image
             src={image.url}
@@ -57,54 +45,41 @@ export function HomeHero({ title, lead, image }: { title: string; lead: string; 
             className="object-cover"
           />
         </div>
-        <div className={cn("absolute inset-0 -z-10", fogPaused && "[&_*]:[animation-play-state:paused]")}>
-          <Drift seconds={48} className="absolute -inset-x-1/4 top-1/4 h-1/2">
-            <div
-              data-fog
-              className="from-mist/45 size-full animate-[fog-part_1.6s_var(--ease-mist)] bg-radial to-transparent to-70% blur-2xl"
-            />
-          </Drift>
-          <Drift seconds={64} reverse className="absolute -inset-x-1/4 top-0 h-1/3">
-            <div
-              data-fog
-              className="from-mist/30 size-full animate-[fog-part_1.6s_var(--ease-mist)_150ms_backwards] bg-radial to-transparent to-70% blur-3xl"
-            />
-          </Drift>
-        </div>
-        <div aria-hidden className="from-ink/75 via-ink/20 absolute inset-0 -z-10 bg-linear-to-t to-transparent" />
+        {/* Legibility: dark from the bottom and a light veil at the top under the transparent header. */}
+        <div aria-hidden className="from-shade/80 via-shade/30 to-shade/35 absolute inset-0 -z-10 bg-linear-to-t" />
 
-        <div className="container-site flex flex-col gap-8 pt-36 pb-10 md:pb-14">
-          <div className="on-photo flex max-w-3xl flex-col gap-4">
-            {/* Space reserved: the chip appears after a network call and must not push the headline down (CLS). */}
-            <div className="min-h-9">
-              <WeatherChip
-                tone="photo"
-                format={({ temp, kind }) => ui("weather.line", { temp, kind })}
-                className="w-fit"
-              />
-            </div>
-            <h1 id="home-title" className="text-display text-on-photo">
-              <span className="block">{title}</span>
-            </h1>
-            <p className="text-lead measure">{lead}</p>
+        <div className="container-site on-photo flex flex-col items-center gap-6 pt-(--header-h) pb-24 text-center md:pb-40">
+          {/* Space reserved: the chip appears after a network call and must not push the headline down (CLS). */}
+          <div className="min-h-9">
+            <WeatherChip tone="photo" format={({ temp, kind }) => ui("weather.line", { temp, kind })} />
           </div>
-          <div data-hero-bar className="animate-[settle-up_900ms_var(--ease-mist)_300ms_backwards]">
-            <BookingBar onPhoto />
-          </div>
+          <p className="eyebrow text-on-photo/90">{t("heroEyebrow")}</p>
+          <h1 id="home-title" className="text-display text-on-photo max-w-3xl font-light">
+            <span className="block">{title}</span>
+          </h1>
+          <p className="text-lead measure text-on-photo/90 font-light">{lead}</p>
         </div>
 
-        {/* WCAG 2.2.2: continuous motion needs a pause control. */}
-        <button
-          type="button"
-          onClick={() => {
-            setFogPaused((p) => !p);
-          }}
-          aria-pressed={fogPaused}
-          aria-label={fogPaused ? t("playFog") : t("pauseFog")}
-          className="glass text-on-photo reduced-motion:hidden absolute end-4 top-[calc(var(--header-h)+1rem)] inline-flex size-11 items-center justify-center rounded-full shadow-none [--glass-bg:var(--glass-dark-bg)] [--glass-border:var(--glass-dark-border)]"
+        {/* Scroll cue: a thin line that slowly draws downward (static with reduced motion). */}
+        <div
+          aria-hidden
+          className="text-on-photo/80 absolute start-1/2 bottom-6 hidden -translate-x-1/2 flex-col items-center gap-3 md:bottom-28 md:flex rtl:translate-x-1/2"
         >
-          {fogPaused ? <Play aria-hidden className="size-4" /> : <Pause aria-hidden className="size-4" />}
-        </button>
+          <span className="eyebrow text-[0.625rem]">{t("scroll")}</span>
+          <span className="bg-on-photo/30 relative h-12 w-px overflow-hidden">
+            <span className="bg-on-photo absolute inset-x-0 top-0 h-1/2 animate-[scroll-cue_2.4s_var(--ease-mist)_infinite]" />
+          </span>
+        </div>
+      </div>
+
+      {/* Floating booking bar: overlaps the photo's bottom edge from 768px; sits under it on phones. */}
+      <div className="container-site relative z-10 md:-mt-12">
+        <div data-hero-bar className="animate-[settle-up_900ms_var(--ease-mist)_300ms_backwards]">
+          <BookingBar
+            onPhoto
+            className="max-md:border-line max-md:-mx-1 max-md:mt-4 max-md:border max-md:shadow-none"
+          />
+        </div>
       </div>
     </GsapSection>
   );

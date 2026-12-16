@@ -74,7 +74,7 @@ export default async function ExperiencePage({ params }: { params: Params }) {
       />
       <div className="container-site flex flex-col gap-16 pb-(--section-y)">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
-          <div className="rounded-glass relative aspect-[4/3] overflow-hidden">
+          <div className="relative aspect-[4/3] overflow-hidden">
             <Image
               src={img.url}
               alt={img.alt}
@@ -86,22 +86,22 @@ export default async function ExperiencePage({ params }: { params: Params }) {
             />
           </div>
           <div className="flex flex-col gap-6">
-            <dl className="rounded-card border-hairline bg-surface grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 border p-6">
-              <dt className="text-cloud-slate">{t("duration")}</dt>
+            <dl className="border-line bg-surface grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 border p-6">
+              <dt className="text-muted">{t("duration")}</dt>
               <dd>{duration}</dd>
-              <dt className="text-cloud-slate">{t("groupSize")}</dt>
+              <dt className="text-muted">{t("groupSize")}</dt>
               <dd>{c("upTo", { n: exp.maxGuests })}</dd>
-              <dt className="text-cloud-slate">{t("price")}</dt>
+              <dt className="text-muted">{t("price")}</dt>
               <dd>
                 <PriceTag amountPaisa={exp.pricePaisa} unit={c("perPerson")} />
               </dd>
-              <dd className="text-cloud-slate col-span-2 text-sm">{exp.isHotelRun ? c("hotelRun") : c("partner")}</dd>
+              <dd className="text-muted col-span-2 text-sm">{exp.isHotelRun ? c("hotelRun") : c("partner")}</dd>
             </dl>
             <section id="book" aria-labelledby="book-title" className="flex flex-col gap-4">
               <h2 id="book-title" className="text-h4">
                 {b("title")}
               </h2>
-              <p className="text-cloud-slate">{b("intro")}</p>
+              <p className="text-muted">{b("intro")}</p>
               <BookMessages>
                 <ExperienceBooking
                   slug={exp.slug}
@@ -111,10 +111,10 @@ export default async function ExperiencePage({ params }: { params: Params }) {
                   whatsapp={whatsappHref(settings?.hotel.whatsapp, exp.name)}
                 />
               </BookMessages>
-              <h3 id="enquire" className="text-tea-shade mt-4 font-medium">
+              <h3 id="enquire" className="text-fg mt-4 font-medium">
                 {t("enquire")}
               </h3>
-              <p className="text-cloud-slate">{t("askFirst")}</p>
+              <p className="text-muted">{t("askFirst")}</p>
               <ContactLinks hotel={settings?.hotel ?? null} message={exp.name} />
             </section>
           </div>

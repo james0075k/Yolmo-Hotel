@@ -133,7 +133,7 @@ test.describe("with the API (seed data)", () => {
   test("home booking bar asks for dates, then hands off to /book with the search", async ({ page }) => {
     await page.goto("/");
     const bar = page.getByRole("form", { name: "Check availability" });
-    await bar.getByRole("button", { name: "Check rates" }).click();
+    await bar.getByRole("button", { name: "Check availability" }).click();
     await expect(bar.getByRole("alert")).toHaveText("Choose your check-in and check-out dates first.");
   });
 });

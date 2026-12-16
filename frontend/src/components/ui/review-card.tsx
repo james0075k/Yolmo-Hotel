@@ -10,18 +10,18 @@ export interface ReviewCardProps {
   meta?: string;
 }
 
-/** Guest review. Quotes are real reviews only — never invented (content voice rule). */
+/** Guest review as an editorial pull quote. Quotes are real reviews only, never invented (content voice rule). */
 export function ReviewCard({ quote, author, country, rating, ratingLabel, meta }: ReviewCardProps) {
   return (
-    <figure className="rounded-card border-hairline bg-surface flex h-full flex-col gap-4 border p-6">
+    <figure className="border-line flex h-full flex-col gap-6 border-t pt-8">
       <RatingStars value={rating} label={ratingLabel} />
-      <blockquote className="text-ink text-lead flex-1">
-        <p>{quote}</p>
+      <blockquote className="font-display text-fg text-h4 flex-1 leading-snug font-light">
+        <p>“{quote}”</p>
       </blockquote>
-      <figcaption className="text-sm">
-        <span className="text-tea-shade font-medium">{author}</span>
-        {country && <span className="text-cloud-slate">, {country}</span>}
-        {meta && <span className="text-cloud-slate block">{meta}</span>}
+      <figcaption className="eyebrow text-muted">
+        {author}
+        {country && <span>, {country}</span>}
+        {meta && <span className="text-subtle mt-1 block tracking-normal normal-case">{meta}</span>}
       </figcaption>
     </figure>
   );

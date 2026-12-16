@@ -67,7 +67,7 @@ export default async function LocaleLayout({
       <body className="min-h-dvh antialiased">
         <a
           href="#main"
-          className="focus:bg-mist focus:text-tea-shade sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2"
+          className="focus:bg-page focus:text-fg sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2"
         >
           {t("skipToContent")}
         </a>
