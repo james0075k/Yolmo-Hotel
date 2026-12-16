@@ -38,25 +38,27 @@ export default async function ContactPage({ params }: { params: LocaleParams }) 
         intro={t("intro")}
         crumbs={{ label: c("breadcrumb"), items: [{ label: c("home"), href: "/" }, { label: p("contact") }] }}
       />
-      <div className="container-site flex flex-col gap-14 pb-(--section-y)">
-        <section aria-labelledby="reach">
-          <h2 id="reach" className="text-h3 mb-4">
-            {t("reach")}
-          </h2>
-          <ContactLinks hotel={hotel} />
-          <p className="text-cloud-slate mt-4">{t("hours")}</p>
-        </section>
-        {socialLinks(settings?.social).length > 0 && (
-          <section aria-labelledby="follow">
-            <h2 id="follow" className="text-h3 mb-2">
-              {t("follow")}
+      <div className="container-site grid gap-16 pb-(--section-y) lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+        <div className="flex flex-col gap-14">
+          <section aria-labelledby="reach">
+            <h2 id="reach" className="text-h3 mb-8">
+              {t("reach")}
             </h2>
-            <p className="text-cloud-slate measure mb-4">{t("followIntro")}</p>
-            <SocialLinks social={settings?.social} />
+            <ContactLinks hotel={hotel} />
+            <p className="text-subtle text-caption mt-5">{t("hours")}</p>
           </section>
-        )}
+          {socialLinks(settings?.social).length > 0 && (
+            <section aria-labelledby="follow">
+              <h2 id="follow" className="text-h3 mb-3">
+                {t("follow")}
+              </h2>
+              <p className="text-muted measure mb-4 text-sm">{t("followIntro")}</p>
+              <SocialLinks social={settings?.social} />
+            </section>
+          )}
+        </div>
         <section aria-labelledby="find">
-          <h2 id="find" className="text-h3 mb-4">
+          <h2 id="find" className="text-h3 mb-8">
             {t("find")}
           </h2>
           <MapEmbed

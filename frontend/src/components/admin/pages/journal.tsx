@@ -180,7 +180,7 @@ export function Journal() {
           }
         />
       ) : (
-        <ul className="divide-hairline flex flex-col divide-y">
+        <ul className="divide-line flex flex-col divide-y">
           {posts.map((p) => {
             const state = !p.publishedAt
               ? "Draft"
@@ -191,7 +191,7 @@ export function Journal() {
               <li key={p.id} className="flex flex-wrap items-center gap-3 py-2.5 text-sm">
                 <span className="min-w-0 flex-1">
                   {p.title.en}
-                  <span className="text-cloud-slate block text-xs">/journal/{p.slug}</span>
+                  <span className="text-muted block text-xs">/journal/{p.slug}</span>
                 </span>
                 <Badge tone={p.publishedAt ? "gold" : "neutral"}>{state}</Badge>
                 <Button
@@ -278,7 +278,7 @@ export function Journal() {
             }}
           />
           <div className="flex flex-col gap-2">
-            <span className="text-tea-shade text-sm font-medium">Article (English)</span>
+            <span className="text-fg text-sm font-medium">Article (English)</span>
             <TiptapEditor
               label="Article in English"
               lang="en"
@@ -289,9 +289,7 @@ export function Journal() {
             />
           </div>
           <div className="flex flex-col gap-2">
-            <span className="text-tea-shade text-sm font-medium">
-              Article (नेपाली — optional, English shows if empty)
-            </span>
+            <span className="text-fg text-sm font-medium">Article (नेपाली — optional, English shows if empty)</span>
             <TiptapEditor
               label="Article in Nepali"
               lang="ne"

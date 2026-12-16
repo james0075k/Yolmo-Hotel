@@ -4,48 +4,14 @@ import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useCallback } from "react";
 import { useRouter } from "@/i18n/navigation";
-import { bookQuery, parseBook, stepOf, type BookState, type BookStep } from "@/lib/booking/url";
-import { cn } from "@/lib/utils";
+import { bookQuery, parseBook, stepOf, type BookState } from "@/lib/booking/url";
 import { BookingBar } from "./booking-bar";
+import { BookingStepper } from "./booking-stepper";
 import { useDateFormat } from "./booking-ui";
 import { BookingQueryProvider } from "./query-provider";
 import { StepDetails } from "./step-details";
 import { StepExtras } from "./step-extras";
 import { StepRooms } from "./step-rooms";
-
-const STEPS: BookStep[] = ["search", "rooms", "extras", "details"];
-
-function StepsNav({ step }: { step: BookStep }) {
-  const t = useTranslations("book");
-  const current = STEPS.indexOf(step);
-  return (
-    <nav aria-label={t("stepsLabel")}>
-      <ol className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-        {STEPS.map((s, i) => (
-          <li
-            key={s}
-            aria-current={i === current ? "step" : undefined}
-            className={cn(
-              "flex items-center gap-2",
-              i === current ? "text-tea-shade font-medium" : i < current ? "text-terrace" : "text-cloud-slate",
-            )}
-          >
-            <span
-              aria-hidden
-              className={cn(
-                "inline-flex size-6 items-center justify-center rounded-full border text-xs",
-                i === current ? "bg-tea-shade text-mist border-tea-shade" : "border-hairline-strong",
-              )}
-            >
-              {i + 1}
-            </span>
-            {t(`steps.${s}`)}
-          </li>
-        ))}
-      </ol>
-    </nav>
-  );
-}
 
 /** The whole /book flow. State is the URL (see lib/booking/url.ts); server data comes from TanStack Query. */
 export function BookFlow({ whatsapp }: { whatsapp: string | null }) {
@@ -75,12 +41,12 @@ function Flow({ whatsapp }: { whatsapp: string | null }) {
   );
 
   return (
-    <div className="flex flex-col gap-8">
-      <StepsNav step={step} />
+    <div className="flex flex-col gap-12">
+      <BookingStepper current={step} />
 
       {step === "search" && (
-        <section aria-labelledby="search-title" className="flex flex-col gap-4">
-          <h2 id="search-title" className="text-h3">
+        <section aria-labelledby="search-title" className="flex flex-col gap-8">
+          <h2 id="search-title" className="text-h2">
             {t("searchTitle")}
           </h2>
           <BookingBar />
@@ -88,17 +54,17 @@ function Flow({ whatsapp }: { whatsapp: string | null }) {
       )}
 
       {state.checkIn && state.checkOut && step !== "search" && step !== "details" && (
-        <details className="rounded-card border-hairline bg-surface group border">
-          <summary className="flex min-h-12 cursor-pointer flex-wrap items-center justify-between gap-2 px-5 py-3">
-            <span className="text-tea-shade">
+        <details className="border-line bg-surface group border">
+          <summary className="flex min-h-16 cursor-pointer flex-wrap items-center justify-between gap-3 px-5 py-3 md:px-6">
+            <span className="text-fg tracking-wide">
               {date.day(state.checkIn)} – {date.day(state.checkOut)} ·{" "}
               {b("guestsSummary", { adults: state.adults, children: state.children })}
             </span>
-            <span className="text-terrace text-sm underline-offset-4 group-open:hidden hover:underline">
+            <span className="eyebrow text-fg underline-offset-[6px] group-open:hidden hover:underline">
               {t("changeSearch")}
             </span>
           </summary>
-          <div className="border-hairline border-t p-4">
+          <div className="border-line border-t">
             <BookingBar
               initial={{
                 checkIn: state.checkIn,

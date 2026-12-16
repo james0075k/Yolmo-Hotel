@@ -134,9 +134,7 @@ export function Reviews() {
                       <Star
                         key={i}
                         aria-hidden
-                        className={
-                          i < r.rating ? "fill-first-flush text-first-flush size-4" : "text-hairline-strong size-4"
-                        }
+                        className={i < r.rating ? "fill-fg text-fg size-4" : "text-line-strong size-4"}
                       />
                     ))}
                   </span>
@@ -153,7 +151,7 @@ export function Reviews() {
               >
                 {r.title && <p className="font-medium">{r.title}</p>}
                 <p className="text-sm whitespace-pre-line">{r.body}</p>
-                <p className="text-cloud-slate text-xs">
+                <p className="text-muted text-xs">
                   {r.author}
                   {r.country ? `, ${r.country}` : ""} · {r.source.toLowerCase()}
                   {r.stayedAt ? ` · stayed ${day(r.stayedAt)}` : ""}
@@ -268,7 +266,7 @@ export function Reviews() {
               />
             )}
           </Field>
-          <label className="text-tea-shade text-sm font-medium sm:col-span-2">
+          <label className="text-fg text-sm font-medium sm:col-span-2">
             Review
             <textarea
               rows={5}
@@ -276,7 +274,7 @@ export function Reviews() {
               onChange={(e) => {
                 setForm({ ...form, body: e.target.value });
               }}
-              className="rounded-input border-hairline-strong bg-surface text-ink mt-1.5 block w-full border px-4 py-3 font-normal"
+              className="border-line-strong bg-surface text-fg mt-1.5 block w-full border px-4 py-3 font-normal"
             />
           </label>
           <Field label="Stayed on">

@@ -168,11 +168,11 @@ export function MediaLibrary() {
       <div
         ref={drop}
         className={cn(
-          "rounded-card flex flex-col items-center gap-3 border-2 border-dashed p-8 text-center",
-          over ? "border-tea-shade bg-wash" : "border-hairline-strong bg-surface",
+          "flex flex-col items-center gap-3 border-2 border-dashed p-8 text-center",
+          over ? "border-fg bg-wash" : "border-line-strong bg-surface",
         )}
       >
-        <Upload aria-hidden className="text-terrace size-8" strokeWidth={1.5} />
+        <Upload aria-hidden className="text-muted size-8" strokeWidth={1.25} />
         <p className="text-sm">Drag photos here, or</p>
         <Button size="sm" variant="secondary" onClick={() => input.current?.click()}>
           Choose photos
@@ -190,7 +190,7 @@ export function MediaLibrary() {
         />
       </div>
       {pending.length > 0 && (
-        <div className="rounded-card border-hairline bg-surface flex flex-col gap-3 border p-5">
+        <div className="border-line bg-surface flex flex-col gap-3 border p-5">
           <p className="text-sm">
             {pending.length} photo{pending.length === 1 ? "" : "s"} ready: {pending.map((f) => f.name).join(", ")}
           </p>
@@ -250,7 +250,7 @@ export function MediaLibrary() {
                     className="object-cover transition-transform group-hover:scale-105"
                   />
                 </span>
-                <span className="text-cloud-slate line-clamp-2 text-xs">
+                <span className="text-muted line-clamp-2 text-xs">
                   {m.alt.en || "No description"}
                   {m.usedBy > 0 ? ` · used ${String(m.usedBy)}×` : ""}
                 </span>
@@ -332,7 +332,7 @@ function AltEditor({
         </span>
         <LocalizedFields label="Description" value={alt} onChange={setAlt} />
         {media.usedBy > 0 && (
-          <p className="text-cloud-slate text-xs">
+          <p className="text-muted text-xs">
             Photos in use can&apos;t be deleted. Remove them from rooms, experiences or posts first.
           </p>
         )}

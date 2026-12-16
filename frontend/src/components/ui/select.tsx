@@ -43,7 +43,7 @@ export function Select({
       >
         <SelectPrimitive.Value placeholder={placeholder} />
         <SelectPrimitive.Icon>
-          <ChevronDown aria-hidden className="text-terrace size-4" strokeWidth={1.5} />
+          <ChevronDown aria-hidden className="text-subtle size-4" strokeWidth={1.25} />
         </SelectPrimitive.Icon>
       </SelectPrimitive.Trigger>
       <SelectPrimitive.Portal>
@@ -51,23 +51,23 @@ export function Select({
           position="popper"
           sideOffset={6}
           className={cn(
-            "rounded-card border-hairline bg-surface shadow-float z-50 max-h-(--radix-select-content-available-height) min-w-(--radix-select-trigger-width) overflow-hidden border",
+            "border-line bg-surface shadow-float z-50 max-h-(--radix-select-content-available-height) min-w-(--radix-select-trigger-width) overflow-hidden border",
             "data-[state=open]:animate-[mist-in_var(--duration-menu)_var(--ease-mist)]",
           )}
           data-lenis-prevent
         >
-          <SelectPrimitive.Viewport className="p-1.5">
+          <SelectPrimitive.Viewport className="py-1">
             {options.map((o) => (
               <SelectPrimitive.Item
                 key={o.value}
                 value={o.value}
                 className={cn(
-                  "rounded-input text-ink relative flex h-11 cursor-pointer items-center ps-9 pe-3 outline-none select-none",
-                  "data-highlighted:bg-wash data-[state=checked]:text-tea-shade data-[state=checked]:font-medium",
+                  "text-fg relative flex h-11 cursor-pointer items-center ps-9 pe-4 outline-none select-none",
+                  "data-highlighted:bg-soft data-[state=checked]:font-medium",
                 )}
               >
                 <SelectPrimitive.ItemIndicator className="absolute start-3">
-                  <Check aria-hidden className="text-terrace size-4" strokeWidth={1.5} />
+                  <Check aria-hidden className="text-fg size-4" strokeWidth={1.25} />
                 </SelectPrimitive.ItemIndicator>
                 <SelectPrimitive.ItemText>{o.label}</SelectPrimitive.ItemText>
               </SelectPrimitive.Item>

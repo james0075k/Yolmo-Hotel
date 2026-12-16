@@ -9,7 +9,6 @@ import { ArrowRightIcon } from "@/components/icons/animated";
 import { Button } from "@/components/ui/button";
 import { DateRangePicker } from "@/components/ui/date-range-picker";
 import { GuestStepper } from "@/components/ui/guest-stepper";
-import { fieldControlClasses } from "@/components/ui/input";
 import { useHoverActive } from "@/hooks/use-hover-active";
 import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -32,13 +31,17 @@ const fromIso = (iso: string) => {
   return new Date(y, m - 1, d);
 };
 
-/** Dates + guests → /book. Glass when it sits on the hero photo, solid elsewhere. `initial` prefills "change search". */
+/** Dates + guests → /book. Check-in | Check-out | Guests | Check availability, hairline dividers. Floats with a soft
+ * shadow on the hero photo; hairline-bordered elsewhere. `initial` prefills "change search". */
 export function BookingBar({
   onPhoto = false,
+  layout = "row",
   initial,
   className,
 }: {
   onPhoto?: boolean;
+  /** row = one line from 768px (hero, /book) · stacked = one column (room page sidebar card). */
+  layout?: "row" | "stacked";
   initial?: { checkIn: string; checkOut: string; adults: number; children: number };
   className?: string;
 }) {
@@ -62,6 +65,8 @@ export function BookingBar({
     router.push(`/book?${bookingSearch(range, adults, children)}`);
   };
 
+  const cell = cn("border-line border-b", layout === "row" && "md:border-e md:border-b-0");
+
   return (
     <form
       aria-label={t("label")}
@@ -70,18 +75,18 @@ export function BookingBar({
         submit();
       }}
       className={cn(
-        "rounded-glass grid gap-3 p-3 md:grid-cols-[1.4fr_1fr_auto] md:items-end md:p-4",
-        onPhoto
-          ? "glass [--glass-bg:var(--glass-tea-bg)] [--glass-border:var(--glass-tea-border)]"
-          : "border-hairline bg-surface border",
+        "bg-surface text-fg grid",
+        layout === "row" && "md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_auto]",
+        onPhoto ? "shadow-float" : "border-line border",
         className,
       )}
     >
-      <div className="flex flex-col gap-1.5">
-        <span id="bb-dates" className={cn("text-sm font-medium", onPhoto ? "text-on-photo" : "text-tea-shade")}>
+      <div className={cell}>
+        <span id="bb-dates" className="sr-only">
           {t("dates")}
         </span>
         <DateRangePicker
+          variant="split"
           aria-describedby={error ? "bb-error" : undefined}
           value={range}
           onChange={(r) => {
@@ -95,22 +100,26 @@ export function BookingBar({
             previousMonth: ui("dates.previousMonth"),
             nextMonth: ui("dates.nextMonth"),
             done: ui("dates.done"),
+            checkIn: ui("dates.checkIn"),
+            checkOut: ui("dates.checkOut"),
           }}
         />
       </div>
 
-      <div className="flex flex-col gap-1.5">
-        <span className={cn("text-sm font-medium", onPhoto ? "text-on-photo" : "text-tea-shade")}>{t("guests")}</span>
+      <div className={cell}>
         <PopoverPrimitive.Root>
-          <PopoverPrimitive.Trigger className={cn(fieldControlClasses, "flex items-center gap-3 text-start")}>
-            <Users aria-hidden className="text-terrace size-5" strokeWidth={1.5} />
-            {t("guestsSummary", { adults, children })}
+          <PopoverPrimitive.Trigger className="hover:bg-wash flex h-full w-full flex-col justify-center gap-2 px-5 py-4 text-start transition-colors duration-150 md:px-6">
+            <span className="eyebrow text-muted">{t("guests")}</span>
+            <span className="flex items-center gap-2.5">
+              <Users aria-hidden className="text-subtle size-[18px] shrink-0" strokeWidth={1.25} />
+              <span className="truncate">{t("guestsSummary", { adults, children })}</span>
+            </span>
           </PopoverPrimitive.Trigger>
           <PopoverPrimitive.Portal>
             <PopoverPrimitive.Content
               align="start"
               sideOffset={8}
-              className="rounded-card border-hairline bg-surface shadow-float z-50 flex w-80 flex-col gap-5 border p-5"
+              className="border-line bg-surface shadow-float z-50 flex w-80 flex-col gap-6 border p-6"
             >
               <GuestStepper
                 label={ui("guests.adults")}
@@ -136,7 +145,12 @@ export function BookingBar({
         </PopoverPrimitive.Root>
       </div>
 
-      <Button type="submit" size="md" className="h-12" {...cta.bind}>
+      <Button
+        type="submit"
+        size="lg"
+        className={cn("m-2 h-auto min-h-14", layout === "row" && "md:m-3 md:px-10")}
+        {...cta.bind}
+      >
         {t("submit")}
         <ArrowRightIcon active={cta.active} size={16} />
       </Button>
@@ -145,7 +159,10 @@ export function BookingBar({
         <p
           id="bb-error"
           role="alert"
-          className={cn("text-sm md:col-span-3", onPhoto ? "text-on-photo" : "text-rhododendron")}
+          className={cn(
+            "text-danger text-caption border-line border-t px-5 py-3 md:px-6",
+            layout === "row" && "md:col-span-3",
+          )}
         >
           {error}
         </p>

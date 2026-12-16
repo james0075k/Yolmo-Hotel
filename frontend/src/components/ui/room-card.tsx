@@ -1,10 +1,9 @@
-import { BedDouble, Ruler, Users } from "lucide-react";
-import Image from "next/image";
-import { amenityIcons, type AmenityKey } from "@/components/icons/amenities";
+import { ArrowRight, BedDouble, Ruler, Users } from "lucide-react";
+import type { AmenityKey } from "@/components/icons/amenities";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "./button";
-import { Tag } from "./chip";
+import { ImageCarousel } from "./image-carousel";
 import { PriceTag } from "./price-tag";
 
 export interface RoomCardProps {
@@ -12,85 +11,84 @@ export interface RoomCardProps {
   name: string;
   summary: string;
   image: { src: string; alt: string };
+  /** All photos for the card carousel. Falls back to `image`. */
+  images?: { src: string; alt: string }[];
   facts: { size: string; guests: string; bed: string };
+  /** Kept for API compatibility; amenities are listed on the room page, not the card. */
   amenities: { key: AmenityKey; label: string }[];
   fromPaisa: number;
-  labels: { from: string; perNight: string; priceNote: string; view: string; checkRates: string };
+  labels: {
+    from: string;
+    perNight: string;
+    priceNote: string;
+    view: string;
+    checkRates: string;
+    /** Carousel strings; `photo` has {n} and {total}. Without them the card shows one photo. */
+    carousel?: { previous: string; next: string; photo: string };
+  };
   /** Above-the-fold card: load its photo eagerly (it is usually the LCP element). */
   priority?: boolean;
   className?: string;
 }
 
-/** Room summary card: photo, name, three facts, up to 3 amenities, from-price, two clear actions. */
+/**
+ * Accommodation card (editorial): photo carousel with a "1 / 3" counter, the room name in tracked capitals with an
+ * arrow, a thin-icon spec list (bed, size, occupancy), then the from-price and one action. Hairline frame.
+ */
 export function RoomCard({
   slug,
   name,
   summary,
   image,
+  images,
   facts,
-  amenities,
   fromPaisa,
   labels,
   priority = false,
   className,
 }: RoomCardProps) {
+  const photos = images && images.length > 0 ? images : [image];
+  const specs = [
+    { icon: BedDouble, text: facts.bed },
+    { icon: Ruler, text: facts.size },
+    { icon: Users, text: facts.guests },
+  ];
+
   return (
-    <article
-      className={cn("rounded-card border-hairline bg-surface flex h-full flex-col overflow-hidden border", className)}
-    >
-      <div className="relative aspect-[3/2]">
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          priority={priority}
-          fetchPriority={priority ? "high" : "auto"}
-          sizes="(min-width: 1024px) 33vw, 100vw"
-          className="object-cover"
-        />
-      </div>
-      <div className="flex flex-1 flex-col gap-4 p-6">
-        <div>
-          <h3 className="text-h4">
-            <Link href={`/rooms/${slug}`} className="hover:text-terrace transition-colors">
-              {name}
-            </Link>
-          </h3>
-          <p className="text-cloud-slate mt-2">{summary}</p>
-        </div>
-        <ul className="text-cloud-slate flex flex-wrap gap-x-4 gap-y-1 text-sm">
-          <li className="flex items-center gap-1.5">
-            <Ruler aria-hidden className="text-terrace size-4" strokeWidth={1.5} />
-            {facts.size}
-          </li>
-          <li className="flex items-center gap-1.5">
-            <Users aria-hidden className="text-terrace size-4" strokeWidth={1.5} />
-            {facts.guests}
-          </li>
-          <li className="flex items-center gap-1.5">
-            <BedDouble aria-hidden className="text-terrace size-4" strokeWidth={1.5} />
-            {facts.bed}
-          </li>
+    <article className={cn("group border-line bg-surface flex h-full flex-col border", className)}>
+      <ImageCarousel
+        images={labels.carousel ? photos : photos.slice(0, 1)}
+        label={name}
+        labels={labels.carousel ?? { previous: "", next: "", photo: "" }}
+        sizes="(min-width: 768px) 50vw, 100vw"
+        priority={priority}
+        aspect="aspect-[3/2]"
+      />
+      <div className="flex flex-1 flex-col gap-6 p-6 md:p-8">
+        <h3>
+          <Link href={`/rooms/${slug}`} className="title-caps text-fg inline-flex items-center gap-3">
+            <span className="link-draw">{name}</span>
+            <ArrowRight
+              aria-hidden
+              className="size-4 shrink-0 transition-transform duration-(--duration-menu) ease-(--ease-mist) group-hover:translate-x-1 rtl:rotate-180"
+              strokeWidth={1.25}
+            />
+          </Link>
+        </h3>
+        <ul className="text-muted flex flex-col gap-3.5 text-sm tracking-wide">
+          {specs.map(({ icon: Icon, text }, i) => (
+            <li key={i} className="flex items-start gap-3.5">
+              <Icon aria-hidden className="text-subtle mt-0.5 size-[18px] shrink-0" strokeWidth={1.25} />
+              {text}
+            </li>
+          ))}
         </ul>
-        {amenities.length > 0 && (
-          <ul className="flex flex-wrap gap-2">
-            {amenities.slice(0, 3).map((a) => (
-              <li key={a.key}>
-                <Tag icon={amenityIcons[a.key]}>{a.label}</Tag>
-              </li>
-            ))}
-          </ul>
-        )}
-        <div className="border-hairline mt-auto flex flex-wrap items-end justify-between gap-4 border-t pt-4">
+        {summary && <p className="text-subtle line-clamp-2 text-sm">{summary}</p>}
+        <div className="border-line mt-auto flex flex-wrap items-end justify-between gap-4 border-t pt-6">
           <PriceTag amountPaisa={fromPaisa} prefix={labels.from} unit={labels.perNight} note={labels.priceNote} />
-          <div className="flex gap-2">
-            <Link href={`/rooms/${slug}`} className={buttonVariants({ variant: "secondary", size: "sm" })}>
-              {labels.view}
-            </Link>
-            <Link href={`/book?room=${slug}`} className={buttonVariants({ variant: "primary", size: "sm" })}>
-              {labels.checkRates}
-            </Link>
-          </div>
+          <Link href={`/book?room=${slug}`} className={buttonVariants({ variant: "secondary", size: "sm" })}>
+            {labels.checkRates}
+          </Link>
         </div>
       </div>
     </article>

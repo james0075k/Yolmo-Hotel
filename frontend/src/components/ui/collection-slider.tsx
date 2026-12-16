@@ -19,7 +19,7 @@ interface CollectionSliderProps {
 
 /**
  * Collections slider (Embla): drag with momentum, snap, previous/next buttons, focus follows Tab, progress bar.
- * Active card full size, others settle to 0.94. Slides are labelled "2 of 3".
+ * Inactive cards dim slightly. Slides are labelled "2 of 3".
  */
 export function CollectionSlider({ items, label, labels, className }: CollectionSliderProps) {
   const [viewportRef, embla] = useEmblaCarousel({ align: "start", containScroll: "trimSnaps", dragFree: false });
@@ -75,8 +75,8 @@ export function CollectionSlider({ items, label, labels, className }: Collection
               <MediaCard
                 {...item}
                 className={cn(
-                  "transition-transform duration-450 ease-(--ease-mist)",
-                  i === selected ? "scale-100" : "scale-[0.94]",
+                  "transition-opacity duration-(--duration-sheet) ease-(--ease-mist)",
+                  i === selected ? "opacity-100" : "opacity-80",
                 )}
               />
             </li>
@@ -85,9 +85,9 @@ export function CollectionSlider({ items, label, labels, className }: Collection
       </div>
 
       <div className="mt-6 flex items-center gap-4">
-        <div className="bg-hairline h-0.5 flex-1 overflow-hidden rounded-full" aria-hidden>
+        <div className="bg-line h-px flex-1 overflow-hidden" aria-hidden>
           <div
-            className="bg-tea-shade h-full origin-left rounded-full"
+            className="bg-fg h-full origin-left transition-transform duration-(--duration-menu)"
             style={{ transform: `scaleX(${String(Math.max(progress, 1 / Math.max(items.length, 1)))})` }}
           />
         </div>

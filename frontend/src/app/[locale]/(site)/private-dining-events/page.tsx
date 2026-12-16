@@ -44,7 +44,7 @@ export default async function EventsPage({ params }: { params: LocaleParams }) {
           />
           <ContactLinks hotel={settings?.hotel ?? null} />
         </div>
-        <section aria-labelledby="enquiry" className="rounded-glass border-hairline bg-surface border p-6 md:p-8">
+        <section aria-labelledby="enquiry" className="border-line bg-surface border p-6 md:p-8">
           <h2 id="enquiry" className="text-h3 mb-6">
             {t("formTitle")}
           </h2>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { NewsletterForm } from "@/components/forms/newsletter-form";
 import { JsonLd } from "@/components/seo/json-ld";
 import { DataUnavailable, EmptyState } from "@/components/sections/data-unavailable";
 import { ExperienceGrid, ReviewGrid } from "@/components/sections/grids";
@@ -46,6 +46,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
     api.posts(locale, 3),
   ]);
   const homeFaqs = (faqs?.data ?? []).slice(0, 4);
+  const diningImg = placeholder("dining", t("diningTitle"));
 
   return (
     <>
@@ -60,11 +61,17 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
 
       {/* Answer-first: the quotable paragraph about what makes us different */}
       <section className="container-site section-y" aria-labelledby="unique">
-        <SectionIntro id="unique" title={t("uniqueTitle")} intro={block(content, "unique.body", t("uniqueBody"))} />
+        <SectionIntro
+          id="unique"
+          align="center"
+          className="mx-auto max-w-3xl pt-8 md:pt-12"
+          title={t("uniqueTitle")}
+          intro={block(content, "unique.body", t("uniqueBody"))}
+        />
       </section>
 
       <section className="container-site pb-(--section-y)" aria-labelledby="collections">
-        <SectionIntro id="collections" title={t("collectionsTitle")} intro={t("collectionsIntro")} className="mb-10" />
+        <SectionIntro id="collections" title={t("collectionsTitle")} intro={t("collectionsIntro")} className="mb-12" />
         <CollectionSlider
           label={t("collectionsLabel")}
           labels={{ previous: ui("previous"), next: ui("next"), slide: ui.raw("slide") as string }}
@@ -120,17 +127,27 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
         )}
       </section>
 
-      <section className="bg-surface border-hairline border-y" aria-labelledby="dining">
-        <div className="container-site section-y flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div className="measure">
+      {/* Editorial split: photo one side, text the other, on the soft mist band. */}
+      <section className="bg-soft" aria-labelledby="dining">
+        <div className="container-site section-y grid items-center gap-10 md:grid-cols-2 md:gap-16 lg:gap-24">
+          <div className="group bg-page relative aspect-[4/3] overflow-hidden">
+            <Image
+              src={diningImg.url}
+              alt={diningImg.alt}
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="zoom-on-hover object-cover"
+            />
+          </div>
+          <div className="flex flex-col items-start gap-6">
             <h2 id="dining" className="text-h2">
               {t("diningTitle")}
             </h2>
-            <p className="text-lead text-cloud-slate mt-3">{t("diningBody")}</p>
+            <p className="text-lead text-muted measure font-light">{t("diningBody")}</p>
+            <Link href="/dining" className={cn(buttonVariants({ variant: "secondary" }), "mt-2 w-fit")}>
+              {t("diningCta")}
+            </Link>
           </div>
-          <Link href="/dining" className={cn(buttonVariants({ variant: "secondary" }), "w-fit")}>
-            {t("diningCta")}
-          </Link>
         </div>
       </section>
 
@@ -165,32 +182,20 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
             action={<TextLink href="/journal">{t("journalCta")}</TextLink>}
             className="mb-8"
           />
-          <ul className="grid gap-6 md:grid-cols-3">
+          <ul className="grid gap-10 md:grid-cols-3 md:gap-12">
             {posts.data.map((p) => (
-              <li key={p.id} className="rounded-card border-hairline bg-surface border p-6">
+              <li key={p.id} className="border-line border-t pt-8">
                 <h3 className="text-h4">
-                  <Link href={`/journal/${p.slug}`} className="hover:text-terrace">
+                  <Link href={`/journal/${p.slug}`} className="link-draw">
                     {p.title}
                   </Link>
                 </h3>
-                <p className="text-cloud-slate mt-2">{p.excerpt}</p>
+                <p className="text-muted mt-3 text-sm">{p.excerpt}</p>
               </li>
             ))}
           </ul>
         </section>
       )}
-
-      <section className="bg-band text-on-band" aria-labelledby="newsletter">
-        <div className="container-site section-y grid gap-8 md:grid-cols-2 md:items-center">
-          <div>
-            <h2 id="newsletter" className="text-h2 text-on-band">
-              {t("newsletterTitle")}
-            </h2>
-            <p className="text-on-band/85 mt-3">{t("newsletterBody")}</p>
-          </div>
-          <NewsletterForm onDark />
-        </div>
-      </section>
     </>
   );
 }

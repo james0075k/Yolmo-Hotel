@@ -31,7 +31,7 @@ export function MediaPicker({
   const byId = new Map((q.data?.data ?? []).map((m) => [m.id, m]));
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="text-cloud-slate text-sm">
+      <span className="text-muted text-sm">
         {selected.length} photo{selected.length === 1 ? "" : "s"}
       </span>
       <Dialog
@@ -92,12 +92,12 @@ export function MediaPicker({
                     }}
                     className={cn(
                       "relative block aspect-square w-full overflow-hidden rounded border-2",
-                      pos >= 0 ? "border-tea-shade" : "border-transparent",
+                      pos >= 0 ? "border-fg" : "border-transparent",
                     )}
                   >
                     <Image src={m.url} alt="" fill sizes="160px" className="object-cover" />
                     {pos >= 0 && (
-                      <span className="bg-tea-shade text-mist absolute top-1 left-1 rounded-full px-2 text-xs">
+                      <span className="bg-fg text-on-fg absolute top-1 left-1 rounded-full px-2 text-xs">
                         {pos + 1}
                       </span>
                     )}
@@ -108,7 +108,7 @@ export function MediaPicker({
           </ul>
         )}
         {ids.some((id) => !byId.has(id)) && q.data && (
-          <p className="text-cloud-slate mt-2 text-xs">Some selected photos are further down the library.</p>
+          <p className="text-muted mt-2 text-xs">Some selected photos are further down the library.</p>
         )}
       </Dialog>
     </div>

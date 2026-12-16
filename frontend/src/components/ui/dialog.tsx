@@ -36,7 +36,7 @@ export function Dialog({ trigger, title, description, children, footer, open, on
         <DialogPrimitive.Overlay className={overlayClasses} />
         <DialogPrimitive.Content
           className={cn(
-            "rounded-card bg-surface shadow-float fixed top-1/2 left-1/2 z-50 w-[min(92vw,34rem)] -translate-x-1/2 -translate-y-1/2 p-6 sm:p-8",
+            "border-line bg-surface shadow-float fixed top-1/2 left-1/2 z-50 w-[min(92vw,34rem)] -translate-x-1/2 -translate-y-1/2 border p-6 sm:p-8",
             "max-h-[88dvh] overflow-y-auto",
             "data-[state=closed]:animate-[mist-out_var(--duration-menu)_var(--ease-steep)] data-[state=open]:animate-[mist-in_var(--duration-sheet)_var(--ease-mist)]",
             className,
@@ -46,15 +46,15 @@ export function Dialog({ trigger, title, description, children, footer, open, on
         >
           <DialogPrimitive.Title className="text-h3 pe-10">{title}</DialogPrimitive.Title>
           {description && (
-            <DialogPrimitive.Description className="text-cloud-slate mt-2">{description}</DialogPrimitive.Description>
+            <DialogPrimitive.Description className="text-muted mt-2">{description}</DialogPrimitive.Description>
           )}
           {children && <div className="mt-6">{children}</div>}
           {footer && <div className="mt-8 flex flex-wrap justify-end gap-3">{footer}</div>}
           <DialogPrimitive.Close
             aria-label={t("close")}
-            className="text-tea-shade hover:bg-wash absolute end-3 top-3 inline-flex size-11 items-center justify-center rounded-full"
+            className="text-fg hover:bg-wash absolute end-3 top-3 inline-flex size-11 items-center justify-center"
           >
-            <X aria-hidden className="size-5" strokeWidth={1.5} />
+            <X aria-hidden className="size-5" strokeWidth={1.25} />
           </DialogPrimitive.Close>
         </DialogPrimitive.Content>
       </DialogPrimitive.Portal>

@@ -9,9 +9,11 @@ import { cn } from "@/lib/utils";
 import { overlayClasses } from "./dialog";
 
 const sides = {
-  /** Mobile booking, filters: slides up, rounded top. */
+  /** Mobile booking, filters: slides up. */
   bottom:
-    "inset-x-0 bottom-0 max-h-[92dvh] rounded-t-glass pb-[max(1.5rem,env(safe-area-inset-bottom))] data-[state=open]:animate-[sheet-up_var(--duration-sheet)_var(--ease-mist)] data-[state=closed]:animate-[sheet-down_var(--duration-menu)_var(--ease-steep)]",
+    "inset-x-0 bottom-0 max-h-[92dvh] border-t border-line pb-[max(1.5rem,env(safe-area-inset-bottom))] data-[state=open]:animate-[sheet-up_var(--duration-sheet)_var(--ease-mist)] data-[state=closed]:animate-[sheet-down_var(--duration-menu)_var(--ease-steep)]",
+  /** Full-screen overlay (mobile menu). Fades in; children can stagger with `animate-[rise-in…]`. */
+  full: "inset-0 h-dvh w-full data-[state=open]:animate-[fade-in_var(--duration-sheet)_var(--ease-mist)] data-[state=closed]:animate-[fade-out_var(--duration-menu)_var(--ease-steep)]",
   /** Navigation: full height from the end edge. */
   end: "inset-y-0 end-0 h-dvh w-[min(100vw,26rem)] data-[state=open]:animate-[sheet-in-end_var(--duration-sheet)_var(--ease-mist)] data-[state=closed]:animate-[sheet-out-end_var(--duration-menu)_var(--ease-steep)]",
 } as const;
@@ -56,7 +58,7 @@ export function Sheet({
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className={overlayClasses} />
         <DialogPrimitive.Content
-          className={cn("bg-mist shadow-float fixed z-50 flex flex-col overflow-y-auto p-6", sides[side], className)}
+          className={cn("bg-page shadow-float fixed z-50 flex flex-col overflow-y-auto p-6", sides[side], className)}
           data-lenis-prevent
           {...(returnFocusRef
             ? {
@@ -72,13 +74,13 @@ export function Sheet({
             <DialogPrimitive.Title className={cn("text-h4", hideTitle && "sr-only")}>{title}</DialogPrimitive.Title>
             <DialogPrimitive.Close
               aria-label={t("close")}
-              className="text-tea-shade hover:bg-wash ms-auto -me-2 -mt-2 inline-flex size-11 shrink-0 items-center justify-center rounded-full"
+              className="text-fg hover:bg-wash ms-auto -me-2 -mt-2 inline-flex size-11 shrink-0 items-center justify-center"
             >
-              <X aria-hidden className="size-5" strokeWidth={1.5} />
+              <X aria-hidden className="size-5" strokeWidth={1.25} />
             </DialogPrimitive.Close>
           </div>
           {description && (
-            <DialogPrimitive.Description className="text-cloud-slate mt-1">{description}</DialogPrimitive.Description>
+            <DialogPrimitive.Description className="text-muted mt-1">{description}</DialogPrimitive.Description>
           )}
           <div className="mt-4 flex-1">{children}</div>
         </DialogPrimitive.Content>

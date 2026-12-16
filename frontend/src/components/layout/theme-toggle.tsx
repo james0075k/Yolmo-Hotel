@@ -58,13 +58,13 @@ export function ThemeToggle({ onPhoto }: { onPhoto: boolean }) {
       aria-label={label}
       title={label}
       className={cn(
-        "relative inline-flex size-11 shrink-0 items-center justify-center rounded-full",
-        "transition-[background-color,transform] duration-150 ease-(--ease-steep) active:scale-95",
-        onPhoto ? "text-on-photo hover:bg-white/10" : "text-tea-shade hover:bg-wash",
+        "relative inline-flex size-11 shrink-0 items-center justify-center",
+        "transition-[background-color,color] duration-150 ease-(--ease-steep)",
+        onPhoto ? "text-on-photo hover:bg-on-photo/10" : "text-fg hover:bg-wash",
       )}
     >
-      <Sun aria-hidden strokeWidth={1.5} className="theme-icon-sun size-5" />
-      <Moon aria-hidden strokeWidth={1.5} className="theme-icon-moon size-5" />
+      <Sun aria-hidden strokeWidth={1.25} className="theme-icon-sun size-[18px]" />
+      <Moon aria-hidden strokeWidth={1.25} className="theme-icon-moon size-[18px]" />
     </button>
   );
 }

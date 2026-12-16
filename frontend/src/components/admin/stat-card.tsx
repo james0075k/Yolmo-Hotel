@@ -17,19 +17,19 @@ export function StatCard({
   className?: string;
 }) {
   return (
-    <div className={cn("rounded-card border-hairline bg-surface flex flex-col gap-2 border p-5", className)}>
-      <p className="text-cloud-slate flex items-center gap-2 text-sm">
-        {Icon && <Icon aria-hidden className="text-terrace size-4" strokeWidth={1.5} />}
+    <div className={cn("border-line bg-surface flex flex-col gap-3 border p-6", className)}>
+      <p className="eyebrow text-subtle flex items-center gap-2">
+        {Icon && <Icon aria-hidden className="text-muted size-4" strokeWidth={1.25} />}
         {label}
       </p>
-      <p className="text-h3 text-tea-shade font-display tabular-nums">{value}</p>
+      <p className="font-display text-fg text-h1 leading-none font-light tabular-nums">{value}</p>
       {change && (
         <p
           className={cn(
             "text-sm",
-            change.trend === "up" && "text-terrace",
-            change.trend === "down" && "text-rhododendron",
-            change.trend === "flat" && "text-cloud-slate",
+            change.trend === "up" && "text-success",
+            change.trend === "down" && "text-danger",
+            change.trend === "flat" && "text-muted",
           )}
         >
           {change.text}

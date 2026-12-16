@@ -80,7 +80,7 @@ export function Experiences() {
             title={
               <span>
                 {e.name.en}{" "}
-                <span className="text-cloud-slate text-sm font-normal">
+                <span className="text-muted text-sm font-normal">
                   · {npr(e.pricePaisa)} per person · up to {e.maxGuests} · {e.durationMin} min
                   {e.isActive ? "" : " · hidden"}
                 </span>
@@ -383,7 +383,7 @@ function Sessions({ exp }: { exp: Exp }) {
   const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
   return (
-    <details className="border-hairline rounded border">
+    <details className="border-line rounded border">
       <summary className="min-h-11 cursor-pointer content-center px-3 text-sm font-medium">
         Bookable sessions (next 31 days: {q.data?.length ?? "…"})
       </summary>
@@ -452,7 +452,7 @@ function Sessions({ exp }: { exp: Exp }) {
               <label key={d} className="flex min-h-11 items-center gap-1.5">
                 <input
                   type="checkbox"
-                  className="accent-tea-shade size-4"
+                  className="accent-fg size-4"
                   checked={form.weekdays.includes(i)}
                   onChange={(e) => {
                     setForm({
@@ -469,15 +469,13 @@ function Sessions({ exp }: { exp: Exp }) {
         {q.isPending ? (
           <Loading rows={2} />
         ) : (q.data ?? []).length === 0 ? (
-          <p className="text-cloud-slate text-sm">
-            No sessions in the next 31 days — guests can&apos;t book this online.
-          </p>
+          <p className="text-muted text-sm">No sessions in the next 31 days — guests can&apos;t book this online.</p>
         ) : (
-          <ul className="divide-hairline flex flex-col divide-y text-sm">
+          <ul className="divide-line flex flex-col divide-y text-sm">
             {(q.data ?? []).map((s) => (
               <li key={s.id} className="flex flex-wrap items-center gap-3 py-1.5">
                 <span className="w-44 tabular-nums">{dateTime(s.startsAt)}</span>
-                <span className="text-cloud-slate">{s.booked} booked of</span>
+                <span className="text-muted">{s.booked} booked of</span>
                 <Input
                   aria-label={`Places for the session on ${dateTime(s.startsAt)}`}
                   type="number"

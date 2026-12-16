@@ -23,9 +23,7 @@ const columns = col.columns([
     cell: (c) => (
       <span className="flex flex-col">
         <span>{c.row.original.guest?.name ?? "—"}</span>
-        <span className="text-cloud-slate text-xs">
-          {c.row.original.guest?.phone ?? c.row.original.guest?.email ?? ""}
-        </span>
+        <span className="text-muted text-xs">{c.row.original.guest?.phone ?? c.row.original.guest?.email ?? ""}</span>
       </span>
     ),
   }),
@@ -37,12 +35,12 @@ const columns = col.columns([
       return r.nights > 0 ? (
         <span className="whitespace-nowrap">
           {dayShort(r.checkIn)} → {dayShort(r.checkOut)}
-          <span className="text-cloud-slate block text-xs">
+          <span className="text-muted block text-xs">
             {r.nights} night{r.nights === 1 ? "" : "s"} · {r.roomType}
           </span>
         </span>
       ) : (
-        <span className="text-cloud-slate">Experiences only · {dayShort(r.checkIn)}</span>
+        <span className="text-muted">Experiences only · {dayShort(r.checkIn)}</span>
       );
     },
   }),
@@ -56,7 +54,7 @@ const columns = col.columns([
       return (
         <span className="whitespace-nowrap tabular-nums">
           {npr(r.totalPaisa)}
-          {r.balancePaisa > 0 && <span className="text-rhododendron block text-xs">Owes {npr(r.balancePaisa)}</span>}
+          {r.balancePaisa > 0 && <span className="text-danger block text-xs">Owes {npr(r.balancePaisa)}</span>}
         </span>
       );
     },
@@ -134,7 +132,7 @@ export function BookingsList() {
     >
       <div className="flex flex-wrap items-end gap-3">
         <div className="flex min-w-56 flex-1 flex-col gap-1">
-          <label htmlFor="booking-search" className="text-cloud-slate text-xs">
+          <label htmlFor="booking-search" className="text-muted text-xs">
             Search
           </label>
           <Input
@@ -168,7 +166,7 @@ export function BookingsList() {
         />
         {(["from", "to"] as const).map((k) => (
           <div key={k} className="flex flex-col gap-1">
-            <label htmlFor={`booking-${k}`} className="text-cloud-slate text-xs">
+            <label htmlFor={`booking-${k}`} className="text-muted text-xs">
               {k === "from" ? "Staying from" : "Staying until"}
             </label>
             <Input

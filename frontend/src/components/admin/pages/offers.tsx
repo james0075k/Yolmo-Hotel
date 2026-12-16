@@ -158,7 +158,7 @@ function PromoCodes() {
       ) : rows.length === 0 ? (
         <EmptyState title="No promo codes." />
       ) : (
-        <ul className="divide-hairline flex flex-col divide-y text-sm">
+        <ul className="divide-line flex flex-col divide-y text-sm">
           {rows.map((p) => {
             const live =
               Date.parse(p.validFrom) <= now &&
@@ -170,7 +170,7 @@ function PromoCodes() {
                 <span className="flex-1">
                   {p.percentOff ? `${String(p.percentOff)}% off` : `${npr(p.amountOffPaisa ?? 0)} off`} ·{" "}
                   {day(p.validFrom)} – {day(p.validTo)}
-                  <span className="text-cloud-slate block text-xs">
+                  <span className="text-muted block text-xs">
                     Used {p.used}
                     {p.maxUses ? ` of ${String(p.maxUses)}` : ""}
                     {p.influencer ? ` · ${p.influencer}` : ""} · {live ? "active" : "not active"}
@@ -394,13 +394,13 @@ function Vouchers() {
       ) : rows.length === 0 ? (
         <EmptyState title="No gift vouchers yet." />
       ) : (
-        <ul className="divide-hairline flex flex-col divide-y text-sm">
+        <ul className="divide-line flex flex-col divide-y text-sm">
           {rows.map((v) => (
             <li key={v.id} className="flex flex-wrap items-center gap-3 py-2">
               <span className="font-mono font-medium">{v.code}</span>
               <span className="flex-1">
                 For {v.recipientName} · {npr(v.balancePaisa)} left of {npr(v.amountPaisa)}
-                <span className="text-cloud-slate block text-xs">
+                <span className="text-muted block text-xs">
                   Bought by {v.buyerEmail} · expires {day(v.expiresAt)}
                 </span>
               </span>

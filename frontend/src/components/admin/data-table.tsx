@@ -29,21 +29,16 @@ export function DataTable<T extends RowData>({
 }) {
   const table = useTable({ features, columns, data });
   return (
-    <div
-      className="rounded-card border-hairline bg-surface overflow-x-auto border"
-      role="region"
-      aria-label={label}
-      tabIndex={0}
-    >
+    <div className="border-line bg-surface overflow-x-auto border" role="region" aria-label={label} tabIndex={0}>
       <table className="w-full border-collapse text-sm">
-        <thead className="bg-wash sticky top-0 z-10">
+        <thead className="bg-surface sticky top-0 z-10">
           {table.getHeaderGroups().map((g) => (
             <tr key={g.id}>
               {g.headers.map((h) => (
                 <th
                   key={h.id}
                   scope="col"
-                  className="text-tea-shade px-4 py-3 text-start font-medium whitespace-nowrap"
+                  className="text-subtle border-line h-12 border-b px-5 text-start text-[0.6875rem] font-medium tracking-[0.18em] whitespace-nowrap uppercase"
                 >
                   {h.isPlaceholder ? null : <table.FlexRender header={h} />}
                 </th>
@@ -56,8 +51,8 @@ export function DataTable<T extends RowData>({
             <tr
               key={row.id}
               className={cn(
-                "border-hairline border-t",
-                onRowClick && "hover:bg-wash focus-within:bg-wash cursor-pointer",
+                "border-line h-14 border-t first:border-t-0",
+                onRowClick && "hover:bg-soft focus-within:bg-soft cursor-pointer transition-colors duration-150",
               )}
               onClick={
                 onRowClick
@@ -68,11 +63,11 @@ export function DataTable<T extends RowData>({
               }
             >
               {row.getAllCells().map((cell, i) => (
-                <td key={cell.id} className="px-4 py-3 align-top">
+                <td key={cell.id} className="px-5 py-3 align-middle">
                   {i === 0 && onRowClick ? (
                     <button
                       type="button"
-                      className="text-tea-shade text-start font-medium underline-offset-4 hover:underline"
+                      className="text-fg text-start font-medium underline-offset-4 hover:underline"
                       aria-label={rowLabel?.(row.original)}
                       onClick={(e) => {
                         e.stopPropagation();

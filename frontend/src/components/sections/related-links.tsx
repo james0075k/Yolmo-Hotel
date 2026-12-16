@@ -43,7 +43,7 @@ export async function RelatedLinks({ pages }: { pages: PageKey[] }) {
           <li key={k}>
             <Link
               href={HREF[k]}
-              className="rounded-card border-hairline bg-surface hover:border-terrace text-tea-shade flex min-h-14 items-center justify-between gap-3 border px-5 py-4 font-medium transition-colors"
+              className="border-line bg-surface hover:border-muted text-fg flex min-h-14 items-center justify-between gap-3 border px-5 py-4 font-medium transition-colors"
             >
               {p(k)}
               <ArrowRight aria-hidden className="size-4 shrink-0" strokeWidth={1.5} />

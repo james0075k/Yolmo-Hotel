@@ -124,7 +124,7 @@ export function SgComponents() {
               </Field>
             </div>
             <div className="flex flex-col gap-8">
-              <div className="rounded-card border-hairline bg-surface flex flex-col gap-5 border p-5">
+              <div className="border-line bg-surface flex flex-col gap-5 border p-5">
                 <SgLabel>{t("forms.guests")}</SgLabel>
                 <GuestStepper
                   label={ui("guests.adults")}
@@ -246,7 +246,7 @@ export function SgComponents() {
             }
           />
           <Sheet trigger={<Button variant="secondary">{t("overlays.sheet")}</Button>} title={t("overlays.sheetTitle")}>
-            <p className="text-cloud-slate">{t("overlays.sheetBody")}</p>
+            <p className="text-muted">{t("overlays.sheetBody")}</p>
           </Sheet>
           <Button
             variant="secondary"

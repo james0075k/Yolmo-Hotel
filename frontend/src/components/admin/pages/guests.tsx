@@ -20,7 +20,7 @@ const columns = col.columns([
     cell: (c) => (
       <span className="flex flex-col">
         <span>{c.row.original.phone ?? "—"}</span>
-        <span className="text-cloud-slate text-xs">{c.row.original.email}</span>
+        <span className="text-muted text-xs">{c.row.original.email}</span>
       </span>
     ),
   }),
@@ -64,7 +64,7 @@ export function Guests() {
   return (
     <AdminPage title="Guests" description="Everyone who has booked. Search by name, email or phone.">
       <div className="flex max-w-md flex-col gap-1">
-        <label htmlFor="guest-search" className="text-cloud-slate text-xs">
+        <label htmlFor="guest-search" className="text-muted text-xs">
           Search
         </label>
         <Input
@@ -111,7 +111,7 @@ export function GuestDetail({ id }: { id: string }) {
   return (
     <AdminPage title={g.name} description={[g.phone, g.email, g.country].filter(Boolean).join(" · ")}>
       <Card title={`Stays (${String(g.bookings)})`}>
-        <ul className="divide-hairline flex flex-col divide-y text-sm">
+        <ul className="divide-line flex flex-col divide-y text-sm">
           {g.history.map((b) => (
             <li key={b.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
               <Link href={`/admin/bookings/${b.id}`} className="font-mono underline-offset-4 hover:underline">

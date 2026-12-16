@@ -19,7 +19,7 @@ export default function GalleryLightbox({
       index={index}
       close={onClose}
       slides={images.map((i) => ({ src: i.src, alt: i.alt, width: i.width, height: i.height }))}
-      styles={{ container: { backgroundColor: "var(--color-scrim)", backdropFilter: "blur(12px)" } }}
+      styles={{ container: { backgroundColor: "color-mix(in oklab, var(--color-shade) 94%, transparent)" } }}
       animation={{ fade: 250, swipe: 450 }}
       controller={{ closeOnBackdropClick: true }}
     />

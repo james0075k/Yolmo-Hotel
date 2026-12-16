@@ -86,13 +86,13 @@ export function Users() {
         <ErrorBox error={q.error} retry={() => void q.refetch()} />
       ) : (
         <Card>
-          <ul className="divide-hairline flex flex-col divide-y text-sm">
+          <ul className="divide-line flex flex-col divide-y text-sm">
             {q.data.data.map((u) => (
               <li key={u.id} className="flex flex-wrap items-center gap-3 py-2.5">
                 <span className="min-w-48 flex-1">
                   <span className="font-medium">{u.name}</span>
                   {u.id === me.id ? " (you)" : ""}
-                  <span className="text-cloud-slate block text-xs">
+                  <span className="text-muted block text-xs">
                     {u.email} · {u.twoFactorEnabled ? "two-step on" : "two-step off"} ·{" "}
                     {u.lastLoginAt ? `last in ${dateTime(u.lastLoginAt)}` : "never signed in"}
                   </span>
@@ -106,7 +106,7 @@ export function Users() {
                   options={ROLES.map((r) => ({ value: r.value, label: r.label.split(" — ")[0] ?? r.value }))}
                 />
                 <span className="flex items-center gap-2">
-                  <span className="text-cloud-slate text-xs">{u.isActive ? "Active" : "Off"}</span>
+                  <span className="text-muted text-xs">{u.isActive ? "Active" : "Off"}</span>
                   <Toggle
                     label={`${u.name} can sign in`}
                     checked={u.isActive}
@@ -494,14 +494,14 @@ export function Audit() {
         <ErrorBox error={q.error} retry={() => void q.refetch()} />
       ) : (
         <Card>
-          <ul className="divide-hairline flex flex-col divide-y text-sm">
+          <ul className="divide-line flex flex-col divide-y text-sm">
             {rows.map((r) => (
               <li key={r.id} className="flex flex-wrap gap-x-3 py-2">
-                <span className="text-cloud-slate w-40 tabular-nums">{dateTime(r.createdAt)}</span>
+                <span className="text-muted w-40 tabular-nums">{dateTime(r.createdAt)}</span>
                 <span className="w-40">{r.user?.name ?? "System"}</span>
                 <span className="flex-1">
                   {r.action} · {r.entity}{" "}
-                  <span className="text-cloud-slate font-mono text-xs">{r.entityId.slice(0, 10)}</span>
+                  <span className="text-muted font-mono text-xs">{r.entityId.slice(0, 10)}</span>
                 </span>
               </li>
             ))}
@@ -655,7 +655,7 @@ export function Account() {
               </li>
               <li>Type the 6-digit code it shows below.</li>
             </ol>
-            <a href={setup.otpauthUrl} className="text-tea-shade w-fit text-sm underline">
+            <a href={setup.otpauthUrl} className="text-fg w-fit text-sm underline">
               On this device? Open in your authenticator app
             </a>
             <Field label="6-digit code">

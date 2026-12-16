@@ -20,7 +20,7 @@ interface PriceTagProps {
   className?: string;
 }
 
-/** "NPR 12,500 per night" + optional "≈ USD 94" estimate in smaller slate text. */
+/** "NPR 12,500 per night" in the display serif + optional "≈ USD 94" estimate in smaller grey text. */
 export function PriceTag({ amountPaisa, unit, prefix, note, size = "md", className }: PriceTagProps) {
   const locale = useLocale() === "ne" ? "ne" : "en";
   const { currency, rates } = useCurrency();
@@ -29,15 +29,15 @@ export function PriceTag({ amountPaisa, unit, prefix, note, size = "md", classNa
 
   return (
     <div className={cn("flex flex-col", className)}>
-      <p className="text-ink">
-        {prefix && <span className="text-cloud-slate me-1 text-sm">{prefix}</span>}
-        <span className={cn("font-semibold tabular-nums", size === "lg" ? "text-h4" : "text-lead")}>
+      <p className="text-fg">
+        {prefix && <span className="eyebrow text-muted me-2">{prefix}</span>}
+        <span className={cn("font-display tabular-nums", size === "lg" ? "text-h3 font-light" : "text-h4")}>
           {formatNPR(amountPaisa, locale)}
         </span>
-        {unit && <span className="text-cloud-slate ms-1 text-sm">{unit}</span>}
+        {unit && <span className="text-subtle ms-1.5 text-sm">{unit}</span>}
       </p>
-      {estimate && <p className="text-cloud-slate text-sm tabular-nums">{estimate}</p>}
-      {note && <p className="text-cloud-slate text-sm">{note}</p>}
+      {estimate && <p className="text-subtle text-caption tabular-nums">{estimate}</p>}
+      {note && <p className="text-subtle text-caption mt-1">{note}</p>}
     </div>
   );
 }
@@ -47,7 +47,7 @@ export function CurrencySwitch({ label }: { label: string }) {
   const { currency, setCurrency, rates } = useCurrency();
   const options: DisplayCurrency[] = ["NPR", ...(Object.keys(rates) as Exclude<DisplayCurrency, "NPR">[])];
   return (
-    <div role="radiogroup" aria-label={label} className="border-hairline-strong inline-flex rounded-full border p-1">
+    <div role="radiogroup" aria-label={label} className="border-line-strong inline-flex border">
       {options.map((c) => (
         <button
           key={c}
@@ -58,8 +58,8 @@ export function CurrencySwitch({ label }: { label: string }) {
             setCurrency(c);
           }}
           className={cn(
-            "min-h-9 min-w-14 rounded-full px-3 text-sm font-medium transition-colors duration-150",
-            currency === c ? "bg-tea-shade text-mist" : "text-cloud-slate hover:text-tea-shade",
+            "eyebrow min-h-11 min-w-16 px-3 transition-colors duration-150",
+            currency === c ? "bg-fg text-on-fg" : "text-muted hover:text-fg",
           )}
         >
           {c}

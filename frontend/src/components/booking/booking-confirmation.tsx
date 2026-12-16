@@ -10,6 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Link } from "@/i18n/navigation";
 import { bookingApi, type BookingView } from "@/lib/booking/api";
 import { cn } from "@/lib/utils";
+import { BookingStepper } from "./booking-stepper";
 import { BookingSummary } from "./booking-summary";
 import { ErrorNotice, useBookLocale, useDateFormat, useErrorMessage } from "./booking-ui";
 import { BookingQueryProvider } from "./query-provider";
@@ -134,94 +135,122 @@ function Confirmation({ whatsapp }: { whatsapp: string | null }) {
   else heading = { title: t("pendingTitle"), intro: exhausted ? t("pendingStill") : t("pendingIntro"), tone: "wait" };
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[1fr_22rem] lg:items-start">
-      <section aria-labelledby="result-title" aria-live="polite" className="flex flex-col gap-5">
-        <div className="flex items-start gap-3">
-          {heading.tone === "ok" ? (
-            <CircleCheck aria-hidden className="text-terrace mt-1 size-7 shrink-0" strokeWidth={1.5} />
-          ) : (
-            <Clock
-              aria-hidden
-              className={cn("mt-1 size-7 shrink-0", heading.tone === "bad" ? "text-rhododendron" : "text-cloud-slate")}
-              strokeWidth={1.5}
-            />
-          )}
-          <div className="flex flex-col gap-2">
-            <h2 id="result-title" className="text-h3">
+    <div className="flex flex-col gap-14">
+      <BookingStepper current="confirmation" />
+      <div className="grid gap-12 lg:grid-cols-[1fr_24rem] lg:items-start lg:gap-16">
+        <section aria-labelledby="result-title" aria-live="polite" className="flex flex-col gap-8">
+          <div className="flex flex-col items-start gap-5">
+            {heading.tone === "ok" ? (
+              <CircleCheck aria-hidden className="text-fg size-9 shrink-0" strokeWidth={1} />
+            ) : (
+              <Clock
+                aria-hidden
+                className={cn("size-9 shrink-0", heading.tone === "bad" ? "text-danger" : "text-muted")}
+                strokeWidth={1}
+              />
+            )}
+            <h2 id="result-title" className="text-h2">
               {heading.title}
             </h2>
-            <p className="measure">{heading.intro}</p>
+            <p className="text-muted text-lead measure font-light">{heading.intro}</p>
           </div>
-        </div>
 
-        <p className="rounded-card bg-wash flex flex-col gap-1 p-5">
-          <span className="text-cloud-slate text-sm">{t("reference")}</span>
-          <span className="text-tea-shade font-mono text-2xl tracking-wider">{v.ref}</span>
-        </p>
+          <p className="border-line flex flex-col gap-2 border-y py-6">
+            <span className="eyebrow text-muted">{t("reference")}</span>
+            <span className="font-display text-fg text-h2 tracking-[0.12em]">{v.ref}</span>
+          </p>
 
-        <div className="flex flex-wrap gap-3">
-          {v.status === "CONFIRMED" && (
-            <>
+          <div className="flex flex-wrap gap-3">
+            {v.status === "CONFIRMED" && (
+              <>
+                <Button
+                  variant="secondary"
+                  onClick={() => {
+                    download(`yolmo-${v.ref}.ics`, calendarFile(v, "Yolmo Hotel"));
+                  }}
+                >
+                  <CalendarPlus aria-hidden className="size-4" strokeWidth={1.25} />
+                  {t("addToCalendar")}
+                </Button>
+                {/* The share text has no link: the manage link is private to the guest. */}
+                <a
+                  className={buttonVariants({ variant: "secondary" })}
+                  href={`https://wa.me/?text=${encodeURIComponent(t("shareText", { dates: stayDates }))}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MessageCircle aria-hidden className="size-4" strokeWidth={1.25} />
+                  {t("share")}
+                </a>
+              </>
+            )}
+            {v.status === "PENDING_PAYMENT" && result === "failed" && (
+              <Link href={retryHref} className={buttonVariants({ variant: "primary" })}>
+                {t("retry")}
+              </Link>
+            )}
+            {v.status === "HOLD" && (
+              <Link href={retryHref} className={buttonVariants({ variant: "primary" })}>
+                {t("retry")}
+              </Link>
+            )}
+            {v.status === "PENDING_PAYMENT" && result !== "failed" && exhausted && (
               <Button
                 variant="secondary"
                 onClick={() => {
-                  download(`yolmo-${v.ref}.ics`, calendarFile(v, "Yolmo Hotel"));
+                  polls.current = 1;
+                  setExhausted(false);
+                  void q.refetch();
                 }}
               >
-                <CalendarPlus aria-hidden className="size-4" strokeWidth={1.5} />
-                {t("addToCalendar")}
+                {t("checkAgain")}
               </Button>
-              {/* The share text has no link: the manage link is private to the guest. */}
-              <a
-                className={buttonVariants({ variant: "secondary" })}
-                href={`https://wa.me/?text=${encodeURIComponent(t("shareText", { dates: stayDates }))}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <MessageCircle aria-hidden className="size-4" strokeWidth={1.5} />
-                {t("share")}
-              </a>
-            </>
+            )}
+            {(v.status === "CONFIRMED" || v.status === "NEEDS_ATTENTION") && (
+              <Link href={manageHref} className={buttonVariants({ variant: "ghost" })}>
+                {t("manage")}
+              </Link>
+            )}
+          </div>
+          {v.status === "CONFIRMED" && (
+            <section aria-labelledby="next-title" className="flex flex-col gap-4">
+              <h3 id="next-title" className="eyebrow text-muted">
+                {t("nextTitle")}
+              </h3>
+              <ol className="divide-line border-line flex flex-col divide-y border-y">
+                {(["next1", "next2", "next3"] as const).map((k, i) => (
+                  <li key={k} className="flex items-baseline gap-5 py-4">
+                    <span aria-hidden className="font-display text-subtle text-h4 tabular-nums">
+                      {i + 1}
+                    </span>
+                    <span className="text-muted text-sm">
+                      {k === "next3"
+                        ? t.rich("next3", {
+                            link: (c) => (
+                              <Link href="/getting-here" className="text-fg underline underline-offset-4">
+                                {c}
+                              </Link>
+                            ),
+                          })
+                        : t(k)}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </section>
           )}
-          {v.status === "PENDING_PAYMENT" && result === "failed" && (
-            <Link href={retryHref} className={buttonVariants({ variant: "primary" })}>
-              {t("retry")}
-            </Link>
-          )}
-          {v.status === "HOLD" && (
-            <Link href={retryHref} className={buttonVariants({ variant: "primary" })}>
-              {t("retry")}
-            </Link>
-          )}
-          {v.status === "PENDING_PAYMENT" && result !== "failed" && exhausted && (
-            <Button
-              variant="secondary"
-              onClick={() => {
-                polls.current = 1;
-                setExhausted(false);
-                void q.refetch();
-              }}
+          {heading.tone !== "ok" && whatsapp && (
+            <a
+              href={whatsapp}
+              className="eyebrow text-fg inline-flex min-h-11 w-fit items-center gap-2 underline-offset-[6px] hover:underline"
             >
-              {t("checkAgain")}
-            </Button>
+              <MessageCircle aria-hidden className="size-4" strokeWidth={1.25} />
+              {te("whatsapp")}
+            </a>
           )}
-          {(v.status === "CONFIRMED" || v.status === "NEEDS_ATTENTION") && (
-            <Link href={manageHref} className={buttonVariants({ variant: "ghost" })}>
-              {t("manage")}
-            </Link>
-          )}
-        </div>
-        {heading.tone !== "ok" && whatsapp && (
-          <a
-            href={whatsapp}
-            className="text-tea-shade inline-flex min-h-11 w-fit items-center gap-2 underline-offset-4 hover:underline"
-          >
-            <MessageCircle aria-hidden className="size-4" strokeWidth={1.5} />
-            {te("whatsapp")}
-          </a>
-        )}
-      </section>
-      <BookingSummary v={v} />
+        </section>
+        <BookingSummary v={v} className="lg:sticky lg:top-[calc(var(--header-h)+2rem)]" />
+      </div>
     </div>
   );
 }

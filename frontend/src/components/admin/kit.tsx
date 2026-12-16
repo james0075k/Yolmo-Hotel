@@ -27,11 +27,11 @@ export function AdminPage({
   children: ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-6">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-h3">{title}</h1>
-          {description && <p className="text-cloud-slate text-sm">{description}</p>}
+    <div className="flex flex-col gap-8">
+      <header className="border-line flex flex-wrap items-end justify-between gap-4 border-b pb-6">
+        <div className="flex flex-col gap-2">
+          <h1 className="text-h2 font-light">{title}</h1>
+          {description && <p className="text-muted text-sm">{description}</p>}
         </div>
         {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
       </header>
@@ -52,10 +52,10 @@ export function Card({
   className?: string;
 }) {
   return (
-    <section className={cn("rounded-card border-hairline bg-surface flex flex-col gap-4 border p-5", className)}>
+    <section className={cn("border-line bg-surface flex flex-col gap-5 border p-6", className)}>
       {(title ?? actions) && (
         <div className="flex flex-wrap items-center justify-between gap-2">
-          {title && <h2 className="text-tea-shade text-lg font-medium">{title}</h2>}
+          {title && <h2 className="eyebrow text-fg">{title}</h2>}
           {actions}
         </div>
       )}
@@ -64,12 +64,20 @@ export function Card({
   );
 }
 
-const STATUS_TONE: Record<string, "neutral" | "gold" | "alert"> = {
-  CONFIRMED: "gold",
-  CHECKED_IN: "gold",
-  NEEDS_ATTENTION: "alert",
-  NEW: "gold",
-  REQUESTED: "gold",
+/** Muted status colours: green = settled, amber = waiting on someone, red = act now, slate = done. */
+const STATUS_TONE: Record<string, "neutral" | "success" | "warning" | "danger" | "info"> = {
+  CONFIRMED: "success",
+  CHECKED_IN: "success",
+  PAID: "success",
+  SUCCEEDED: "success",
+  HOLD: "warning",
+  PENDING_PAYMENT: "warning",
+  PENDING: "warning",
+  NEW: "warning",
+  REQUESTED: "warning",
+  NEEDS_ATTENTION: "danger",
+  FAILED: "danger",
+  CHECKED_OUT: "info",
 };
 
 export function StatusBadge({ status }: { status: string }) {
@@ -82,9 +90,9 @@ export function StatusBadge({ status }: { status: string }) {
 
 export function EmptyState({ title, action }: { title: string; action?: ReactNode }) {
   return (
-    <div className="border-hairline-strong rounded-card flex flex-col items-center gap-3 border border-dashed p-10 text-center">
-      <Inbox aria-hidden className="text-cloud-slate size-8" strokeWidth={1.5} />
-      <p className="text-cloud-slate">{title}</p>
+    <div className="border-line flex flex-col items-center gap-4 border p-12 text-center">
+      <Inbox aria-hidden className="text-subtle size-8" strokeWidth={1} />
+      <p className="font-display text-muted text-h4">{title}</p>
       {action}
     </div>
   );
@@ -94,9 +102,9 @@ export function ErrorBox({ error, retry }: { error: unknown; retry?: () => void 
   return (
     <div
       role="alert"
-      className="rounded-card border-rhododendron/40 bg-surface flex flex-wrap items-center gap-3 border p-4"
+      className="border-danger/40 border-s-danger bg-surface flex flex-wrap items-center gap-3 border border-s-2 p-4"
     >
-      <CircleAlert aria-hidden className="text-rhododendron size-5" strokeWidth={1.5} />
+      <CircleAlert aria-hidden className="text-danger size-5" strokeWidth={1.25} />
       <span className="flex-1">{errorText(error)}</span>
       {retry && (
         <Button size="sm" variant="secondary" onClick={retry}>
@@ -112,7 +120,7 @@ export function Loading({ rows = 4 }: { rows?: number }) {
     <div aria-busy="true" className="flex flex-col gap-2">
       <span className="sr-only">Loading…</span>
       {Array.from({ length: rows }, (_, i) => (
-        <Skeleton key={i} className="h-12" />
+        <Skeleton key={i} className="h-14" />
       ))}
     </div>
   );
@@ -241,7 +249,7 @@ export function MoneyField({
         <div className="relative">
           <span
             aria-hidden
-            className="text-cloud-slate pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-sm"
+            className="text-muted pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-sm"
           >
             NPR
           </span>
@@ -285,7 +293,7 @@ export function LocalizedFields({
   required?: boolean;
 }) {
   const area =
-    "rounded-input border-hairline-strong bg-surface text-body text-ink focus-visible:border-tea-shade min-h-28 w-full border px-4 py-3";
+    " border-line-strong bg-surface text-body text-fg focus-visible:border-fg min-h-28 w-full border px-4 py-3";
   const set = (lang: "en" | "ne", text: string) => {
     const next: { en: string; ne?: string } = { en: value.en };
     if (value.ne) next.ne = value.ne;
@@ -296,7 +304,7 @@ export function LocalizedFields({
   };
   return (
     <fieldset className="grid gap-3 md:grid-cols-2">
-      <legend className="text-tea-shade mb-1.5 text-sm font-medium">{label}</legend>
+      <legend className="text-fg mb-1.5 text-sm font-medium">{label}</legend>
       {(["en", "ne"] as const).map((lang) => (
         <Field
           key={lang}
@@ -356,12 +364,12 @@ export function Toggle({
       }}
       className={cn(
         "relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors disabled:opacity-50",
-        checked ? "bg-tea-shade" : "bg-hairline-strong",
+        checked ? "bg-fg" : "bg-line-strong",
       )}
     >
       <span
         className={cn(
-          "bg-surface inline-block size-5 rounded-full shadow transition-transform",
+          "bg-surface inline-block size-5 rounded-full transition-transform",
           checked ? "translate-x-6" : "translate-x-1",
         )}
       />
@@ -384,7 +392,7 @@ export function FilterSelect({
   const id = useId();
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="text-cloud-slate text-xs">
+      <label htmlFor={id} className="text-muted text-xs">
         {label}
       </label>
       <select
@@ -393,7 +401,7 @@ export function FilterSelect({
         onChange={(e) => {
           onChange(e.target.value);
         }}
-        className="rounded-input border-hairline-strong bg-surface h-11 border px-3 text-sm"
+        className="border-line-strong bg-surface h-11 border px-3 text-sm"
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>

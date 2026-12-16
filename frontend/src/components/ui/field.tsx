@@ -31,11 +31,11 @@ export function Field({ label, hint, error, required, className, children }: Fie
   const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
 
   return (
-    <div className={cn("flex flex-col gap-1.5", className)}>
-      <LabelPrimitive.Root htmlFor={id} className="text-tea-shade text-sm font-medium">
+    <div className={cn("flex flex-col gap-2", className)}>
+      <LabelPrimitive.Root htmlFor={id} className="eyebrow text-muted">
         {label}
         {required && (
-          <span aria-hidden className="text-rhododendron ms-0.5">
+          <span aria-hidden className="text-danger ms-0.5">
             *
           </span>
         )}
@@ -47,13 +47,13 @@ export function Field({ label, hint, error, required, className, children }: Fie
         "aria-required": required ? true : undefined,
       })}
       {hint && !error && (
-        <p id={hintId} className="text-cloud-slate text-sm">
+        <p id={hintId} className="text-subtle text-caption">
           {hint}
         </p>
       )}
       {error && (
-        <p id={errorId} role="alert" className="text-rhododendron flex items-start gap-1.5 text-sm">
-          <CircleAlert aria-hidden className="mt-0.5 size-4 shrink-0" strokeWidth={1.5} />
+        <p id={errorId} role="alert" className="text-danger text-caption flex items-start gap-1.5">
+          <CircleAlert aria-hidden className="mt-0.5 size-3.5 shrink-0" strokeWidth={1.25} />
           {error}
         </p>
       )}

@@ -3,10 +3,10 @@ import { ImageResponse } from "next/og";
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
-// token-ok: mirrors --color-tea-shade and --color-first-flush (Satori can't read CSS variables)
-const TEA = "#1e3a2c";
+// token-ok: mirrors --black and --white (Satori can't read CSS variables)
+const BLACK = "#0a0a0a";
 // token-ok: see above
-const GOLD = "#c8a15a";
+const WHITE = "#ffffff";
 
 /** Home-screen icon (iOS): the same monogram as icon.svg. */
 export default function AppleIcon() {
@@ -18,8 +18,8 @@ export default function AppleIcon() {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: TEA,
-        color: GOLD,
+        background: BLACK,
+        color: WHITE,
         fontSize: 120,
         fontFamily: "serif",
       }}

@@ -39,12 +39,12 @@ describe("Button", () => {
       </Button>,
     );
     const link = screen.getByRole("link", { name: "View room" });
-    expect(link).toHaveClass("bg-tea-shade", "text-mist");
+    expect(link).toHaveClass("bg-fg", "text-on-fg");
   });
 
   it("keeps colour and size classes together (tailwind-merge token regression)", () => {
     render(<Button variant="solid">View room</Button>);
-    expect(screen.getByRole("button")).toHaveClass("text-mist", "text-body");
+    expect(screen.getByRole("button")).toHaveClass("text-on-fg", "text-xs");
   });
 });
 
@@ -148,6 +148,6 @@ describe("RatingStars + Badge", () => {
 
   it("renders a badge", () => {
     render(<Badge tone="alert">Last 2 rooms</Badge>);
-    expect(screen.getByText("Last 2 rooms")).toHaveClass("bg-rhododendron");
+    expect(screen.getByText("Last 2 rooms")).toHaveClass("bg-danger");
   });
 });

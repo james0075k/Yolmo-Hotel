@@ -171,7 +171,7 @@ export function NewBooking() {
 
           <Card title="2. Room and rate">
             {!datesOk ? (
-              <p className="text-rhododendron text-sm">Check-out must be after check-in.</p>
+              <p className="text-danger text-sm">Check-out must be after check-in.</p>
             ) : avail.isPending ? (
               <Loading rows={2} />
             ) : avail.isError ? (
@@ -186,7 +186,7 @@ export function NewBooking() {
                     return (
                       <label
                         key={`${o.roomType.id}-${p.code}`}
-                        className="rounded-input border-hairline-strong has-[:checked]:border-tea-shade has-[:checked]:bg-wash flex cursor-pointer items-center justify-between gap-3 border p-3 text-sm has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50"
+                        className="border-line-strong has-[:checked]:border-fg has-[:checked]:bg-wash flex cursor-pointer items-center justify-between gap-3 border p-3 text-sm has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50"
                       >
                         <span className="flex items-center gap-3">
                           <input
@@ -197,11 +197,11 @@ export function NewBooking() {
                             onChange={() => {
                               setChoice({ roomTypeId: o.roomType.id, ratePlanCode: p.code });
                             }}
-                            className="accent-tea-shade size-4"
+                            className="accent-fg size-4"
                           />
                           <span>
                             <span className="font-medium">{o.roomType.name}</span> · {p.name}
-                            <span className="text-cloud-slate block text-xs">
+                            <span className="text-muted block text-xs">
                               {o.roomsLeft} free{!o.fits ? " · too many guests for this room" : ""}
                               {p.unavailableReason ? ` · online: ${p.unavailableReason}` : ""}
                             </span>
@@ -304,17 +304,17 @@ export function NewBooking() {
             <dl className="flex flex-col gap-1.5 text-sm">
               {quote.data.price.lines.map((l, i) => (
                 <div key={`${l.kind}-${String(i)}`} className="flex justify-between gap-3">
-                  <dt className="text-cloud-slate">{l.label}</dt>
+                  <dt className="text-muted">{l.label}</dt>
                   <dd className="tabular-nums">{npr(l.amountPaisa)}</dd>
                 </div>
               ))}
-              <div className="border-hairline flex justify-between border-t pt-2 font-medium">
+              <div className="border-line flex justify-between border-t pt-2 font-medium">
                 <dt>Total</dt>
                 <dd className="tabular-nums">{npr(quote.data.price.totalPaisa)}</dd>
               </div>
             </dl>
           ) : (
-            <p className="text-cloud-slate text-sm">Choose a room and rate to see the price.</p>
+            <p className="text-muted text-sm">Choose a room and rate to see the price.</p>
           )}
           <fieldset className="flex flex-col gap-2 text-sm">
             <legend className="sr-only">Payment</legend>
@@ -327,7 +327,7 @@ export function NewBooking() {
                   onChange={() => {
                     setPaid(v);
                   }}
-                  className="accent-tea-shade size-4"
+                  className="accent-fg size-4"
                 />
                 {v === "PAID" ? "Paid now (record it)" : "Pay at the hotel (balance due)"}
               </label>
@@ -367,7 +367,7 @@ export function NewBooking() {
               onChange={(e) => {
                 setSendEmail(e.target.checked);
               }}
-              className="accent-tea-shade size-4"
+              className="accent-fg size-4"
             />
             Email the confirmation to the guest
           </label>

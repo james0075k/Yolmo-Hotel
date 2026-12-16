@@ -9,6 +9,7 @@ import { CalendarIcon } from "@/components/icons/animated";
 import { useHoverActive } from "@/hooks/use-hover-active";
 import { nightsBetween } from "@/lib/nights";
 import { cn } from "@/lib/utils";
+import { buttonVariants } from "./button";
 import { Chip } from "./chip";
 import { fieldControlClasses } from "./input";
 import { Skeleton } from "./skeleton";
@@ -27,6 +28,9 @@ export interface DateRangeLabels {
   previousMonth: string;
   nextMonth: string;
   done: string;
+  /** Needed for `variant="split"`: the two cell labels. */
+  checkIn?: string;
+  checkOut?: string;
 }
 
 interface DateRangePickerProps {
@@ -37,6 +41,8 @@ interface DateRangePickerProps {
   disabled?: Date[];
   id?: string;
   "aria-describedby"?: string | undefined;
+  /** field = one boxed control · split = two borderless "Check-in | Check-out" cells (floating booking bar). */
+  variant?: "field" | "split";
   className?: string;
 }
 
@@ -67,6 +73,7 @@ export function DateRangePicker({
   disabled = [],
   id,
   "aria-describedby": describedBy,
+  variant = "field",
   className,
 }: DateRangePickerProps) {
   const locale = useLocale() === "ne" ? "ne" : "en";
@@ -83,24 +90,61 @@ export function DateRangePicker({
       : value?.from
         ? `${fmt.format(value.from)} – …`
         : labels.placeholder;
+  const long = new Intl.DateTimeFormat(locale === "ne" ? "ne-NP" : "en-GB", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+  });
 
   return (
     <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
-      <PopoverPrimitive.Trigger
-        id={id}
-        aria-describedby={describedBy}
-        className={cn(fieldControlClasses, "flex items-center gap-3 text-start", className)}
-        {...bind}
-      >
-        <CalendarIcon active={active} className="text-terrace" />
-        <span className={cn("truncate", !value?.from && "text-cloud-slate")}>{summary}</span>
-      </PopoverPrimitive.Trigger>
+      {variant === "split" ? (
+        <PopoverPrimitive.Trigger
+          id={id}
+          aria-describedby={describedBy}
+          aria-label={`${labels.checkIn ?? ""} – ${labels.checkOut ?? ""}: ${summary}`}
+          className={cn(
+            "divide-line hover:bg-wash grid h-full w-full grid-cols-2 divide-x text-start transition-colors duration-150 rtl:divide-x-reverse",
+            className,
+          )}
+          {...bind}
+        >
+          {(
+            [
+              [labels.checkIn ?? "", value?.from],
+              [labels.checkOut ?? "", value?.to],
+            ] as const
+          ).map(([label, day], i) => (
+            <span
+              key={i === 0 ? "in" : "out"}
+              aria-hidden
+              className="flex min-w-0 flex-col justify-center gap-2 px-5 py-4 md:px-6"
+            >
+              <span className="eyebrow text-muted">{label}</span>
+              <span className="flex items-center gap-2.5">
+                {i === 0 && <CalendarIcon active={active} className="text-subtle shrink-0" />}
+                <span className={cn("truncate", !day && "text-subtle")}>{day ? long.format(day) : "—"}</span>
+              </span>
+            </span>
+          ))}
+        </PopoverPrimitive.Trigger>
+      ) : (
+        <PopoverPrimitive.Trigger
+          id={id}
+          aria-describedby={describedBy}
+          className={cn(fieldControlClasses, "flex items-center gap-3 text-start", className)}
+          {...bind}
+        >
+          <CalendarIcon active={active} className="text-subtle" />
+          <span className={cn("truncate", !value?.from && "text-subtle")}>{summary}</span>
+        </PopoverPrimitive.Trigger>
+      )}
       <PopoverPrimitive.Portal>
         <PopoverPrimitive.Content
           align="start"
           sideOffset={8}
           collisionPadding={12}
-          className="rounded-card border-hairline bg-surface shadow-float z-50 border p-4 data-[state=open]:animate-[mist-in_var(--duration-menu)_var(--ease-mist)]"
+          className="border-line bg-surface shadow-float z-50 border p-4 data-[state=open]:animate-[mist-in_var(--duration-menu)_var(--ease-mist)] md:p-6"
           data-lenis-prevent
         >
           <Calendar
@@ -112,7 +156,7 @@ export function DateRangePicker({
             locale={locale}
             labels={{ previousMonth: labels.previousMonth, nextMonth: labels.nextMonth }}
           />
-          <div className="border-hairline mt-4 flex items-center justify-between gap-3 border-t pt-4">
+          <div className="border-line mt-4 flex items-center justify-between gap-3 border-t pt-4">
             <Chip
               pressed={showBs}
               onClick={() => {
@@ -121,7 +165,7 @@ export function DateRangePicker({
             >
               {labels.showBs}
             </Chip>
-            <PopoverPrimitive.Close className="bg-tea-shade text-mist hover:bg-terrace h-11 rounded-full px-5 text-sm font-medium transition-colors">
+            <PopoverPrimitive.Close className={buttonVariants({ variant: "primary", size: "sm" })}>
               {labels.done}
             </PopoverPrimitive.Close>
           </div>

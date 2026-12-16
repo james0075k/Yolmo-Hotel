@@ -27,8 +27,8 @@ export default async function StyleguidePage({ params }: { params: Promise<{ loc
       <SgHero />
       <div className="container-site section-y">
         <h2 className="text-h1">{t("title")}</h2>
-        <p className="text-lead text-cloud-slate measure mt-3">{t("intro")}</p>
-        <p className="rounded-input bg-wash text-tea-shade mt-4 w-fit px-3 py-2 text-sm">{t("placeholderNote")}</p>
+        <p className="text-lead text-muted measure mt-3">{t("intro")}</p>
+        <p className="bg-wash text-fg mt-4 w-fit px-3 py-2 text-sm">{t("placeholderNote")}</p>
       </div>
       <SgFoundations />
       <SgComponents />

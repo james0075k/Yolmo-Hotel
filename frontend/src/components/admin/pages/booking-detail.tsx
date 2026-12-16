@@ -121,7 +121,7 @@ export function BookingDetail({ id }: { id: string }) {
           {b.guest ? (
             <dl className="flex flex-col gap-1 text-sm">
               <dt className="sr-only">Name</dt>
-              <dd className="text-tea-shade font-medium">
+              <dd className="text-fg font-medium">
                 <Link href={`/admin/guests/${b.guest.id}`} className="underline-offset-4 hover:underline">
                   {b.guest.name}
                 </Link>
@@ -140,14 +140,14 @@ export function BookingDetail({ id }: { id: string }) {
                   </a>
                 </dd>
               )}
-              <dd className="text-cloud-slate">Language: {b.locale === "ne" ? "Nepali" : "English"}</dd>
+              <dd className="text-muted">Language: {b.locale === "ne" ? "Nepali" : "English"}</dd>
             </dl>
           ) : (
-            <p className="text-cloud-slate text-sm">No guest details yet (unpaid hold).</p>
+            <p className="text-muted text-sm">No guest details yet (unpaid hold).</p>
           )}
           {b.notes && (
             <p className="bg-wash rounded p-3 text-sm">
-              <span className="text-cloud-slate block text-xs">Guest&apos;s note</span>
+              <span className="text-muted block text-xs">Guest&apos;s note</span>
               {b.notes}
             </p>
           )}
@@ -157,30 +157,30 @@ export function BookingDetail({ id }: { id: string }) {
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
             {b.nights > 0 && (
               <>
-                <dt className="text-cloud-slate">Check-in</dt>
+                <dt className="text-muted">Check-in</dt>
                 <dd>
-                  {day(b.checkIn)} <span className="text-cloud-slate">· {bs(b.checkIn)}</span>
+                  {day(b.checkIn)} <span className="text-muted">· {bs(b.checkIn)}</span>
                 </dd>
-                <dt className="text-cloud-slate">Check-out</dt>
+                <dt className="text-muted">Check-out</dt>
                 <dd>
-                  {day(b.checkOut)} <span className="text-cloud-slate">· {bs(b.checkOut)}</span>
+                  {day(b.checkOut)} <span className="text-muted">· {bs(b.checkOut)}</span>
                 </dd>
-                <dt className="text-cloud-slate">Room</dt>
+                <dt className="text-muted">Room</dt>
                 <dd>
                   {b.roomType} · {b.rooms.length ? b.rooms.join(", ") : "not assigned"}
                 </dd>
-                <dt className="text-cloud-slate">Rate</dt>
+                <dt className="text-muted">Rate</dt>
                 <dd>{b.ratePlan ? `${b.ratePlan.name}${b.ratePlan.refundable ? "" : " (non-refundable)"}` : "—"}</dd>
               </>
             )}
-            <dt className="text-cloud-slate">Guests</dt>
+            <dt className="text-muted">Guests</dt>
             <dd>
               {b.adults} adult{b.adults === 1 ? "" : "s"}
               {b.children > 0 ? `, ${String(b.children)} child${b.children === 1 ? "" : "ren"}` : ""}
             </dd>
             {b.experienceItems.map((e) => (
               <div key={`${e.name}-${e.startsAt}`} className="contents">
-                <dt className="text-cloud-slate">Experience</dt>
+                <dt className="text-muted">Experience</dt>
                 <dd>
                   {e.name} · {dateTime(e.startsAt)} · {e.guests}
                 </dd>
@@ -188,7 +188,7 @@ export function BookingDetail({ id }: { id: string }) {
             ))}
             {b.promoCode && (
               <>
-                <dt className="text-cloud-slate">Promo</dt>
+                <dt className="text-muted">Promo</dt>
                 <dd className="font-mono">{b.promoCode}</dd>
               </>
             )}
@@ -211,11 +211,11 @@ export function BookingDetail({ id }: { id: string }) {
             <dl className="flex flex-col gap-1.5 text-sm">
               {b.price.lines.map((l, i) => (
                 <div key={`${l.kind}-${String(i)}`} className="flex justify-between gap-3">
-                  <dt className="text-cloud-slate">{l.label}</dt>
+                  <dt className="text-muted">{l.label}</dt>
                   <dd className="tabular-nums">{npr(l.amountPaisa)}</dd>
                 </div>
               ))}
-              <div className="border-hairline flex justify-between gap-3 border-t pt-2 font-medium">
+              <div className="border-line flex justify-between gap-3 border-t pt-2 font-medium">
                 <dt>Total</dt>
                 <dd className="tabular-nums">{npr(b.totalPaisa)}</dd>
               </div>
@@ -225,7 +225,7 @@ export function BookingDetail({ id }: { id: string }) {
           )}
           <p className="text-sm">
             Paid <strong className="tabular-nums">{npr(b.paidPaisa)}</strong>
-            {b.balancePaisa > 0 && <span className="text-rhododendron"> · owes {npr(b.balancePaisa)}</span>}
+            {b.balancePaisa > 0 && <span className="text-danger"> · owes {npr(b.balancePaisa)}</span>}
           </p>
         </Card>
       </div>
@@ -239,9 +239,9 @@ export function BookingDetail({ id }: { id: string }) {
         <ol className="flex flex-col gap-1.5 text-sm">
           {b.history.map((h, i) => (
             <li key={`${h.at}-${String(i)}`} className="flex flex-wrap gap-x-3">
-              <span className="text-cloud-slate tabular-nums">{dateTime(h.at)}</span>
+              <span className="text-muted tabular-nums">{dateTime(h.at)}</span>
               <span>{h.action}</span>
-              {h.by && <span className="text-cloud-slate">by {h.by}</span>}
+              {h.by && <span className="text-muted">by {h.by}</span>}
             </li>
           ))}
         </ol>
@@ -352,17 +352,17 @@ function Payments({ b, onDone }: { b: Booking; onDone: (b: Booking, message: str
   return (
     <Card title="Payments">
       {b.payments.length === 0 ? (
-        <p className="text-cloud-slate text-sm">No payments yet.</p>
+        <p className="text-muted text-sm">No payments yet.</p>
       ) : (
-        <ul className="divide-hairline flex flex-col divide-y text-sm">
+        <ul className="divide-line flex flex-col divide-y text-sm">
           {b.payments.map((p) => (
             <li key={p.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
               <span>
-                <span className={p.amountPaisa < 0 ? "text-terrace" : ""}>
+                <span className={p.amountPaisa < 0 ? "text-muted" : ""}>
                   {p.amountPaisa < 0 ? "Refund" : "Payment"}
                 </span>{" "}
                 · {p.provider}
-                <span className="text-cloud-slate block text-xs">
+                <span className="text-muted block text-xs">
                   {dateTime(p.updatedAt)}
                   {p.providerRef ? ` · ref ${p.providerRef}` : ""}
                   {p.note ? ` · ${p.note}` : ""}
@@ -402,7 +402,7 @@ function Payments({ b, onDone }: { b: Booking; onDone: (b: Booking, message: str
       )}
       {b.actions.includes("record-payment") && (
         <form
-          className="border-hairline grid items-end gap-3 border-t pt-4 sm:grid-cols-[1fr_auto]"
+          className="border-line grid items-end gap-3 border-t pt-4 sm:grid-cols-[1fr_auto]"
           onSubmit={(e) => {
             e.preventDefault();
             if (amount && !record.isPending) record.mutate();
@@ -471,7 +471,7 @@ function Notes({ b, onDone }: { b: Booking; onDone: (b: Booking, message: string
           m.mutate();
         }}
       >
-        <label htmlFor="staff-notes" className="text-cloud-slate text-xs">
+        <label htmlFor="staff-notes" className="text-muted text-xs">
           Only staff see these (airport pickup, allergies, VIP…)
         </label>
         <textarea
@@ -481,7 +481,7 @@ function Notes({ b, onDone }: { b: Booking; onDone: (b: Booking, message: string
           onChange={(e) => {
             setText(e.target.value);
           }}
-          className="rounded-input border-hairline-strong bg-surface w-full border px-4 py-3 text-sm"
+          className="border-line-strong bg-surface w-full border px-4 py-3 text-sm"
         />
         <Button
           type="submit"

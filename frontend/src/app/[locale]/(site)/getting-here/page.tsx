@@ -41,11 +41,11 @@ export default async function GettingHerePage({ params }: { params: LocaleParams
             {t("fromKtmTitle")}
           </h2>
           <div className="grid gap-6 md:grid-cols-2">
-            <div className="rounded-card border-hairline bg-surface border p-6">
+            <div className="border-line bg-surface border p-6">
               <h3 className="text-h4">{t("flyTitle")}</h3>
               <p className="mt-2">{block(content, "fly.body", t("flyBody"))}</p>
             </div>
-            <div className="rounded-card border-hairline bg-surface border p-6">
+            <div className="border-line bg-surface border p-6">
               <h3 className="text-h4">{t("roadTitle")}</h3>
               <p className="mt-2">{block(content, "road.body", t("roadBody"))}</p>
             </div>
@@ -57,7 +57,7 @@ export default async function GettingHerePage({ params }: { params: LocaleParams
           </h2>
           <ScrollRegion label={t("tableTitle")}>
             <table className="w-full min-w-[28rem] text-sm">
-              <thead className="text-cloud-slate border-hairline border-b">
+              <thead className="text-muted border-line border-b">
                 <tr>
                   <th scope="col" className="px-4 py-3 text-start font-medium">
                     {t("colFrom")}
@@ -72,7 +72,7 @@ export default async function GettingHerePage({ params }: { params: LocaleParams
               </thead>
               <tbody>
                 {rows.map((r) => (
-                  <tr key={r.key} className="border-hairline border-b last:border-0">
+                  <tr key={r.key} className="border-line border-b last:border-0">
                     <th scope="row" className="px-4 py-3 text-start font-medium">
                       {r.from}
                     </th>

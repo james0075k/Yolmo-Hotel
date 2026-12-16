@@ -45,7 +45,7 @@ export default async function JournalPage({ params }: { params: LocaleParams }) 
               <li key={post.id}>
                 <article className="flex h-full flex-col gap-3">
                   {post.cover && (
-                    <div className="rounded-card relative aspect-[3/2] overflow-hidden">
+                    <div className="relative aspect-[3/2] overflow-hidden">
                       <Image
                         src={post.cover.url}
                         alt={post.cover.alt}
@@ -55,15 +55,15 @@ export default async function JournalPage({ params }: { params: LocaleParams }) 
                       />
                     </div>
                   )}
-                  <time dateTime={post.publishedAt} className="text-cloud-slate text-sm">
+                  <time dateTime={post.publishedAt} className="text-muted text-sm">
                     {fmt.format(new Date(post.publishedAt))}
                   </time>
                   <h2 className="text-h4">
-                    <Link href={`/journal/${post.slug}`} className="hover:text-terrace">
+                    <Link href={`/journal/${post.slug}`} className="hover:text-muted">
                       {post.title}
                     </Link>
                   </h2>
-                  <p className="text-cloud-slate">{post.excerpt}</p>
+                  <p className="text-muted">{post.excerpt}</p>
                 </article>
               </li>
             ))}

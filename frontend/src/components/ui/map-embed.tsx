@@ -21,33 +21,29 @@ interface MapEmbedProps {
 
 /**
  * Click-to-load Google map: no third-party requests, cookies or 1 MB of JS until the guest asks for it
- * (privacy + Lighthouse). "Open in Google Maps" always works without loading anything.
+ * (privacy + Lighthouse). Greyscale, to sit quietly in the monochrome page. "Open in Google Maps" always works
+ * without loading anything.
  */
 export function MapEmbed({ query, zoom = 15, placeUrl, title, address, labels, className }: MapEmbedProps) {
   const [loaded, setLoaded] = useState(false);
   const { embed, open: external } = mapLinks({ query, zoom, placeUrl });
 
   return (
-    <div
-      className={cn(
-        "rounded-glass border-hairline bg-surface relative aspect-[4/3] overflow-hidden border md:aspect-[16/9]",
-        className,
-      )}
-    >
+    <div className={cn("border-line bg-soft relative aspect-[4/3] overflow-hidden border md:aspect-[16/9]", className)}>
       {loaded ? (
         <iframe
           title={title}
           src={embed}
-          className="absolute inset-0 size-full border-0"
+          className="absolute inset-0 size-full border-0 contrast-[1.05] grayscale"
           loading="lazy"
           allowFullScreen
           referrerPolicy="strict-origin-when-cross-origin"
         />
       ) : (
         <div className="flex size-full flex-col items-center justify-center gap-4 p-6 text-center">
-          <MapPin aria-hidden className="text-terrace size-8" strokeWidth={1.5} />
-          <p className="text-tea-shade text-lead font-medium">{address}</p>
-          <p className="text-cloud-slate measure text-sm">{labels.consent}</p>
+          <MapPin aria-hidden className="text-subtle size-7" strokeWidth={1.25} />
+          <p className="font-display text-fg text-h4 whitespace-pre-line">{address}</p>
+          <p className="text-muted measure text-sm">{labels.consent}</p>
           <div className="flex flex-wrap justify-center gap-3">
             <Button
               variant="secondary"
@@ -65,7 +61,7 @@ export function MapEmbed({ query, zoom = 15, placeUrl, title, address, labels, c
               className={buttonVariants({ variant: "ghost", size: "sm" })}
             >
               {labels.open}
-              <ExternalLink aria-hidden className="size-4" strokeWidth={1.5} />
+              <ExternalLink aria-hidden className="size-4" strokeWidth={1.25} />
             </a>
           </div>
         </div>

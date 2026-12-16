@@ -32,9 +32,9 @@ export function Gallery({
 
   return (
     <>
-      <ul className={cn("grid grid-cols-2 gap-3 md:grid-cols-4", className)}>
+      <ul className={cn("grid grid-cols-3 gap-2 md:grid-cols-5 md:gap-3", className)}>
         {images.map((img, i) => (
-          <li key={img.src} className={cn(i === 0 && "col-span-2 row-span-2")}>
+          <li key={`${img.src}-${String(i)}`} className={cn(i === 0 && "col-span-3 md:col-span-5")}>
             <button
               type="button"
               onClick={() => {
@@ -43,15 +43,15 @@ export function Gallery({
               aria-label={`${openLabel(i + 1, images.length)}: ${img.alt}`}
               className={cn(
                 "group relative block w-full overflow-hidden",
-                i === 0 ? "rounded-glass aspect-square" : "rounded-card aspect-[4/3]",
+                i === 0 ? "bg-soft aspect-[4/3] md:aspect-[21/9]" : "bg-soft aspect-[4/3]",
               )}
             >
               <Image
                 src={img.src}
                 alt=""
                 fill
-                sizes={i === 0 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"}
-                className="object-cover transition-transform duration-[900ms] ease-(--ease-mist) group-hover:scale-[1.03]"
+                sizes={i === 0 ? "(min-width: 1280px) 1280px, 100vw" : "(min-width: 768px) 20vw, 33vw"}
+                className="zoom-on-hover object-cover"
               />
             </button>
           </li>

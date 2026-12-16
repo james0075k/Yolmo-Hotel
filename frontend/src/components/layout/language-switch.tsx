@@ -17,10 +17,7 @@ export function LanguageSwitch({ className }: { className?: string }) {
       lang={target}
       hrefLang={target}
       aria-label={t("switchLanguage")}
-      className={cn(
-        "inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium underline-offset-4 hover:underline",
-        className,
-      )}
+      className={cn("eyebrow inline-flex min-h-11 items-center px-3 underline-offset-[6px] hover:underline", className)}
     >
       {target === "ne" ? "नेपाली" : "English"}
     </Link>

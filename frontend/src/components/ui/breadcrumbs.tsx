@@ -10,21 +10,21 @@ export interface Crumb {
 export function Breadcrumbs({ items, label }: { items: Crumb[]; label: string }) {
   return (
     <nav aria-label={label}>
-      <ol className="text-cloud-slate flex flex-wrap items-center gap-1 text-sm">
+      <ol className="eyebrow text-subtle flex flex-wrap items-center gap-2">
         {items.map((item, i) => {
           const last = i === items.length - 1;
           return (
-            <li key={`${item.label}-${String(i)}`} className="flex items-center gap-1">
+            <li key={`${item.label}-${String(i)}`} className="flex items-center gap-2">
               {item.href && !last ? (
-                <Link href={item.href} className="hover:text-tea-shade underline-offset-4 hover:underline">
+                <Link href={item.href} className="hover:text-fg transition-colors">
                   {item.label}
                 </Link>
               ) : (
-                <span aria-current={last ? "page" : undefined} className={last ? "text-tea-shade" : undefined}>
+                <span aria-current={last ? "page" : undefined} className={last ? "text-fg" : undefined}>
                   {item.label}
                 </span>
               )}
-              {!last && <ChevronRight aria-hidden className="size-3.5" strokeWidth={1.5} />}
+              {!last && <ChevronRight aria-hidden className="size-3 rtl:rotate-180" strokeWidth={1.25} />}
             </li>
           );
         })}

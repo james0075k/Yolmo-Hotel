@@ -30,10 +30,9 @@ describe("admin → Settings → map pin", () => {
   it("reads the pin from a pasted Google Maps link and offers a preview", async () => {
     render(<LocationHarness initial={empty} />);
     expect(screen.getByRole("note")).toHaveTextContent("shows Ilam town");
-    await userEvent.type(
-      screen.getByLabelText("Paste from Google Maps"),
-      "https://www.google.com/maps/place/Yolmo/@26.91,87.92,17z/data=!4m6!3d26.9107!4d87.9241",
-    );
+    // Staff paste this link; paste is also ~90× faster than typing it key by key (was timing out under load).
+    await userEvent.click(screen.getByLabelText("Paste from Google Maps"));
+    await userEvent.paste("https://www.google.com/maps/place/Yolmo/@26.91,87.92,17z/data=!4m6!3d26.9107!4d87.9241");
     await userEvent.click(screen.getByRole("button", { name: "Use this location" }));
     expect(state()).toMatchObject({ mapLat: 26.9107, mapLng: 87.9241 });
     expect(screen.getByRole("status")).toHaveTextContent("Pin set to 26.9107, 87.9241");
@@ -59,7 +58,9 @@ describe("admin → Settings → map pin", () => {
 
   it("a short share link becomes the listing link and explains how to get the pin", async () => {
     render(<LocationHarness initial={empty} />);
-    await userEvent.type(screen.getByLabelText("Paste from Google Maps"), "https://maps.app.goo.gl/AbCdEf123{Enter}");
+    await userEvent.click(screen.getByLabelText("Paste from Google Maps"));
+    await userEvent.paste("https://maps.app.goo.gl/AbCdEf123");
+    await userEvent.keyboard("{Enter}");
     expect(state()).toMatchObject({ mapLat: null, mapPlaceUrl: "https://maps.app.goo.gl/AbCdEf123" });
     expect(screen.getByRole("status")).toHaveTextContent(/right-click the hotel/);
   });

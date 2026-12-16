@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
@@ -17,8 +18,8 @@ export interface MediaCardProps {
 }
 
 /**
- * Large photo card with a glass caption (glass is allowed here: it sits on the photo).
- * The whole card is one link; the title is the link text.
+ * Large photo card: the caption sits on a dark gradient at the bottom (tracked title + arrow, short line).
+ * The whole card is one link; the title is the link text. Photo zooms 1.03 on hover.
  */
 export function MediaCard({
   title,
@@ -31,7 +32,7 @@ export function MediaCard({
   className,
 }: MediaCardProps) {
   return (
-    <article className={cn("group rounded-glass relative isolate aspect-[4/5] overflow-hidden", className)}>
+    <article className={cn("group bg-soft relative isolate aspect-[4/5] overflow-hidden", className)}>
       <Image
         src={image.src}
         alt={image.alt}
@@ -39,16 +40,25 @@ export function MediaCard({
         sizes={sizes}
         priority={priority}
         fetchPriority={priority ? "high" : "auto"}
-        className="-z-10 object-cover transition-transform duration-[900ms] ease-(--ease-mist) group-hover:scale-[1.03]"
+        className="zoom-on-hover -z-10 object-cover"
       />
-      {badge && <div className="absolute start-4 top-4">{badge}</div>}
-      <div className="glass rounded-card on-photo absolute inset-x-3 bottom-3 p-5 [--glass-bg:var(--glass-tea-bg)] [--glass-border:var(--glass-tea-border)]">
-        <h3 className="text-h4 text-on-photo">
-          <Link href={href} className="after:absolute after:inset-0 after:content-['']">
+      <div aria-hidden className="from-shade/75 via-shade/15 absolute inset-0 -z-10 bg-linear-to-t to-transparent" />
+      {badge && <div className="absolute start-5 top-5">{badge}</div>}
+      <div className="on-photo absolute inset-x-0 bottom-0 flex flex-col gap-2 p-6 md:p-8">
+        <h3 className="text-on-photo">
+          <Link
+            href={href}
+            className="title-caps inline-flex items-center gap-3 after:absolute after:inset-0 after:content-['']"
+          >
             {title}
+            <ArrowRight
+              aria-hidden
+              className="size-4 shrink-0 transition-transform duration-(--duration-menu) ease-(--ease-mist) group-hover:translate-x-1 rtl:rotate-180"
+              strokeWidth={1.25}
+            />
           </Link>
         </h3>
-        {caption && <p className="mt-1 text-sm opacity-90">{caption}</p>}
+        {caption && <p className="font-display text-on-photo/90 text-h4 font-light">{caption}</p>}
       </div>
     </article>
   );

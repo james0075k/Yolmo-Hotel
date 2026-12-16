@@ -64,7 +64,7 @@ export function StepRooms({
   return (
     <section aria-labelledby="rooms-title" className="flex flex-col gap-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <h2 id="rooms-title" className="text-h3">
+        <h2 id="rooms-title" className="text-h2">
           {t("title")}
         </h2>
         <GuestStepper
@@ -84,8 +84,8 @@ export function StepRooms({
       {q.isPending && (
         <div aria-busy="true" className="flex flex-col gap-4">
           <p className="sr-only">{t("loading")}</p>
-          <Skeleton className="h-56" />
-          <Skeleton className="h-56" />
+          <Skeleton className="h-64" />
+          <Skeleton className="h-64" />
         </div>
       )}
 
@@ -110,14 +110,11 @@ export function StepRooms({
             <li key={o.roomType.slug}>
               <article
                 aria-labelledby={`room-${o.roomType.slug}`}
-                className={cn(
-                  "rounded-card border-hairline bg-surface border p-5 sm:p-6",
-                  !bookable(o) && "opacity-80",
-                )}
+                className={cn("border-line bg-surface border p-6 sm:p-8", !bookable(o) && "opacity-80")}
               >
                 <header className="flex flex-wrap items-baseline justify-between gap-3">
-                  <h3 id={`room-${o.roomType.slug}`} className="text-h4">
-                    <Link href={`/rooms/${o.roomType.slug}`} className="hover:text-terrace">
+                  <h3 id={`room-${o.roomType.slug}`} className="title-caps">
+                    <Link href={`/rooms/${o.roomType.slug}`} className="link-draw">
                       {o.roomType.name}
                     </Link>
                   </h3>
@@ -125,37 +122,37 @@ export function StepRooms({
                     {t("left", { n: o.roomsLeft })}
                   </Badge>
                 </header>
-                {!o.fits && <p className="text-cloud-slate mt-2 text-sm">{t("noFit", { rooms: state.rooms })}</p>}
+                {!o.fits && <p className="text-muted mt-2 text-sm">{t("noFit", { rooms: state.rooms })}</p>}
                 <ul className="mt-4 flex flex-col gap-3">
                   {o.plans.map((p) => {
                     const disabled = !bookable(o) || p.unavailableReason !== null;
                     return (
                       <li
                         key={p.code}
-                        className="border-hairline flex flex-col gap-3 rounded-[var(--radius-input)] border p-4 sm:flex-row sm:items-center sm:justify-between"
+                        className="border-line flex flex-col gap-3 border p-4 sm:flex-row sm:items-center sm:justify-between"
                       >
                         <div className="flex flex-col gap-1.5">
-                          <p className="text-tea-shade font-medium">{p.name}</p>
-                          <p className="text-cloud-slate flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                          <p className="text-fg">{p.name}</p>
+                          <p className="text-muted flex flex-wrap gap-x-4 gap-y-1 text-sm">
                             <span className="inline-flex items-center gap-1.5">
-                              <Coffee aria-hidden className="size-4" strokeWidth={1.5} />
+                              <Coffee aria-hidden className="size-4" strokeWidth={1.25} />
                               {p.breakfastIncluded ? t("breakfast") : t("roomOnly")}
                             </span>
                             <span className="inline-flex items-center gap-1.5">
-                              <Check aria-hidden className="size-4" strokeWidth={1.5} />
+                              <Check aria-hidden className="size-4" strokeWidth={1.25} />
                               {p.freeCancellationUntil
                                 ? t("freeCancel", { date: date.full(p.freeCancellationUntil) })
                                 : t("nonRefundable")}
                             </span>
                           </p>
-                          {p.unavailableReason && <p className="text-rhododendron text-sm">{p.unavailableReason}</p>}
+                          {p.unavailableReason && <p className="text-danger text-sm">{p.unavailableReason}</p>}
                         </div>
                         <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-end sm:gap-1">
                           <p className="text-right">
-                            <span className="text-tea-shade text-lead block font-medium tabular-nums">
+                            <span className="font-display text-fg text-h4 block tabular-nums">
                               {formatNPR(p.price.totalPaisa, locale)}
                             </span>
-                            <span className="text-cloud-slate block text-xs">
+                            <span className="text-subtle text-caption block">
                               {tb("nights", { n: q.data.nights })} · {t("taxesIncluded")}
                             </span>
                           </p>

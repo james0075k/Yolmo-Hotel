@@ -1,9 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { ArrowRightIcon } from "@/components/icons/animated/css-icons";
 import { buttonVariants } from "@/components/ui/button";
-import { useHoverActive } from "@/hooks/use-hover-active";
 import { useScrolledPast } from "@/hooks/use-scrolled-past";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -12,41 +10,49 @@ import { MobileNav } from "./mobile-nav";
 import { ThemeToggle } from "./theme-toggle";
 import { overlayRoutes, primaryNav } from "./nav-items";
 
+/** Serif wordmark with a small tracked place line. */
 export function Wordmark({ onPhoto }: { onPhoto: boolean }) {
   const t = useTranslations("site");
   return (
-    <Link href="/" className="flex flex-col leading-none" aria-label={t("homeLink")}>
-      <span className={cn("font-display text-[1.6rem]", onPhoto ? "text-on-photo" : "text-tea-shade")}>Yolmo</span>
-      <span className={cn("text-caption mt-0.5", onPhoto ? "text-on-photo/85" : "text-cloud-slate")}>{t("place")}</span>
+    <Link href="/" className="flex flex-col items-start leading-none" aria-label={t("homeLink")}>
+      <span
+        className={cn(
+          "font-display text-[1.75rem] font-light tracking-[0.06em]",
+          onPhoto ? "text-on-photo" : "text-fg",
+        )}
+      >
+        Yolmo
+      </span>
+      <span className={cn("eyebrow mt-1 text-[0.5625rem]", onPhoto ? "text-on-photo/85" : "text-muted")}>
+        {t("place")}
+      </span>
     </Link>
   );
 }
 
 /**
- * Sticky header. On overlay routes (hero photo underneath) it starts transparent with light text and turns solid
- * mist after 24px of scroll. Elsewhere it is solid from the start. Heroes pull up under it with -mt-(--header-h).
+ * Sticky header. On overlay routes (hero photo underneath) it starts transparent with white text and turns solid
+ * white with a hairline after 24px of scroll. Elsewhere it is solid from the start. Heroes pull up under it with
+ * -mt-(--header-h). Full nav from 1280px; below that the full-screen menu (5 tracked links don't fit at 1024).
  */
 export function Header() {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const scrolled = useScrolledPast(24);
   const overlay = overlayRoutes.has(pathname) && !scrolled;
-  const cta = useHoverActive();
 
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 h-(--header-h) transition-[background-color,border-color,color] duration-450 ease-(--ease-steep)",
-        overlay
-          ? "on-photo border-b border-transparent bg-transparent"
-          : "border-hairline bg-mist/85 text-tea-shade border-b backdrop-blur-lg backdrop-saturate-[1.8]",
+        "sticky top-0 z-40 h-(--header-h) border-b transition-[background-color,border-color,color] duration-(--duration-sheet) ease-(--ease-steep)",
+        overlay ? "on-photo border-transparent bg-transparent" : "border-line bg-page text-fg",
       )}
     >
       <div className="container-site flex h-full items-center justify-between gap-6">
         <Wordmark onPhoto={overlay} />
 
-        <nav aria-label={t("primary")} className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+        <nav aria-label={t("primary")} className="hidden xl:block">
+          <ul className="flex items-center gap-2">
             {primaryNav.map((item) => {
               const current = pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
@@ -54,13 +60,9 @@ export function Header() {
                   <Link
                     href={item.href}
                     aria-current={current ? "page" : undefined}
-                    className={cn(
-                      "relative inline-flex min-h-11 items-center px-3 font-medium",
-                      "after:absolute after:inset-x-3 after:bottom-2 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-250 after:ease-(--ease-steep)",
-                      "hover:after:scale-x-100 aria-[current=page]:after:scale-x-100",
-                    )}
+                    className="eyebrow inline-flex min-h-11 items-center px-3"
                   >
-                    {t(item.key)}
+                    <span className="link-draw py-1">{t(item.key)}</span>
                   </Link>
                 </li>
               );
@@ -73,11 +75,12 @@ export function Header() {
           <LanguageSwitch className="hidden sm:inline-flex" />
           <Link
             href="/book"
-            className={cn(buttonVariants({ variant: "primary", size: "sm" }), "hidden sm:inline-flex")}
-            {...cta.bind}
+            className={cn(
+              buttonVariants({ variant: overlay ? "glass" : "primary", size: "sm" }),
+              "ms-2 hidden sm:inline-flex",
+            )}
           >
-            {t("checkRates")}
-            <ArrowRightIcon active={cta.active} size={16} />
+            {t("bookNow")}
           </Link>
           <MobileNav onPhoto={overlay} />
         </div>

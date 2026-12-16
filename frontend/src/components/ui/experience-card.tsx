@@ -1,4 +1,4 @@
-import { Clock, Users } from "lucide-react";
+import { ArrowRight, Clock, Users } from "lucide-react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -21,7 +21,7 @@ export interface ExperienceCardProps {
   className?: string;
 }
 
-/** Experience card (tea tasting, cheese tasting, walks): photo with a glass schedule caption, then details. */
+/** Experience card (tea tasting, cheese tasting, walks): photo, tracked title with arrow, thin-icon facts, price. */
 export function ExperienceCard({
   slug,
   title,
@@ -35,38 +35,43 @@ export function ExperienceCard({
   className,
 }: ExperienceCardProps) {
   return (
-    <article
-      className={cn("rounded-card border-hairline bg-surface flex h-full flex-col overflow-hidden border", className)}
-    >
-      <div className="relative aspect-[4/3]">
+    <article className={cn("group border-line bg-surface flex h-full flex-col border", className)}>
+      <div className="bg-soft relative aspect-[4/3] overflow-hidden">
         <Image
           src={image.src}
           alt={image.alt}
           fill
           priority={priority}
           fetchPriority={priority ? "high" : "auto"}
-          sizes="(min-width: 1024px) 33vw, 100vw"
-          className="object-cover"
+          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+          className="zoom-on-hover object-cover"
         />
-        <p className="glass rounded-input on-photo absolute start-3 bottom-3 flex items-center gap-1.5 px-3 py-1.5 text-sm shadow-none [--glass-bg:var(--glass-tea-bg)] [--glass-border:var(--glass-tea-border)]">
-          <Clock aria-hidden className="size-4" strokeWidth={1.5} />
-          {schedule}
-        </p>
       </div>
-      <div className="flex flex-1 flex-col gap-3 p-6">
-        <h3 className="text-h4">
-          <Link href={`/experiences/${slug}`} className="hover:text-terrace transition-colors">
-            {title}
+      <div className="flex flex-1 flex-col gap-5 p-6 md:p-7">
+        <h3>
+          <Link href={`/experiences/${slug}`} className="title-caps text-fg inline-flex items-center gap-3">
+            <span className="link-draw">{title}</span>
+            <ArrowRight
+              aria-hidden
+              className="size-4 shrink-0 transition-transform duration-(--duration-menu) ease-(--ease-mist) group-hover:translate-x-1 rtl:rotate-180"
+              strokeWidth={1.25}
+            />
           </Link>
         </h3>
-        <p className="text-cloud-slate">{summary}</p>
-        <p className="text-cloud-slate flex items-center gap-1.5 text-sm">
-          <Users aria-hidden className="text-terrace size-4" strokeWidth={1.5} />
-          {capacity}
-        </p>
-        <div className="mt-auto flex flex-wrap items-end justify-between gap-4 pt-2">
+        <p className="text-muted text-sm">{summary}</p>
+        <ul className="text-muted flex flex-col gap-3 text-sm tracking-wide">
+          <li className="flex items-start gap-3.5">
+            <Clock aria-hidden className="text-subtle mt-0.5 size-[18px] shrink-0" strokeWidth={1.25} />
+            {schedule}
+          </li>
+          <li className="flex items-start gap-3.5">
+            <Users aria-hidden className="text-subtle mt-0.5 size-[18px] shrink-0" strokeWidth={1.25} />
+            {capacity}
+          </li>
+        </ul>
+        <div className="border-line mt-auto flex flex-wrap items-end justify-between gap-4 border-t pt-5">
           <PriceTag amountPaisa={pricePaisa} unit={labels.perPerson} />
-          <Link href={`/experiences/${slug}#book`} className={buttonVariants({ variant: "primary", size: "sm" })}>
+          <Link href={`/experiences/${slug}#book`} className={buttonVariants({ variant: "secondary", size: "sm" })}>
             {labels.book}
           </Link>
         </div>

@@ -30,7 +30,7 @@ export function NewsletterConfirm() {
   return (
     <div role="status" aria-busy={state === "pending"} className="flex flex-col gap-4">
       <h1 className="text-h2 flex items-center gap-3">
-        {state === "ok" && <SuccessIcon size={32} className="text-terrace" />}
+        {state === "ok" && <SuccessIcon size={32} className="text-muted" />}
         {t("confirmTitle")}
       </h1>
       {state === "ok" && <p className="text-lead">{t("confirmBody")}</p>}
