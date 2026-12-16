@@ -9,6 +9,24 @@ will answer later (2026-11-30). Phase 7 exit (Lighthouse ≥ 95 under CI, Rich R
 Phases 2, 3 and 8 were started before the previous phase's exit criteria were green — **user approved**.
 
 ---
+### 2026-12-16 — Black-and-white editorial redesign, presentation only (branch redesign/bw-luxury)
+- User approved: replace the "mist over the tea rows" brand, keep the light/dark toggle (now inverted monochrome),
+  5-step booking stepper. Brief: luxury editorial feel inspired by (not copied from) fourseasons.com.
+- Commits: tokens + fonts (Cormorant Garamond / Jost) + primitives · editorial header, black full-screen menu, ink
+  footer with newsletter · public pages · booking flow (stepper, two-month calendar, confirmation) · admin ·
+  polish (legacy token aliases removed, blur-free motion, lazy form reserves re-measured).
+- Not changed: `backend/` (git diff vs main empty), API calls, routes, field names, validation, booking/payment logic.
+- Tests: 26 files / 196 unit tests green; lint + token check + typecheck + build green. E2E (local, no API):
+  all axe, keyboard, reduced-motion, 360px-overflow and per-page smoke tests pass on desktop + mobile; the
+  "with the API" group needs the seeded DB. Overflow sweep 12 pages × 360/768/1024/1280: none.
+- Lighthouse (local, mobile, no API): a11y 100, best practices 100, perf 94–100 (dining median 90 over 3 runs;
+  mostly React runtime scripting, same as before); SEO is low locally only because of noindex + canonical.
+- Copy: booking.submit "Check availability", nav.bookNow, rooms filter strings, confirmation "what happens next";
+  `docs/NEPALI_REVIEW.md` regenerated (713 strings) for the Nepali reviewer.
+- Next: run the API + DB locally (backend/.env expects Postgres on :5433, only :5432 runs here; no Docker/Redis) and
+  click through booking + admin with real data; then PR into develop.
+
+---
 ### 2026-12-05 — Committed Phase 8 work, Vercel preview ready (branch feature/phase-8-qa)
 - Gate green both apps (backend 276 tests, frontend 188). The new dark-theme guard caught 3 gold fills using `text-ink`
   (admin rates cell, admin skip link, styleguide swatch) → `text-on-gold`. Lint fix in `theme.test.tsx`.

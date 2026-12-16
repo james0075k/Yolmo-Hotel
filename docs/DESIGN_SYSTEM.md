@@ -38,8 +38,9 @@ floating booking bar (Check-in | Check-out | Guests | Check availability) overla
 **Dark theme** ("printed in reverse"): page #0A0A0A, fg #F5F5F3, muted #C2C2C2, subtle #9A9A9A, line #2A2A2A.
 Every pair ≥ 4.5:1. Follows the phone, remembered toggle (lib/theme.ts). Admin stays light.
 
-Legacy names (`tea-shade`, `first-flush`, `terrace`, `mist`, `ink`, `cloud-slate`, `hairline`, `rhododendron`,
-`on-gold`) are **temporary aliases** to the roles while pages migrate; removed in redesign Phase 7.
+The old brand names (`tea-shade`, `first-flush`, `terrace`, `mist`, `ink`, `cloud-slate`, `hairline`, `rhododendron`,
+`on-gold`, `rounded-card/glass/input`) are gone. `tests/unit/theme.test.tsx` fails if one comes back. Admin status
+badges use the muted `success` / `warning` / `danger` / `info` Badge tones (dot + hairline outline).
 
 ## 3. Typography
 - **Display: Cormorant Garamond** 300/400/500 (`font-display`): h1/h2 at 300, h3/h4 at 400. Tight leading (1.05–1.2).

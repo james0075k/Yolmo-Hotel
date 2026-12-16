@@ -313,16 +313,15 @@ html.lenis body {
     background-position: -100% 0;
   }
 }
+/* Menus, popovers, dialogs: fade + short rise. No blur (cheap on low-end phones, crisp type). */
 @keyframes mist-in {
   from {
     opacity: 0;
-    transform: translateY(4px);
-    filter: blur(4px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: none;
   }
 }
 /* Route change crossfade (PageTransition). No fill-mode: the wrapper keeps no filter/transform afterwards, so it
@@ -330,7 +329,6 @@ html.lenis body {
 @keyframes page-in {
   from {
     opacity: 0;
-    filter: blur(4px);
   }
 }
 /* Home hero intro (CSS so it plays with the first paint; transforms only → no CLS). */
@@ -350,7 +348,6 @@ html.lenis body {
   }
   to {
     opacity: 0;
-    filter: blur(4px);
   }
 }
 @keyframes fade-in {

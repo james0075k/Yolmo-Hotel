@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-// Browser bar colour = --color-mist per theme (lib/theme.ts). The toggle updates these tags for a manual choice.
+// Browser bar colour = --color-page per theme (lib/theme.ts). The toggle updates these tags for a manual choice.
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: THEME_COLOR.light },

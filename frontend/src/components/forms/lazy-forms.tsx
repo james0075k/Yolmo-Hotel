@@ -14,10 +14,7 @@ const EnquiryForm = dynamic(() => import("./enquiry-form").then((m) => m.Enquiry
 export function LazyDiningForm() {
   const t = useTranslations("common");
   return (
-    <LoadWhenNear
-      label={t("loading")}
-      reserveClassName="min-h-[881px] md:min-h-[599px] lg:min-h-[639px] xl:min-h-[619px]"
-    >
+    <LoadWhenNear label={t("loading")} reserveClassName="min-h-[875px] md:min-h-[611px] lg:min-h-[630px]">
       <DiningForm />
     </LoadWhenNear>
   );
@@ -36,7 +33,7 @@ export function LazyFooterNewsletter() {
 export function LazyEnquiryForm() {
   const t = useTranslations("common");
   return (
-    <LoadWhenNear label={t("loading")} reserveClassName="min-h-[838px] md:min-h-[650px]">
+    <LoadWhenNear label={t("loading")} reserveClassName="min-h-[841px] md:min-h-[665px]">
       <EnquiryForm />
     </LoadWhenNear>
   );

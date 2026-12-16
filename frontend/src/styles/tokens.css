@@ -47,22 +47,6 @@
   --color-band-muted: #a3a3a3; /* secondary text on bands — 7.2:1 on --ink */
   --color-shade: var(--black); /* always-dark backdrops: lightbox, preview banner, carousel chips */
 
-  /*
-   * ── Legacy aliases (the "mist over the tea rows" names) ──
-   * Kept only while pages move to the role names (redesign Phases 3–6). Removed in Phase 7. Don't use in new code.
-   */
-  --color-tea-shade: var(--color-fg);
-  --color-terrace: var(--color-muted);
-  --color-mist: var(--color-page);
-  --color-ink: var(--color-fg);
-  --color-cloud-slate: var(--color-muted);
-  --color-first-flush: var(--color-fg);
-  --color-first-flush-deep: var(--color-muted);
-  --color-on-gold: var(--color-on-fg);
-  --color-rhododendron: var(--color-danger);
-  --color-hairline: var(--color-line);
-  --color-hairline-strong: var(--color-line-strong);
-
   /* ── Type ───────────────────────────────────────────── */
   --font-display: var(--font-cormorant), "Cormorant", Garamond, "Times New Roman", serif;
   --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
@@ -91,9 +75,6 @@
   --tracking-title: 0.24em; /* uppercase sans item titles (room names) */
 
   /* ── Shape: sharp corners everywhere (rounded-full stays for toggles/dots) ── */
-  --radius-input: 0px;
-  --radius-card: 0px;
-  --radius-glass: 0px;
   --radius-xs: 0px;
   --radius-sm: 0px;
   --radius-md: 0px;

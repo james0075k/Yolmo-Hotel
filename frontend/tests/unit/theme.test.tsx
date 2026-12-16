@@ -90,11 +90,13 @@ describe("dark-theme guards", () => {
   walk("src/components");
   walk("src/app/[locale]");
 
-  it("gold fills always use text-on-gold (text-ink turns light in the dark theme)", () => {
+  it("no class uses a retired brand token (redesign: role names only)", () => {
+    const retired =
+      /(?<![\w-])(?:text|bg|border|ring|outline|fill|stroke|accent|divide|from|via|to)-(?:tea-shade|terrace|mist|ink|cloud-slate|first-flush(?:-deep)?|on-gold|rhododendron|hairline(?:-strong)?)(?![\w-])|(?<![\w-])rounded-(?:card|glass|input)(?![\w-])/;
     const bad = files.flatMap((f) =>
       readFileSync(f, "utf8")
         .split("\n")
-        .filter((l) => /(?<![:\w-])bg-first-flush(?![\w/-])/.test(l) && /\btext-ink\b/.test(l))
+        .filter((l) => !/^\s*(?:\/\/|\*|\/\*)/.test(l) && retired.test(l))
         .map((l) => `${f}: ${l.trim()}`),
     );
     expect(bad).toEqual([]);
@@ -107,7 +109,7 @@ describe("dark-theme guards", () => {
       files.flatMap((f) =>
         [
           ...readFileSync(f, "utf8").matchAll(
-            /\b(?:text|bg|border)-(paper|ink|mist|surface|band|on-band|shade|on-gold)\b/g,
+            /\b(?:text|bg|border)-(paper|page|fg|on-fg|muted|subtle|line|soft|surface|band|on-band|shade)\b/g,
           ),
         ].map((m) => m[1]),
       ),
