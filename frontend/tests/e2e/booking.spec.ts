@@ -39,7 +39,10 @@ async function fillDetails(page: Page, method: "Khalti" | "eSewa" | "Card (Visa,
   await expect(page.getByRole("heading", { name: "Your details" })).toBeVisible();
   await expect(page.getByText(/left to complete your booking/).first()).toBeVisible();
   await page.getByLabel("Full name").fill("E2E Guest");
-  await page.locator("main").getByLabel(/^Email/).fill("e2e-guest@example.com");
+  await page
+    .locator("main")
+    .getByLabel(/^Email/)
+    .fill("e2e-guest@example.com");
   await page.getByLabel(/^Phone/).fill("+977 9800000000");
   await page.getByRole("radio", { name: method }).check();
   await page.getByRole("checkbox", { name: /booking terms/ }).check();
