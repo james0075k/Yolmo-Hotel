@@ -23,8 +23,14 @@ Phases 2, 3 and 8 were started before the previous phase's exit criteria were gr
   mostly React runtime scripting, same as before); SEO is low locally only because of noindex + canonical.
 - Copy: booking.submit "Check availability", nav.bookNow, rooms filter strings, confirmation "what happens next";
   `docs/NEPALI_REVIEW.md` regenerated (713 strings) for the Nepali reviewer.
-- Next: run the API + DB locally (backend/.env expects Postgres on :5433, only :5432 runs here; no Docker/Redis) and
-  click through booking + admin with real data; then PR into develop.
+- Real-data check (same day): a separate project PostgreSQL 18 on :5433 (data in %LOCALAPPDATA%\yolmo-postgres,
+  user/db `yolmo`, seeded) plus the e2e-stack settings on a `yolmo_e2e` database, with the API on :4001 because
+  :4000 was taken by an older `dist/server.js` run. Full Playwright suite, chromium + mobile: 127/128 passed,
+  including every booking test (Khalti, eSewa, card, declined card, back button, manage + cancel) and every admin
+  test. The one failure, the styleguide axe check on mobile, timed out under 2 workers and passes on its own (2/2).
+  Two selectors were scoped to `main` because the footer newsletter now on every page adds an "Email address"
+  field and a "Letters from tea country" heading.
+- Merged into develop and pushed; Vercel preview https://yolmo-hotel.vercel.app shows the redesign.
 
 ---
 ### 2026-12-05 — Committed Phase 8 work, Vercel preview ready (branch feature/phase-8-qa)
