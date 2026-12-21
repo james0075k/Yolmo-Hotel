@@ -9,6 +9,11 @@ will answer later (2026-11-30). Phase 7 exit (Lighthouse ≥ 95 under CI, Rich R
 Phases 2, 3 and 8 were started before the previous phase's exit criteria were green — **user approved**.
 
 ---
+### 2026-12-21 — Light theme fully white (branch redesign/bw-luxury, 7326705)
+- Client asked for a completely white light theme. Footer, mobile menu, sticky book bar and the Magic of Ilam story
+  dropped `tone-dark` and use page roles: white in light theme, still dark in dark theme. `tone-dark` utility is now
+  unused (kept in globals.css). Frontend `pnpm check` green (196 unit). Merged into develop → Vercel preview.
+
 ### 2026-12-16 — Black-and-white editorial redesign, presentation only (branch redesign/bw-luxury)
 - User approved: replace the "mist over the tea rows" brand, keep the light/dark toggle (now inverted monochrome),
   5-step booking stepper. Brief: luxury editorial feel inspired by (not copied from) fourseasons.com.
