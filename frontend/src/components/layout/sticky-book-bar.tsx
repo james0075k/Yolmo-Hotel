@@ -32,7 +32,7 @@ export function StickyBookBar() {
         past ? "translate-y-0" : "invisible translate-y-[calc(100%+1.5rem)] transition-[transform,visibility]",
       )}
     >
-      <div className="tone-dark flex items-center justify-between gap-3 py-2 ps-5 pe-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+      <div className="bg-page text-fg border-line border-t flex items-center justify-between gap-3 py-2 ps-5 pe-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
         <p className="eyebrow text-muted leading-snug">{t("bookBarText")}</p>
         {/* No viewport prefetch: the bar is mounted (off-screen) on every page and /book is a heavy route. */}
         <Link href="/book" prefetch={false} className={cn(buttonVariants({ variant: "secondary", size: "sm" }))}>

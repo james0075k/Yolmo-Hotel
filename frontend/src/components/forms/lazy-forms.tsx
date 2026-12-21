@@ -25,7 +25,7 @@ export function LazyFooterNewsletter() {
   const t = useTranslations("common");
   return (
     <LoadWhenNear label={t("loading")} reserveClassName="min-h-14">
-      <NewsletterForm onDark variant="underline" />
+      <NewsletterForm variant="underline" />
     </LoadWhenNear>
   );
 }
