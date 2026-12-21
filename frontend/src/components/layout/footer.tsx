@@ -30,7 +30,7 @@ export async function Footer({ locale }: { locale: Locale }) {
   const detail = "text-muted flex gap-3 text-sm";
 
   return (
-    <footer className="tone-dark border-line border-t">
+    <footer className="bg-page text-fg border-line border-t">
       <div className="container-site grid grid-cols-2 gap-x-6 gap-y-14 py-20 md:py-24 lg:grid-cols-12 lg:gap-10">
         <div className="col-span-2 flex flex-col gap-6 lg:col-span-5 lg:pe-12">
           <p className="font-display text-fg text-[2.5rem] leading-none font-light tracking-[0.06em]">Yolmo</p>
@@ -100,7 +100,7 @@ export async function Footer({ locale }: { locale: Locale }) {
               {t("email")}
             </p>
           )}
-          <SocialLinks social={settings?.social} tone="dark" className="mt-2" />
+          <SocialLinks social={settings?.social} className="mt-2" />
         </address>
       </div>
 

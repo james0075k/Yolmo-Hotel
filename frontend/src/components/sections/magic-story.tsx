@@ -64,7 +64,7 @@ export function MagicStory({
   cta?: { href: string; label: string };
 }) {
   return (
-    <GsapSection scene={storyScene} media={STORY_MEDIA} className="tone-dark" aria-labelledby="magic-title">
+    <GsapSection scene={storyScene} media={STORY_MEDIA} className="bg-page" aria-labelledby="magic-title">
       <div
         data-pin
         className="container-site section-y grid gap-12 lg:min-h-svh lg:grid-cols-2 lg:items-center lg:gap-20"

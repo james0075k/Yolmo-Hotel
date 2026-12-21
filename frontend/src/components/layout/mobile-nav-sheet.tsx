@@ -38,7 +38,7 @@ export default function MobileNavSheet({
       open={open}
       onOpenChange={onOpenChange}
       returnFocusRef={returnFocusRef}
-      className="tone-dark px-6 pt-5 shadow-none sm:px-10"
+      className="bg-page text-fg px-6 pt-5 shadow-none sm:px-10"
     >
       <nav aria-label={t("primary")} className="mx-auto flex h-full w-full max-w-3xl flex-col pt-6 sm:pt-12">
         <ul className="flex flex-col">

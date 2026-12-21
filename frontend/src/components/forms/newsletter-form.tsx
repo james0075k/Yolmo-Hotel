@@ -16,10 +16,8 @@ import { browserApi } from "@/lib/api/client";
 import { submitForm } from "./submit";
 
 export function NewsletterForm({
-  onDark = false,
   variant = "boxed",
 }: {
-  onDark?: boolean;
   /** boxed = input + button (bands) · underline = editorial underline field with an arrow button (footer). */
   variant?: "boxed" | "underline";
 }) {
@@ -45,7 +43,7 @@ export function NewsletterForm({
   if (done) {
     return (
       <p role="status" className="flex items-center gap-3 font-medium">
-        <SuccessIcon size={24} className={onDark ? "text-on-band" : "text-fg"} />
+        <SuccessIcon size={24} className="text-fg" />
         {t("success")}
       </p>
     );
