@@ -17,12 +17,19 @@ const iso = (d: Date) =>
   `${String(d.getFullYear())}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 /** Search query for the booking flow (Phase 5 reads the same params — shareable links). */
-export function bookingSearch(range: DateRange | undefined, adults: number, children: number): string {
+export function bookingSearch(
+  range: DateRange | undefined,
+  adults: number,
+  children: number,
+  room?: string | null,
+): string {
   const q = new URLSearchParams();
   if (range?.from) q.set("checkIn", iso(range.from));
   if (range?.to) q.set("checkOut", iso(range.to));
   q.set("adults", String(adults));
   if (children > 0) q.set("children", String(children));
+  // The room the guest came from (room page): /book lists it first, marked as their choice.
+  if (room) q.set("room", room);
   return q.toString();
 }
 
@@ -37,12 +44,15 @@ export function BookingBar({
   onPhoto = false,
   layout = "row",
   initial,
+  room,
   className,
 }: {
   onPhoto?: boolean;
   /** row = one line from 768px (hero, /book) · stacked = one column (room page sidebar card). */
   layout?: "row" | "stacked";
   initial?: { checkIn: string; checkOut: string; adults: number; children: number };
+  /** Room type slug to carry into /book (room page, or a search changed after choosing a room). */
+  room?: string | null;
   className?: string;
 }) {
   const t = useTranslations("booking");
@@ -62,7 +72,7 @@ export function BookingBar({
       return;
     }
     setError(null);
-    router.push(`/book?${bookingSearch(range, adults, children)}`);
+    router.push(`/book?${bookingSearch(range, adults, children, room)}`);
   };
 
   const cell = cn("border-line border-b", layout === "row" && "md:border-e md:border-b-0");

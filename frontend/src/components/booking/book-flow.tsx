@@ -49,7 +49,7 @@ function Flow({ whatsapp }: { whatsapp: string | null }) {
           <h2 id="search-title" className="text-h2">
             {t("searchTitle")}
           </h2>
-          <BookingBar />
+          <BookingBar room={state.room} />
         </section>
       )}
 
@@ -66,6 +66,7 @@ function Flow({ whatsapp }: { whatsapp: string | null }) {
           </summary>
           <div className="border-line border-t">
             <BookingBar
+              room={state.room}
               initial={{
                 checkIn: state.checkIn,
                 checkOut: state.checkOut,

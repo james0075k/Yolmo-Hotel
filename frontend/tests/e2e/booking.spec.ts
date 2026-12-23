@@ -28,7 +28,7 @@ async function chooseRoom(page: Page, { checkIn, checkOut }: { checkIn: string; 
   await expect(page.getByRole("heading", { name: "Choose your room" })).toBeVisible();
   await noSeriousA11y(page);
   await page
-    .getByRole("article", { name: "Garden room" })
+    .getByRole("article", { name: "Ilam room" })
     .getByRole("button", { name: "Choose this rate" })
     .first()
     .click();

@@ -59,7 +59,12 @@ export function StepRooms({
   });
 
   const bookable = (o: RoomOffer) => o.fits && o.roomsLeft >= state.rooms;
-  const offers = [...(q.data?.offers ?? [])].sort((a, b) => Number(bookable(b)) - Number(bookable(a)));
+  // Bookable rooms first; among those, the room the guest picked on its room page leads the list.
+  const chosen = (o: RoomOffer) => o.roomType.slug === state.room;
+  const offers = [...(q.data?.offers ?? [])].sort(
+    (a, b) =>
+      Number(bookable(b)) - Number(bookable(a)) || Number(chosen(b) && bookable(b)) - Number(chosen(a) && bookable(a)),
+  );
 
   return (
     <section aria-labelledby="rooms-title" className="flex flex-col gap-6">
@@ -110,8 +115,13 @@ export function StepRooms({
             <li key={o.roomType.slug}>
               <article
                 aria-labelledby={`room-${o.roomType.slug}`}
-                className={cn("border-line bg-surface border p-6 sm:p-8", !bookable(o) && "opacity-80")}
+                className={cn(
+                  "bg-surface border p-6 sm:p-8",
+                  chosen(o) ? "border-fg" : "border-line",
+                  !bookable(o) && "opacity-80",
+                )}
               >
+                {chosen(o) && <p className="eyebrow text-muted mb-3">{t("chosen")}</p>}
                 <header className="flex flex-wrap items-baseline justify-between gap-3">
                   <h3 id={`room-${o.roomType.slug}`} className="title-caps">
                     <Link href={`/rooms/${o.roomType.slug}`} className="link-draw">
