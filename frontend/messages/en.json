@@ -350,11 +350,12 @@
   },
   "booking": {
     "label": "Check availability",
+    "room": "Room",
+    "roomPlaceholder": "Any room",
     "dates": "Dates",
     "guests": "Guests",
     "guestsSummary": "{adults, plural, one {# adult} other {# adults}}{children, plural, =0 {} one {, # child} other {, # children}}",
-    "submit": "Check availability",
-    "needDates": "Choose your check-in and check-out dates first."
+    "submit": "Check availability"
   },
   "home": {
     "metaTitle": "Boutique hotel in Ilam's tea hills, Nepal",
@@ -640,17 +641,15 @@
     "metaTitle": "Book your stay",
     "metaDescription": "Book a room at Yolmo Hotel in Ilam directly: choose your dates, room and rate, add a tea or cheese tasting, and pay securely online.",
     "title": "Book your stay",
-    "intro": "Choose your dates, then a room and rate. Every price includes service charge and 13% VAT, and you pay the full amount online to confirm.",
+    "intro": "Choose your room, then your dates and guests. Every price includes service charge and 13% VAT, and you pay the full amount online to confirm.",
     "stepsLabel": "Booking steps",
     "steps": {
-      "search": "Dates",
-      "rooms": "Room",
-      "extras": "Experiences",
+      "room": "Room",
+      "stay": "Dates and guests",
       "details": "Details and payment",
       "confirmation": "Confirmation"
     },
     "searchTitle": "When would you like to stay?",
-    "changeSearch": "Change dates or guests",
     "nights": "{n, plural, one {# night} other {# nights}}",
     "roomsCount": "Rooms",
     "rooms": {
@@ -700,7 +699,6 @@
       "emailHint": "We send your confirmation here.",
       "phone": "Phone (with country code)",
       "phoneHint": "For arrival questions, e.g. +977 98…",
-      "country": "Country (optional)",
       "notes": "Anything we should know? (optional)",
       "notesHint": "Arrival time, dietary needs, a special occasion…",
       "marketing": "Send me occasional news and offers from Yolmo",
@@ -717,7 +715,8 @@
       "confirmFree": "Confirm booking",
       "paying": "Taking you to payment…",
       "fullPayment": "You pay the full amount now. Your booking is confirmed as soon as payment is received.",
-      "loading": "Loading your booking…"
+      "loading": "Loading your booking…",
+      "paymentTitle": "Payment method"
     },
     "summary": {
       "title": "Your booking",
@@ -818,6 +817,30 @@
       "book": "Continue to payment",
       "loading": "Loading sessions…",
       "priceNote": "{price} per person. Service charge and VAT are added at checkout."
+    },
+    "room": {
+      "intro": "Every room is named after a place in Nepal and dressed in its craft. Prices are per night before taxes; you'll see the full total for your dates in the next step.",
+      "select": "Choose this room",
+      "from": "From {price} per night",
+      "empty": "Rooms didn't load. Refresh in a moment, or message us and we'll book for you."
+    },
+    "stay": {
+      "yourRoom": "Your room",
+      "changeRoom": "Change room",
+      "datesTitle": "Dates of your stay",
+      "nightsLabel": "Nights",
+      "nightsEmpty": "Choose dates",
+      "guestsTitle": "Guests and rooms",
+      "priceTitle": "Your price",
+      "pickDates": "Choose your check-in and check-out dates to see the price for your stay.",
+      "checking": "Checking your dates…",
+      "rateLegend": "Choose a rate",
+      "unavailable": "The {room} isn't free for these dates.",
+      "tooMany": "The {room} can't fit {guests} in {rooms, plural, one {one room} other {# rooms}}. Add a room or choose a larger one.",
+      "alternatives": "Free on your dates:",
+      "switchTo": "Choose the {room}",
+      "experiencesSummary": "Add an experience (optional)",
+      "experiencesChosen": "{n, plural, one {# added} other {# added}}"
     }
   },
   "social": {

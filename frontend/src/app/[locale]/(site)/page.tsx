@@ -37,13 +37,14 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
   const t = await getTranslations("home");
   const ui = await getTranslations("ui");
 
-  const [content, settings, experiences, reviews, faqs, posts] = await Promise.all([
+  const [content, settings, experiences, reviews, faqs, posts, rooms] = await Promise.all([
     api.content("home", locale),
     api.settings(),
     api.experiences(locale),
     api.reviews(3),
     api.faqs(locale),
     api.posts(locale, 3),
+    api.rooms(locale),
   ]);
   const homeFaqs = (faqs?.data ?? []).slice(0, 4);
   const diningImg = placeholder("dining", t("diningTitle"));
@@ -57,6 +58,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
         title={block(content, "hero.title", t("heroTitle"))}
         lead={block(content, "hero.lead", t("heroLead"))}
         image={placeholder("terraces", t("heroTitle"))}
+        rooms={(rooms?.data ?? []).map((r) => ({ slug: r.slug, name: r.name }))}
       />
 
       {/* Answer-first: the quotable paragraph about what makes us different */}

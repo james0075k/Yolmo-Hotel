@@ -2,16 +2,23 @@ import { describe, expect, it } from "vitest";
 import { calendarFile } from "@/components/booking/booking-confirmation";
 import type { BookingView } from "@/lib/booking/api";
 import { todayInNepal } from "@/lib/booking/today";
-import { bookQuery, nightsOf, parseBook, selectionSignature, stepOf } from "@/lib/booking/url";
+import { bookQuery, fromIsoDay, isoDay, nightsOf, parseBook, selectionSignature, stepOf } from "@/lib/booking/url";
 
 const parse = (q: string) => parseBook(new URLSearchParams(q));
 
 describe("booking URL state", () => {
-  it("walks the steps as the URL fills in", () => {
-    expect(stepOf(parse(""))).toBe("search");
-    expect(stepOf(parse("checkIn=2026-04-10&checkOut=2026-04-12"))).toBe("rooms");
-    expect(stepOf(parse("checkIn=2026-04-10&checkOut=2026-04-12&room=garden-room&plan=flex-bb"))).toBe("extras");
+  it("walks the steps in front-desk order: room → dates and guests → details", () => {
+    expect(stepOf(parse(""))).toBe("room");
+    // Dates from the landing bar without a room: the guest still chooses the room first, dates are kept.
+    expect(stepOf(parse("checkIn=2026-04-10&checkOut=2026-04-12"))).toBe("room");
+    expect(stepOf(parse("room=ilam-room"))).toBe("stay");
+    expect(stepOf(parse("room=ilam-room&checkIn=2026-04-10&checkOut=2026-04-12&plan=flex-bb"))).toBe("stay");
     expect(stepOf(parse("ref=YLM-7KQ2M&token=abcdefghijklmnop"))).toBe("details");
+  });
+
+  it("converts calendar days without time-zone drift", () => {
+    expect(isoDay(fromIsoDay("2026-12-31"))).toBe("2026-12-31");
+    expect(isoDay(new Date(2027, 0, 5))).toBe("2027-01-05");
   });
 
   it("ignores reversed dates, out-of-range numbers and malformed values", () => {

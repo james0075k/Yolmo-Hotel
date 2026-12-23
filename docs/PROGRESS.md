@@ -9,6 +9,30 @@ will answer later (2026-11-30). Phase 7 exit (Lighthouse ≥ 95 under CI, Rich R
 Phases 2, 3 and 8 were started before the previous phase's exit criteria were green — **user approved**.
 
 ---
+### 2026-12-23 — Booking flow in front-desk order (branch redesign/bw-luxury)
+- Client asked for this order: room type → dates of stay → nights → guests → name, email, phone, notes →
+  payment method. The /book steps are now **Room → Dates and guests → Details and payment → Confirmation**
+  (4 steps, was 5).
+  - Step 1 `step-room.tsx`: room cards (photo, Devanagari name, bed, size, guests, from-price). The list comes from
+    the server page, so it also works on the Vercel preview.
+  - Step 2 `step-stay.tsx`: the chosen room with "Change room", check-in/out, a nights cell, adults, children and
+    rooms. When dates are set: the live price for that room, a rate, the promo code and **"Add an experience
+    (optional)"**, folded away (client's choice; `experience-picker.tsx` replaces the old Experiences step).
+    If the room is full or too small, it lists the rooms that are free. "Continue" places the hold.
+  - Step 3: country field removed; "Payment method" has its own heading.
+- URL state: `stepOf` = details (ref+token) → stay (room) → room. Dates without a room are kept while choosing.
+  `isoDay`/`fromIsoDay` are now shared in `lib/booking/url.ts`. `step-rooms.tsx` and `step-extras.tsx` were removed.
+- Landing page: the hero bar is now Room | Check-in | Check-out | Guests | Check availability (`BookingBar rooms`).
+  Nothing is required; /book asks for whatever is missing. The room-page sidebar still passes its room.
+- Messages: new `book.room.*`, `book.stay.*`, `booking.room*`, `book.details.paymentTitle`; removed the old step
+  keys, `changeSearch`, `details.country` and `booking.needDates` (en and ne).
+- Tests: unit 212 (step order, day conversion, bar query). E2E updated (chooseRoom via step 1, experiences inside
+  step 2) plus new tests: the landing bar carries the room, /book starts with the room list, and the room page
+  opens dates and guests. Against the production build and the dev API (chromium + mobile-chrome): 10/10, including
+  the axe scan and a real hold reused after the back button. The payment tests need `pnpm e2e:stack` (mock
+  gateways); not run this time.
+- Note: running `next build` while `next dev` is up breaks the dev server (missing vendor chunk). Restart it after a build.
+
 ### 2026-12-23 — Room photos + the Vercel preview shows rooms again (branch redesign/bw-luxury)
 - The client generated photos from `docs/ROOM_PHOTO_PROMPTS.md` for 6 rooms (Ilam, Patan, Kathmandu, Bhaktapur,
   Dhanusha, Chitwan; 3 each). They are converted to WebP in `public/media/rooms/<slug>-a|b|c.webp` (16 MB of JPG

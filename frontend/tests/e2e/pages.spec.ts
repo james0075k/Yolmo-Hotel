@@ -81,14 +81,35 @@ test.describe("with the API (seed data)", () => {
     await expect(dialog).toBeHidden();
   });
 
-  test("a room page's booking card carries the room into /book and lists it first", async ({ page }) => {
+  test("a room page's booking card opens /book on dates and guests for that room", async ({ page }) => {
     await page.goto("/rooms/mustang-suite");
     await expect(page.getByRole("link", { name: "Check availability" })).toHaveAttribute("href", "#book-room");
     const day = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
     await page.goto(`/book?checkIn=${day(60)}&checkOut=${day(62)}&adults=2&room=mustang-suite`);
-    const first = page.getByRole("article").first();
-    await expect(first).toHaveAccessibleName("Mustang suite");
-    await expect(first).toContainText("Your chosen room");
+    await expect(page.getByText("Your room", { exact: true })).toBeVisible();
+    await expect(page.locator("main")).toContainText("Mustang suite");
+    await expect(page.getByText("2 nights", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Your price" })).toBeVisible();
+  });
+
+  test("the landing bar starts with the room and carries it into /book", async ({ page }) => {
+    await page.goto("/");
+    const bar = page.getByRole("form", { name: "Check availability" });
+    await bar.getByRole("combobox", { name: "Room" }).click();
+    await page.getByRole("option", { name: "Kaski deluxe room" }).click();
+    await bar.getByRole("button", { name: "Check availability" }).click();
+    await expect(page).toHaveURL(/\/book\?adults=2&room=kaski-deluxe-room/);
+    await expect(page.getByRole("heading", { name: "When would you like to stay?" })).toBeVisible();
+    await expect(page.getByText("Choose your check-in and check-out dates to see the price")).toBeVisible();
+  });
+
+  test("/book without a room starts by choosing one", async ({ page }) => {
+    await page.goto("/book");
+    await expect(page.getByRole("heading", { name: "Choose your room" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Choose this room" })).toHaveCount(9);
+    await page.getByRole("article", { name: "Patan room" }).getByRole("button", { name: "Choose this room" }).click();
+    await expect(page).toHaveURL(/room=patan-room/);
+    await expect(page.getByText("Your room", { exact: true })).toBeVisible();
   });
 
   test("Nepali room names come from the API", async ({ page }) => {
