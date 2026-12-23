@@ -5,6 +5,10 @@
 - [ ] Exact address in Ilam (ward, municipality) + Google Maps pin:
 - [ ] Phone / WhatsApp / Viber / email for reservations:
 - [ ] Number of rooms, and room types (name, bed, size m², view, max guests, count of each):
+  - 2026-12-23 proposal (seeded, client asked for district-named rooms): 9 types, 18 rooms — Ilam, Patan (Lalitpur; replaced Rupandehi),
+    Kathmandu, Bhaktapur (rooms, NPR 4,500–5,000); Dhanusha, Chitwan, Kaski (deluxe, NPR 6,500–7,000); Mustang,
+    Solukhumbu (suites, NPR 9,500 / 12,000). Owner to confirm the district list, sizes, counts, prices and the decor
+    each room really has (seed text in `backend/src/seed/rooms.ts`; editable in /admin → Rooms).
 - [ ] Rack rates per room type in NPR (and seasonal changes — first flush Mar–Apr, Dashain/Tihar, winter):
 - [ ] Check-in / check-out times, child policy, pet policy, cancellation policy, VAT 13% + service charge 10%?
 - [ ] Tea tasting / masterclass: duration, price, max group size, daily slots, language:
