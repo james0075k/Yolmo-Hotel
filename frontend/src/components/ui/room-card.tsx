@@ -17,6 +17,8 @@ export interface RoomCardProps {
   /** Kept for API compatibility; amenities are listed on the room page, not the card. */
   amenities: { key: AmenityKey; label: string }[];
   fromPaisa: number;
+  /** The district the room is named after, in Devanagari (decorative). */
+  script?: string;
   labels: {
     from: string;
     perNight: string;
@@ -43,6 +45,7 @@ export function RoomCard({
   images,
   facts,
   fromPaisa,
+  script,
   labels,
   priority = false,
   className,
@@ -65,7 +68,7 @@ export function RoomCard({
         aspect="aspect-[3/2]"
       />
       <div className="flex flex-1 flex-col gap-6 p-6 md:p-8">
-        <h3>
+        <h3 className="flex items-baseline justify-between gap-4">
           <Link href={`/rooms/${slug}`} className="title-caps text-fg inline-flex items-center gap-3">
             <span className="link-draw">{name}</span>
             <ArrowRight
@@ -74,6 +77,11 @@ export function RoomCard({
               strokeWidth={1.25}
             />
           </Link>
+          {script && (
+            <span aria-hidden className="font-nepali text-subtle shrink-0 text-lg leading-none">
+              {script}
+            </span>
+          )}
         </h3>
         <ul className="text-muted flex flex-col gap-3.5 text-sm tracking-wide">
           {specs.map(({ icon: Icon, text }, i) => (

@@ -135,6 +135,32 @@
   }
 }
 
+/* Room page: the district's name in Devanagari, drawn as an outline (decorative, aria-hidden). The ink wipes in once
+   on load; where scroll-driven animations exist it lifts slowly as the page scrolls (no JS, compositor-only). */
+@utility district-script {
+  font-family: var(--font-nepali);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-subtle);
+  white-space: nowrap;
+  user-select: none;
+}
+@utility ink-wipe {
+  animation: ink-wipe 1.6s var(--ease-mist) 0.15s both;
+}
+@utility scroll-lift {
+  @supports (animation-timeline: scroll()) {
+    animation: scroll-lift linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 80vh;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
 /* Image-card hover zoom: put on the <img>/wrapper inside a `group`. */
 @utility zoom-on-hover {
   transition: transform var(--duration-image) var(--ease-mist);
@@ -329,6 +355,20 @@ html.lenis body {
 @keyframes page-in {
   from {
     opacity: 0;
+  }
+}
+/* Room page district name: the outline is revealed from the start edge, then lifts on scroll. */
+@keyframes ink-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes scroll-lift {
+  to {
+    transform: translateY(-22%);
   }
 }
 /* Home hero intro (CSS so it plays with the first paint; transforms only → no CLS). */

@@ -1,6 +1,7 @@
 import type { ExperienceCategory, PrismaClient } from "../generated/prisma/client";
 import { FAQS, POSTS } from "./editorial";
 import type { PasswordHasher } from "../lib/password";
+import { RETIRED_ROOM_TYPE_SLUGS, ROOM_TYPES } from "./rooms";
 
 /*
  * Seed data for a fresh database. Idempotent (upserts by natural key), so it is safe to run again.
@@ -16,53 +17,7 @@ const L = (en: string, ne?: string) => (ne ? { en, ne } : { en });
 export const PLACEHOLDER_NOTE =
   "Seeded room prices, sizes, durations and experience prices are placeholders — replace them in /admin before launch.";
 
-const roomTypes = [
-  {
-    slug: "garden-room",
-    name: L("Garden room", "बगैंचा कोठा"),
-    summary: L(`Windows over the tea rows. ${T("confirm view")}`),
-    description: L(T("room description from the owner")),
-    sizeM2: 28,
-    maxAdults: 2,
-    maxChildren: 1,
-    bedType: "King or twin",
-    view: "Tea garden",
-    amenities: ["wifi", "gardenView", "teaKettle", "heater"],
-    baseRatePaisa: 900_000,
-    sortOrder: 1,
-    rooms: ["101", "102", "103", "104"],
-  },
-  {
-    slug: "terrace-room",
-    name: L("Terrace room", "टेरेस कोठा"),
-    summary: L(`A private terrace for morning tea. ${T("confirm")}`),
-    description: L(T("room description from the owner")),
-    sizeM2: 34,
-    maxAdults: 2,
-    maxChildren: 1,
-    bedType: "King",
-    view: "Mountain",
-    amenities: ["wifi", "mountainView", "balcony", "teaKettle", "heater"],
-    baseRatePaisa: 1_250_000,
-    sortOrder: 2,
-    rooms: ["201", "202", "203"],
-  },
-  {
-    slug: "kanchenjunga-suite",
-    name: L("Kanchenjunga suite", "कञ्चनजङ्घा सुइट"),
-    summary: L(`Our largest room, facing the high peaks on clear mornings. ${T("confirm view")}`),
-    description: L(T("suite description from the owner")),
-    sizeM2: 52,
-    maxAdults: 3,
-    maxChildren: 2,
-    bedType: "King",
-    view: "Kanchenjunga",
-    amenities: ["wifi", "kanchenjungaView", "balcony", "bathtub", "fireplace", "teaKettle"],
-    baseRatePaisa: 2_200_000,
-    sortOrder: 3,
-    rooms: ["301", "302"],
-  },
-];
+const roomTypes = ROOM_TYPES;
 
 /** The eight experiences from the client brief ("Things to do in Ilam"). Partner vs hotel-run is unconfirmed. */
 const experiences: {
@@ -207,11 +162,26 @@ export async function seed(prisma: PrismaClient, hasher: PasswordHasher, opts: S
     });
   }
 
+  // The first placeholder room types are switched off (never deleted: old bookings may point at them). Their rooms
+  // move to the district room types below. Rooms staff placed in other types are left alone.
+  const retired = await prisma.roomType.findMany({
+    where: { slug: { in: RETIRED_ROOM_TYPE_SLUGS } },
+    select: { id: true },
+  });
+  const retiredIds = new Set(retired.map((r) => r.id));
+  if (retired.length) {
+    await prisma.roomType.updateMany({ where: { id: { in: [...retiredIds] } }, data: { isActive: false } });
+  }
+
   let rooms = 0;
   for (const { rooms: numbers, ...rt } of roomTypes) {
     const type = await prisma.roomType.upsert({ where: { slug: rt.slug }, create: rt, update: {} });
     for (const number of numbers) {
-      await prisma.room.upsert({ where: { number }, create: { number, roomTypeId: type.id }, update: {} });
+      const existing = await prisma.room.findUnique({ where: { number }, select: { roomTypeId: true } });
+      if (!existing) await prisma.room.create({ data: { number, roomTypeId: type.id } });
+      else if (retiredIds.has(existing.roomTypeId)) {
+        await prisma.room.update({ where: { number }, data: { roomTypeId: type.id } });
+      }
       rooms++;
     }
     await prisma.ratePlan.upsert({

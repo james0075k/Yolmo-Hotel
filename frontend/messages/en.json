@@ -146,7 +146,16 @@
     "roomService": "Room service",
     "parking": "Parking",
     "airportTransfer": "Airport transfer",
-    "bicycles": "Bicycles"
+    "bicycles": "Bicycles",
+    "hairDryer": "Hair dryer",
+    "toiletries": "Toiletries",
+    "slippers": "Slippers and bathrobes",
+    "wardrobe": "Wardrobe",
+    "safe": "In-room safe",
+    "minibar": "Minibar",
+    "phone": "Telephone",
+    "seatingArea": "Sitting area",
+    "blackout": "Blackout curtains"
   },
   "styleguide": {
     "title": "Styleguide",
@@ -418,9 +427,9 @@
     "rateLimited": "We've received several requests from you already. Please wait an hour, or message us on WhatsApp."
   },
   "rooms": {
-    "metaDescription": "Rooms and suites at Yolmo Hotel, Ilam: compare size, view, beds and prices, then check rates for your dates.",
+    "metaDescription": "Nine rooms and suites at Yolmo Hotel, Ilam, each named after a place in Nepal. Compare size, view, beds and prices, then check rates for your dates.",
     "title": "Rooms and suites",
-    "intro": "Every room at Yolmo looks out over the hills of Ilam. Compare sizes, beds and views below; prices are per night before taxes, and the rate you see at checkout is the rate you pay.",
+    "intro": "Nine rooms, each named after a place in Nepal and dressed in its craft, from Mithila painting to Sherpa wool. All of them look out over the hills of Ilam. Prices are per night before taxes, and the rate you see at checkout is the rate you pay.",
     "compareTitle": "Compare rooms",
     "colRoom": "Room",
     "colSize": "Size",
@@ -451,7 +460,44 @@
     "otherRooms": "Other rooms",
     "ctaTitle": "Ready to stay?",
     "ctaBody": "Pick your dates to see live prices for this room.",
-    "metaFallback": "{name} at Yolmo Hotel in Ilam: {size} m², sleeps up to {guests}. From {price} per night before taxes."
+    "metaFallback": "{name} at Yolmo Hotel in Ilam: {size} m², sleeps up to {guests}. From {price} per night before taxes.",
+    "story": "The story behind the room",
+    "dressed": "How the room is dressed",
+    "detailsLabel": "Things to look for",
+    "facts": {
+      "size": "Size",
+      "guests": "Guests",
+      "bed": "Bed",
+      "view": "View"
+    },
+    "guestsValue": "{adults, plural, one {# adult} other {# adults}}{children, plural, =0 {} one { + # child} other { + # children}}",
+    "groups": {
+      "view": "View and outdoors",
+      "sleep": "Sleep",
+      "bath": "Bathroom",
+      "refresh": "Tea and refreshments",
+      "connect": "Stay connected",
+      "comfort": "Comfort",
+      "services": "Services"
+    },
+    "province": {
+      "koshi": "Koshi Province",
+      "madhesh": "Madhesh Province",
+      "bagmati": "Bagmati Province",
+      "gandaki": "Gandaki Province",
+      "lumbini": "Lumbini Province"
+    },
+    "namedAfter": "Named after {district}, {province}",
+    "bookCta": "Check availability",
+    "occupancy": "Sleeps {adults, plural, one {# adult} other {# adults}}{children, plural, =0 {} one { and # child} other { and up to # children}}.",
+    "breakfastNote": "Choose a rate with breakfast when you book: the rate card shows what each price includes.",
+    "upgradeTitle": "Want more space?",
+    "upgradeBody": "{size} m², sleeps up to {guests}. From {price} per night.",
+    "upgradeLink": "View the {name}",
+    "photoCount": "Photo {n} of {total}",
+    "photoAltView": "Tea terraces in the hills around Yolmo Hotel",
+    "photoAltTea": "Ilam tea poured into a glass cup",
+    "photoAltRoom": "{name} at Yolmo Hotel"
   },
   "teaLounge": {
     "metaDescription": "Tea tasting and a tea masterclass at Yolmo Hotel in Ilam, Nepal's tea district — taste first and second flush teas from local gardens.",
@@ -623,7 +669,8 @@
       "loading": "Checking which rooms are free…",
       "promoLabel": "Promo code",
       "promoApply": "Apply",
-      "promoRemove": "Remove code"
+      "promoRemove": "Remove code",
+      "chosen": "Your chosen room"
     },
     "extras": {
       "title": "Add an experience",

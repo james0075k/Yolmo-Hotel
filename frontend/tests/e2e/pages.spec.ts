@@ -69,10 +69,11 @@ test("unknown room and experience slugs are 404s @smoke", async ({ request }) =>
 test.describe("with the API (seed data)", () => {
   test("rooms list → room detail → gallery opens and closes with Escape", async ({ page }) => {
     await page.goto("/rooms");
-    await expect(page.getByRole("table")).toContainText("Garden room");
-    await page.getByRole("table").getByRole("link", { name: "Garden room" }).click();
-    await expect(page).toHaveURL(/\/rooms\/garden-room$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Garden room");
+    await expect(page.getByRole("table")).toContainText("Mustang suite");
+    await page.getByRole("table").getByRole("link", { name: "Mustang suite" }).click();
+    await expect(page).toHaveURL(/\/rooms\/mustang-suite$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Mustang suite");
+    await expect(page.getByRole("heading", { name: "How the room is dressed" })).toBeVisible();
     await page.getByRole("button", { name: /Open photo 1 of/ }).click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
@@ -80,9 +81,19 @@ test.describe("with the API (seed data)", () => {
     await expect(dialog).toBeHidden();
   });
 
+  test("a room page's booking card carries the room into /book and lists it first", async ({ page }) => {
+    await page.goto("/rooms/mustang-suite");
+    await expect(page.getByRole("link", { name: "Check availability" })).toHaveAttribute("href", "#book-room");
+    const day = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
+    await page.goto(`/book?checkIn=${day(60)}&checkOut=${day(62)}&adults=2&room=mustang-suite`);
+    const first = page.getByRole("article").first();
+    await expect(first).toHaveAccessibleName("Mustang suite");
+    await expect(first).toContainText("Your chosen room");
+  });
+
   test("Nepali room names come from the API", async ({ page }) => {
     await page.goto("/ne/rooms");
-    await expect(page.getByRole("table")).toContainText("बगैंचा कोठा");
+    await expect(page.getByRole("table")).toContainText("इलाम कोठा");
   });
 
   test("experiences are grouped by category and link to detail pages", async ({ page }) => {
@@ -153,7 +164,7 @@ test.describe("SEO / GEO endpoints (with the API)", () => {
 
   test("sitemap lists pages, rooms and experiences; robots matches the environment", async ({ request }) => {
     const sitemap = await (await request.get("/sitemap.xml")).text();
-    expect(sitemap).toContain("/rooms/garden-room</loc>");
+    expect(sitemap).toContain("/rooms/ilam-room</loc>");
     expect(sitemap).toContain("/experiences/tea-tasting</loc>");
     expect(sitemap).not.toContain("/book</loc>");
     const robots = await (await request.get("/robots.txt")).text();
@@ -163,7 +174,7 @@ test.describe("SEO / GEO endpoints (with the API)", () => {
   });
 
   test("every page has one BreadcrumbList at most and valid JSON-LD", async ({ page }) => {
-    for (const path of ["/", "/rooms", "/rooms/garden-room", "/dining", "/faq"]) {
+    for (const path of ["/", "/rooms", "/rooms/ilam-room", "/dining", "/faq"]) {
       await page.goto(path);
       const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
       const items = blocks.flatMap((b) => {

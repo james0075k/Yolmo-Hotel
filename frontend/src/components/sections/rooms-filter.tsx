@@ -81,7 +81,7 @@ export function RoomsFilter({ items, options, labels }: RoomsFilterProps) {
       <p role="status" className="sr-only">
         {labels.shown[visible.length]}
       </p>
-      <ul className="grid gap-8 md:grid-cols-2 lg:gap-10">
+      <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
         {visible.map((i) => (
           <li key={i.key} className="min-w-0">
             {i.node}

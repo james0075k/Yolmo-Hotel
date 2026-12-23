@@ -6,6 +6,13 @@ import { ReviewCard } from "@/components/ui/review-card";
 import { RoomCard } from "@/components/ui/room-card";
 import type { Schemas } from "@/lib/api/server";
 import { categoryPlaceholder, firstImage } from "@/lib/placeholder-images";
+import { districtOf } from "@/lib/rooms/districts";
+import { cn } from "@/lib/utils";
+
+const scriptOf = (slug: string) => {
+  const d = districtOf(slug);
+  return d ? { script: d.script } : {};
+};
 
 /** Room types → RoomCard elements (server: all copy from messages, data from the API). Used by RoomGrid and the
  * filterable rooms list. `eager`: the first photo is the LCP image, don't lazy-load it. */
@@ -30,6 +37,7 @@ export async function roomCards(
         }}
         amenities={r.amenities.filter(isAmenityKey).map((key) => ({ key, label: t(`amenities.${key}`) }))}
         fromPaisa={r.fromPaisa}
+        {...scriptOf(r.slug)}
         priority={eager && i === 0}
         labels={{
           from: t("common.from"),
@@ -44,11 +52,19 @@ export async function roomCards(
   }));
 }
 
-/** Two-column room grid (one column on phones). */
-export async function RoomGrid({ rooms, eager = false }: { rooms: Schemas["RoomType"][]; eager?: boolean }) {
+/** Room grid: two columns (or three from 1024px), one column on phones. */
+export async function RoomGrid({
+  rooms,
+  eager = false,
+  columns = 2,
+}: {
+  rooms: Schemas["RoomType"][];
+  eager?: boolean;
+  columns?: 2 | 3;
+}) {
   const cards = await roomCards(rooms, eager);
   return (
-    <ul className="grid gap-8 md:grid-cols-2 lg:gap-10">
+    <ul className={cn("grid gap-8 md:grid-cols-2 lg:gap-10", columns === 3 && "lg:grid-cols-3 lg:gap-8")}>
       {cards.map((c) => (
         <li key={c.slug} className="min-w-0">
           {c.node}

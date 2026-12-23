@@ -9,6 +9,34 @@ will answer later (2026-11-30). Phase 7 exit (Lighthouse ≥ 95 under CI, Rich R
 Phases 2, 3 and 8 were started before the previous phase's exit criteria were green — **user approved**.
 
 ---
+### 2026-12-23 — District-named rooms + new room page (branch redesign/bw-luxury)
+- Client brief: rooms named after 9 popular districts of Nepal, each dressed in that district's culture; three-star
+  prices; reference for structure/motion hotel-neptun.de (room slider, upgrade block).
+- Follow-up (client): Rupandehi replaced by **Patan** (`patan-room`, old city of Lalitpur; bronze casting, carved
+  stone, Durbar Square). Same price, size and rooms 104–105. `rupandehi-room` is added to the retired list, so a
+  reseed switches it off and moves its rooms. The eyebrow now reads "Named after Patan, Bagmati Province" (no
+  "district", because Patan is a city). Prompts for AI placeholder photos, 3 per room: `docs/ROOM_PHOTO_PROMPTS.md`; landing-page drone shot and tea-lounge 3D scroll layers/dolly: `docs/HOME_AND_LOUNGE_PROMPTS.md`.
+  Gate before commit: backend lint, typecheck, 277 tests, build; frontend lint, typecheck, tokens, 204 tests, build: all green.
+- Backend seed (`src/seed/rooms.ts`): 9 room types / 18 rooms, NPR 4,500–12,000 before tax. The old placeholder
+  types (garden, terrace, Kanchenjunga suite) are switched off, not deleted; their room numbers move to the new types.
+  Seed test + a retirement test (a room staff moved to their own type is left alone). No schema change.
+- Room page: district eyebrow + province, display title, facts strip (size, guests, bed, view), price + "Check
+  availability"; Devanagari district name as an outlined word (CSS ink wipe on load, CSS scroll-driven lift, off with
+  reduced motion) that the photos slide over; Embla photo slider with parallax, 01/03 counter, progress line,
+  lightbox; story / how the room is dressed / decor list parsed from the plain-text description; amenities grouped
+  (9 new keys: hair dryer, toiletries, slippers, wardrobe, safe, minibar, phone, sitting area, blackout); upgrade block
+  (next larger, pricier room); other rooms in 3 columns. Room list: 3 columns, Devanagari name on cards, new intro.
+- Booking: the room page's booking card and /book search keep `room=`; step 2 lists that room first, marked "Your
+  chosen room".
+- Checks: backend lint/typecheck/tests green (277); frontend lint + tokens + typecheck + 204 unit + build green;
+  Playwright pages + booking specs on desktop + mobile against the dev API: 88 passed, 8 failed — all 8 at the
+  payment-method step because the dev API has only eSewa configured (the CI e2e stack adds the mock Khalti/card
+  gateways); room choice worked in every one. Re-run with `pnpm e2e:stack`. Screenshots 1440/390 for room, list and
+  /book — no overflow, no console errors. Local Postgres on :5433 had stopped (restarted with pg_ctl) and the old
+  API on :4000 had exited (dev API started).
+- Open: real room photos per district (every card shows the same placeholder now); owner confirms districts, decor,
+  sizes and prices (OPEN_QUESTIONS).
+
 ### 2026-12-21 — Light theme fully white (branch redesign/bw-luxury, 7326705)
 - Client asked for a completely white light theme. Footer, mobile menu, sticky book bar and the Magic of Ilam story
   dropped `tone-dark` and use page roles: white in light theme, still dark in dark theme. `tone-dark` utility is now
