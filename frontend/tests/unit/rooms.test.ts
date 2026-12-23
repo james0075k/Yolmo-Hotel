@@ -69,6 +69,14 @@ describe("booking search from a room page", () => {
   it("leaves the room out when there is none", () => {
     expect(bookingSearch(range, 2, 0, null)).toBe("checkIn=2027-01-10&checkOut=2027-01-12&adults=2");
   });
+
+  it("carries a room chosen on the landing bar even without dates", () => {
+    expect(bookingSearch(undefined, 2, 0, "ilam-room")).toBe("adults=2&room=ilam-room");
+  });
+
+  it("drops half a date range", () => {
+    expect(bookingSearch({ from: new Date(2027, 0, 10) }, 2, 0, null)).toBe("adults=2");
+  });
 });
 
 describe("built-in room photos", () => {

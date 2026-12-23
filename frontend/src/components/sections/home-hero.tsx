@@ -27,7 +27,18 @@ function heroScene({ gsap, root, mm }: GsapSceneContext) {
   });
 }
 
-export function HomeHero({ title, lead, image }: { title: string; lead: string; image: Img }) {
+export function HomeHero({
+  title,
+  lead,
+  image,
+  rooms,
+}: {
+  title: string;
+  lead: string;
+  image: Img;
+  /** Room types for the booking bar's Room picker (the flow starts with the room). */
+  rooms: { slug: string; name: string }[];
+}) {
   const t = useTranslations("home");
   const ui = useTranslations("ui");
 
@@ -77,6 +88,7 @@ export function HomeHero({ title, lead, image }: { title: string; lead: string; 
         <div data-hero-bar className="animate-[settle-up_900ms_var(--ease-mist)_300ms_backwards]">
           <BookingBar
             onPhoto
+            rooms={rooms}
             className="max-md:border-line max-md:-mx-1 max-md:mt-4 max-md:border max-md:shadow-none"
           />
         </div>

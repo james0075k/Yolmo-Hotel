@@ -4,11 +4,11 @@ import { useTranslations } from "next-intl";
 import { Stepper } from "@/components/ui/stepper";
 import type { BookStep } from "@/lib/booking/url";
 
-const STEPS: BookStep[] = ["search", "rooms", "extras", "details"];
+const STEPS: BookStep[] = ["room", "stay", "details"];
 
 /**
- * The 5-step progress stepper. The flow itself has four steps on /book; the fifth, Confirmation, is the
- * /book/confirmation page (BookingConfirmation shows the same stepper there with every step done).
+ * The 4-step progress stepper: Room → Dates and guests → Details and payment on /book; the fourth, Confirmation,
+ * is the /book/confirmation page (BookingConfirmation shows the same stepper there with every step done).
  */
 export function BookingStepper({ current }: { current: BookStep | "confirmation" }) {
   const t = useTranslations("book");

@@ -25,14 +25,14 @@ async function noSeriousA11y(page: Page) {
 
 async function chooseRoom(page: Page, { checkIn, checkOut }: { checkIn: string; checkOut: string }) {
   await page.goto(`/book?checkIn=${checkIn}&checkOut=${checkOut}&adults=2`);
+  // Step 1: the room comes first (front-desk order); the dates from the search are kept.
   await expect(page.getByRole("heading", { name: "Choose your room" })).toBeVisible();
   await noSeriousA11y(page);
-  await page
-    .getByRole("article", { name: "Ilam room" })
-    .getByRole("button", { name: "Choose this rate" })
-    .first()
-    .click();
-  await expect(page.getByRole("heading", { name: "Add an experience" })).toBeVisible();
+  await page.getByRole("article", { name: "Ilam room" }).getByRole("button", { name: "Choose this room" }).click();
+  // Step 2: dates, nights and guests, then the live price for that room.
+  await expect(page.getByRole("heading", { name: "Your price" })).toBeVisible();
+  await expect(page.getByText("Your room", { exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Continue to your details" })).toBeVisible();
 }
 
 async function fillDetails(page: Page, method: "Khalti" | "eSewa" | "Card (Visa, Mastercard)") {
@@ -58,6 +58,8 @@ test.describe("booking (API + mock gateways)", () => {
   test("room + tea tasting with Khalti → confirmed → manage → cancel with refund", async ({ page }) => {
     await chooseRoom(page, stay(2, true));
     await noSeriousA11y(page);
+    // Experiences are optional and folded away inside the dates step.
+    await page.getByText("Add an experience (optional)").click();
     // Each Add button is named after its experience (screen readers hear which one).
     await page.getByRole("button", { name: "Add Tea tasting", exact: true }).click();
     await page.getByRole("button", { name: "Continue with 1 experience" }).click();
@@ -118,7 +120,7 @@ test.describe("booking (API + mock gateways)", () => {
     await expect(page.getByRole("heading", { name: "Your details" })).toBeVisible();
     const first = new URL(page.url()).searchParams.get("ref");
     await page.goBack();
-    await expect(page.getByRole("heading", { name: "Add an experience" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Your price" })).toBeVisible();
     await page.getByRole("button", { name: "Continue to your details" }).click();
     await expect(page.getByRole("heading", { name: "Your details" })).toBeVisible();
     expect(new URL(page.url()).searchParams.get("ref")).toBe(first);

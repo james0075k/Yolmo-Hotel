@@ -21,7 +21,7 @@ import { ErrorNotice, HoldCountdown, useBookLocale, useErrorMessage } from "./bo
 
 const OPEN = new Set(["HOLD", "PENDING_PAYMENT"]);
 
-/** Step 4: guest details + payment method → gateway. The hold countdown is always visible. */
+/** Step 3: name, email, phone and notes, then the payment method → gateway. The hold countdown is always visible. */
 export function StepDetails({
   bookingRef,
   token,
@@ -136,7 +136,6 @@ function DetailsForm({
     name: z.string().check(z.trim(), z.minLength(2, f("required"))),
     email: z.pipe(z.string().check(z.trim()), z.email(f("invalidEmail"))),
     phone: z.string().check(z.trim(), z.regex(/^\+?[0-9 ()-]{7,20}$/, f("invalidPhone"))),
-    country: z.optional(z.string().check(z.maxLength(60))),
     notes: z.optional(z.string().check(z.maxLength(1000))),
     marketing: z.boolean(),
     provider: z.enum(["KHALTI", "ESEWA", "CARD"], t("payWith")),
@@ -153,7 +152,6 @@ function DetailsForm({
       name: cart.guest.name,
       email: cart.guest.email,
       phone: cart.guest.phone,
-      country: cart.guest.country,
       notes: "",
       marketing: false,
       provider: providers?.[0] ?? "KHALTI",
@@ -169,7 +167,7 @@ function DetailsForm({
         name: values.name ?? "",
         email: values.email ?? "",
         phone: values.phone ?? "",
-        country: values.country ?? "",
+        country: "",
       });
     });
     return () => {
@@ -190,7 +188,6 @@ function DetailsForm({
             name: values.name,
             email: values.email,
             phone: values.phone,
-            ...(values.country ? { country: values.country } : {}),
           },
           ...(values.notes ? { notes: values.notes } : {}),
           marketingOptIn: values.marketing,
@@ -238,16 +235,16 @@ function DetailsForm({
       <Field label={t("phone")} hint={t("phoneHint")} required error={e.phone?.message}>
         {(p) => <Input {...p} {...register("phone")} type="tel" autoComplete="tel" />}
       </Field>
-      <Field label={t("country")} error={e.country?.message}>
-        {(p) => <Input {...p} {...register("country")} autoComplete="country-name" />}
-      </Field>
       <Field label={t("notes")} hint={t("notesHint")} error={e.notes?.message} className="sm:col-span-2">
         {(p) => <textarea {...p} {...register("notes")} rows={3} className={cn(fieldControlClasses, "h-auto py-3")} />}
       </Field>
 
       {v.totalPaisa > 0 && (
-        <fieldset className="flex flex-col gap-3 sm:col-span-2">
-          <legend className="text-fg mb-2 text-sm font-medium">{t("payWith")}</legend>
+        <fieldset className="border-line mt-4 flex flex-col gap-4 border-t pt-8 sm:col-span-2">
+          <legend className="sr-only">{t("paymentTitle")}</legend>
+          <h3 aria-hidden className="text-h3">
+            {t("paymentTitle")}
+          </h3>
           <Controller
             control={control}
             name="provider"

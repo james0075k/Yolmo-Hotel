@@ -1,12 +1,13 @@
 /*
- * The booking flow lives in the URL (shareable, refresh-safe, back-button safe):
- *   /book?checkIn&checkOut&adults&children&rooms            → choose a room and rate
- *        &room=garden-room&plan=flex-bb[&promo=TEA10]        → add experiences
- *        &x=<slotId>:<guests>,…                              → (chosen experiences)
- *        &ref=YLM-XXXXX&token=…                               → details + pay (a hold exists)
+ * The booking flow lives in the URL (shareable, refresh-safe, back-button safe). Guests choose in the order a hotel
+ * front desk asks: room → dates, nights and guests → details → payment.
+ *   /book                                                    → 1. choose a room type
+ *   /book?room=ilam-room[&checkIn&checkOut&adults&children]  → 2. dates and guests, live price, rate, promo,
+ *        [&plan=flex-bb&promo=TEA10&x=<slotId>:<guests>,…]       optional experiences
+ *   /book?…&ref=YLM-XXXXX&token=…                            → 3. details + payment (a hold exists)
  */
 
-export type BookStep = "search" | "rooms" | "extras" | "details";
+export type BookStep = "room" | "stay" | "details";
 
 export interface BookState {
   checkIn: string | null;
@@ -59,9 +60,8 @@ export function parseBook(params: URLSearchParams): BookState {
 
 export function stepOf(s: BookState): BookStep {
   if (s.ref && s.token) return "details";
-  if (!s.checkIn) return "search";
-  if (s.room && s.plan) return "extras";
-  return "rooms";
+  if (s.room) return "stay";
+  return "room";
 }
 
 /** Build a /book query from a state (only meaningful keys, stable order). */
@@ -99,4 +99,15 @@ export function selectionSignature(s: BookState): string {
 /** Nights between two ISO dates. */
 export function nightsOf(checkIn: string, checkOut: string): number {
   return Math.round((Date.parse(`${checkOut}T00:00:00Z`) - Date.parse(`${checkIn}T00:00:00Z`)) / 86_400_000);
+}
+
+/** Local calendar day → "YYYY-MM-DD" (the date picker works in local dates). */
+export function isoDay(d: Date): string {
+  return `${String(d.getFullYear())}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+/** "YYYY-MM-DD" → local Date at midnight. */
+export function fromIsoDay(iso: string): Date {
+  const [y = 0, m = 1, d = 1] = iso.split("-").map(Number);
+  return new Date(y, m - 1, d);
 }
