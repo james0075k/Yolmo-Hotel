@@ -9,6 +9,23 @@ will answer later (2026-11-30). Phase 7 exit (Lighthouse ≥ 95 under CI, Rich R
 Phases 2, 3 and 8 were started before the previous phase's exit criteria were green — **user approved**.
 
 ---
+### 2026-12-23 — Room photos + the Vercel preview shows rooms again (branch redesign/bw-luxury)
+- The client generated photos from `docs/ROOM_PHOTO_PROMPTS.md` for 6 rooms (Ilam, Patan, Kathmandu, Bhaktapur,
+  Dhanusha, Chitwan; 3 each). They are converted to WebP in `public/media/rooms/<slug>-a|b|c.webp` (16 MB of JPG
+  down to 1.8 MB). The originals folder `public/yolmo-hotel-photos-renamed-v3/` is git-ignored.
+- `lib/rooms/photos.ts` holds the photo map with en/ne alt text. `api.rooms()` and `api.room()` fill these photos in
+  when a room has none in /admin, so cards, the gallery, the upgrade block, JSON-LD and OG images all get them.
+  Uploads in /admin always win. Kaski, Mustang and Solukhumbu still show the placeholders until their photos arrive.
+- Found: the Vercel preview had **no API** (no staging server yet), so /rooms said "didn't load" and room pages
+  returned 404. Fix: `lib/rooms/preview-snapshot.json`, a snapshot of the seeded catalogue in en/ne taken by
+  `node scripts/snapshot-rooms.mjs`. `previewRooms()` uses it only when `NEXT_PUBLIC_ENV=preview` and the API is
+  unreachable; staging and production never use it. Re-run the script after changing rooms. Booking on the preview
+  still needs a real API.
+- Tests: rooms unit tests 8 → 13 (photo fallback, uploads win, files exist, snapshot only on preview).
+  Checked in preview mode with no API: room pages return 200 in en and ne, and /rooms shows the 6 cover photos.
+  Gate: lint, typecheck, tokens, 209 unit tests and the build are green. The only format warning is the existing
+  one in `sticky-book-bar.tsx`, which this work didn't touch.
+
 ### 2026-12-23 — District-named rooms + new room page (branch redesign/bw-luxury)
 - Client brief: rooms named after 9 popular districts of Nepal, each dressed in that district's culture; three-star
   prices; reference for structure/motion hotel-neptun.de (room slider, upgrade block).
