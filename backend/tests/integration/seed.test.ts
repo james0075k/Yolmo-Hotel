@@ -14,7 +14,7 @@ const opts = { ownerEmail: "Owner@YolmoHotel.test", ownerPassword: "a real owner
 describe("seed", () => {
   it("fills a fresh database and the public API serves it", async () => {
     const report = await seed(t.ctx.prisma, t.ctx.hasher, opts);
-    expect(report).toEqual({ roomTypes: 3, rooms: 9, experiences: 8, faqs: 34, ownerCreated: true, demoSlots: 0 });
+    expect(report).toEqual({ roomTypes: 9, rooms: 18, experiences: 8, faqs: 34, ownerCreated: true, demoSlots: 0 });
     // Cornerstone guides arrive as drafts: nothing is public until the owner publishes it.
     expect(await t.ctx.prisma.post.count({ where: { publishedAt: null } })).toBe(4);
     expect(rows(await request(t.app).get("/v1/posts"))).toHaveLength(0);
@@ -22,7 +22,17 @@ describe("seed", () => {
     expect(await t.ctx.prisma.experienceSlot.count()).toBe(0);
     expect(
       (json(await request(t.app).get("/v1/rooms")) as { data: { slug: string }[] }).data.map((r) => r.slug),
-    ).toEqual(["garden-room", "terrace-room", "kanchenjunga-suite"]);
+    ).toEqual([
+      "ilam-room",
+      "patan-room",
+      "kathmandu-room",
+      "bhaktapur-room",
+      "dhanusha-deluxe-room",
+      "chitwan-deluxe-room",
+      "kaski-deluxe-room",
+      "mustang-suite",
+      "solukhumbu-suite",
+    ]);
     expect(rows(await request(t.app).get("/v1/experiences"))).toHaveLength(8);
     const faqs = rows(await request(t.app).get("/v1/faqs"));
     // Answered questions are public; "What makes Yolmo Hotel unique?" waits for the owner's answer.
@@ -43,10 +53,39 @@ describe("seed", () => {
     await seed(t.ctx.prisma, t.ctx.hasher, opts);
     const second = await seed(t.ctx.prisma, t.ctx.hasher, opts);
     expect(second.ownerCreated).toBe(false);
-    expect(await t.ctx.prisma.room.count()).toBe(9);
+    expect(await t.ctx.prisma.room.count()).toBe(18);
     expect(await t.ctx.prisma.faq.count()).toBe(34);
     expect(await t.ctx.prisma.post.count()).toBe(4);
-    expect(await t.ctx.prisma.ratePlan.count()).toBe(3);
+    expect(await t.ctx.prisma.ratePlan.count()).toBe(9);
+  });
+
+  it("retires the first placeholder room types and moves their rooms to the district rooms", async () => {
+    const type = {
+      name: { en: "Garden room" },
+      summary: { en: "" },
+      description: { en: "" },
+      sizeM2: 28,
+      maxAdults: 2,
+      maxChildren: 1,
+      bedType: "King",
+      view: "Tea garden",
+      baseRatePaisa: 900_000,
+    };
+    const old = await t.ctx.prisma.roomType.create({ data: { ...type, slug: "garden-room" } });
+    const staffType = await t.ctx.prisma.roomType.create({ data: { ...type, slug: "staff-type" } });
+    await t.ctx.prisma.room.create({ data: { number: "101", roomTypeId: old.id } });
+    await t.ctx.prisma.room.create({ data: { number: "102", roomTypeId: staffType.id } });
+
+    await seed(t.ctx.prisma, t.ctx.hasher, opts);
+
+    expect((await t.ctx.prisma.roomType.findUniqueOrThrow({ where: { id: old.id } })).isActive).toBe(false);
+    const ilam = await t.ctx.prisma.roomType.findUniqueOrThrow({ where: { slug: "ilam-room" } });
+    expect((await t.ctx.prisma.room.findUniqueOrThrow({ where: { number: "101" } })).roomTypeId).toBe(ilam.id);
+    // A room staff put in their own type keeps it.
+    expect((await t.ctx.prisma.room.findUniqueOrThrow({ where: { number: "102" } })).roomTypeId).toBe(staffType.id);
+    expect(
+      (json(await request(t.app).get("/v1/rooms")) as { data: { slug: string }[] }).data.map((r) => r.slug),
+    ).not.toContain("garden-room");
   });
 
   it("creates demo sessions only when asked (dev/E2E), twice a day, without duplicates", async () => {
