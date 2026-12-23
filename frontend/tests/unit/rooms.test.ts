@@ -1,8 +1,11 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { bookingSearch } from "@/components/booking/booking-bar";
 import { groupAmenities } from "@/components/icons/amenities";
 import { parseRoomDescription } from "@/lib/rooms/description";
 import { districtOf } from "@/lib/rooms/districts";
+import type { Img } from "@/lib/placeholder-images";
+import { roomPhotos, withRoomPhotos } from "@/lib/rooms/photos";
 
 describe("room description", () => {
   it("splits story, how the room is dressed and the decor list", () => {
@@ -65,5 +68,63 @@ describe("booking search from a room page", () => {
 
   it("leaves the room out when there is none", () => {
     expect(bookingSearch(range, 2, 0, null)).toBe("checkIn=2027-01-10&checkOut=2027-01-12&adults=2");
+  });
+});
+
+describe("built-in room photos", () => {
+  const uploaded = { url: "/uploads/real.webp", alt: "Real photo", width: 1600, height: 1067 };
+
+  it("fills a room without uploads, cover first, with alt text in the page language", () => {
+    const room = withRoomPhotos({ slug: "patan-room", images: [] as Img[] }, "ne");
+    expect(room.images).toHaveLength(3);
+    expect(room.images[0]?.url).toBe("/media/rooms/patan-room-a.webp");
+    expect(room.images[0]?.alt).toMatch(/पाटन/);
+    expect(roomPhotos("patan-room", "en")[1]).toMatchObject({ width: 864, height: 1152 });
+  });
+
+  it("never replaces photos staff uploaded in /admin", () => {
+    expect(withRoomPhotos({ slug: "ilam-room", images: [uploaded] }, "en").images).toEqual([uploaded]);
+  });
+
+  it("leaves rooms without built-in photos as they are", () => {
+    const room = { slug: "mustang-suite", images: [] as Img[] };
+    expect(withRoomPhotos(room, "en")).toBe(room);
+  });
+
+  it("points only at files that exist in /public", () => {
+    const slugs = [
+      "ilam-room",
+      "patan-room",
+      "kathmandu-room",
+      "bhaktapur-room",
+      "dhanusha-deluxe-room",
+      "chitwan-deluxe-room",
+    ];
+    for (const slug of slugs) {
+      const photos = roomPhotos(slug, "en");
+      expect(photos, slug).toHaveLength(3);
+      for (const p of photos) expect(existsSync(`public${p.url}`), p.url).toBe(true);
+    }
+  });
+});
+
+describe("preview room snapshot", () => {
+  it("is used only on the Vercel preview", async () => {
+    const { previewRooms } = await import("@/lib/api/server");
+    for (const env of ["local", "staging", "production"] as const) expect(previewRooms("en", env)).toBeNull();
+    const en = previewRooms("en", "preview");
+    expect(en?.list.data.map((r) => r.slug)).toEqual([
+      "ilam-room",
+      "patan-room",
+      "kathmandu-room",
+      "bhaktapur-room",
+      "dhanusha-deluxe-room",
+      "chitwan-deluxe-room",
+      "kaski-deluxe-room",
+      "mustang-suite",
+      "solukhumbu-suite",
+    ]);
+    expect(en?.rooms["patan-room"]?.description).toMatch(/Lalitpur/);
+    expect(previewRooms("ne", "preview")?.rooms["patan-room"]?.name).toBe("पाटन कोठा");
   });
 });

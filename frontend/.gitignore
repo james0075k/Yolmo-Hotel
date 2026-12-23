@@ -2,3 +2,6 @@
 .lighthouseci/
 next-env.d.ts
 *.tsbuildinfo
+
+# Original AI room photos (16 MB). Optimised copies live in public/media/rooms.
+/public/yolmo-hotel-photos-renamed-v3/
