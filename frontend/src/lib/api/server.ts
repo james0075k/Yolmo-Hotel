@@ -1,6 +1,9 @@
 import "server-only";
 import createClient from "openapi-fetch";
 import { serverEnv } from "@/lib/server-env";
+import { publicEnv } from "@/lib/env";
+import { withRoomPhotos } from "@/lib/rooms/photos";
+import previewSnapshot from "@/lib/rooms/preview-snapshot.json";
 import { apiOrigin } from "./client";
 import type { components, paths } from "./schema";
 
@@ -35,10 +38,40 @@ async function load<T>(fn: () => Promise<{ data?: T; error?: unknown; response: 
   }
 }
 
+type RoomList = Schemas["RoomType"][];
+interface RoomSnapshot {
+  list: { data: RoomList };
+  rooms: Partial<Record<string, Schemas["RoomType"]>>;
+}
+
+/**
+ * Vercel client preview only (NEXT_PUBLIC_ENV=preview): it has no API yet, so when the API can't be reached the
+ * room pages read a snapshot of the seeded catalogue (scripts/snapshot-rooms.mjs). Staging and production never
+ * use it, so they can't show stale prices. Booking still needs the real API.
+ */
+export function previewRooms(locale: Locale, env = publicEnv.NEXT_PUBLIC_ENV): RoomSnapshot | null {
+  if (env !== "preview") return null;
+  return (previewSnapshot as unknown as Record<Locale, RoomSnapshot>)[locale];
+}
+
 export const api = {
-  rooms: (locale: Locale) => load(() => client(["rooms"]).GET("/v1/rooms", { params: { query: { locale } } })),
-  room: (slug: string, locale: Locale) =>
-    load(() => client(["rooms"]).GET("/v1/rooms/{slug}", { params: { path: { slug }, query: { locale } } })),
+  // Rooms without photos in /admin fall back to the built-in photos (lib/rooms/photos.ts), everywhere at once.
+  rooms: async (locale: Locale) => {
+    const res =
+      (await load(() => client(["rooms"]).GET("/v1/rooms", { params: { query: { locale } } }))) ??
+      previewRooms(locale)?.list ??
+      null;
+    return res && { ...res, data: res.data.map((r) => withRoomPhotos(r, locale)) };
+  },
+  room: async (slug: string, locale: Locale) => {
+    const res =
+      (await load(() =>
+        client(["rooms"]).GET("/v1/rooms/{slug}", { params: { path: { slug }, query: { locale } } }),
+      )) ??
+      previewRooms(locale)?.rooms[slug] ??
+      null;
+    return res && withRoomPhotos(res, locale);
+  },
   experiences: (locale: Locale, category?: Schemas["Experience"]["category"]) =>
     load(() =>
       client(["experiences"]).GET("/v1/experiences", {
